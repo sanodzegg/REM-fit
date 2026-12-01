@@ -4,7 +4,7 @@
 {%- assign rf_awards_check = product.metafields.custom.awards.value -%}
 {%- assign rf_body_in_use = product.metafields.custom.pdp_body_test.value -%}
 {%- if rf_body_in_use != blank -%}
-<style>.pdp-badges-sectext .rf-pdp-awards{display:none !important;}</style>
+<style>.pdp-badges-sectext .rf-pdp-awards{display:none !important;}.pdp-badges-sectext:not(:has(ul, .rf-restock:not([hidden]), .rf-alts:not([hidden]), .rf-promise:not([hidden]))){margin-top:0 !important;}</style>
 {%- elsif block.settings.badges-html contains 'rf-pdp-awards' and rf_awards_check != blank -%}
 {%- else -%}
 {%- render 'rf-awards-strip', product: product -%}
@@ -16,4 +16,6 @@
 <style>
 .pdp-badges-sectext .rf-pdp-awards{margin-left:-14px;width:calc(100% + 14px);}
 .pdp-badges-sectext:has(> .rf-pdp-awards):not(:has(ul)){margin-top:12px;}
+/* Nothing visible left in the block (stock widget hidden / moved under the size dropdown): drop its 24px top margin so the gap matches the 11px used between the other PDP boxes. */
+.pdp-badges-sectext:not(:has(ul, .rf-pdp-awards, .rf-restock:not([hidden]), .rf-alts:not([hidden]), .rf-promise:not([hidden]))){margin-top:0;}
 </style>

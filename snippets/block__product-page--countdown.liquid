@@ -4,6 +4,8 @@
 {% assign custom_countdown = product.metafields.remfit.customcountdown.value | date: '%s' %}
 
 {% if settings.countdown and count_down_date > today_date %}
+  {%- comment -%} 30 Nov 2026: rem-fit.css zeroes the bottom margin of the countdown holder, so on mobile it sat flush against the benefits gauge at the top of the description. Restore a 12px gap (mobile only; the gap goes when the countdown is off). {%- endcomment -%}
+  <style>@media screen and (max-width:767px){.product__countdown--holder.product__countdown--compact.gallery-countdown{margin-bottom:12px !important;}}</style>
   <div
     class="product__countdown--holder product__countdown--{{-block.settings.style}} {% if block.settings.noMargin or noMargin %}margin__bottom--reduced{%endif-%} gallery-countdown"
     {{ block.shopify_attributes }}

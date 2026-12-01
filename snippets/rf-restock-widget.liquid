@@ -15,54 +15,239 @@
   Line-item property: the theme's ATC block owns input[name="properties[Note]"] and its own JS rewrites it per variant
   (varia.delayed_delivery), which overwrote our pre-order note on the first live order. We therefore re-assert the note on a
   timer AND in capture-phase click/submit handlers so it is correct at the moment the form is read.
+
+  Black Friday mode (added 9 Nov 2026):
+    On when shop.metafields.custom.bf_stock_messaging = true AND (shop.metafields.custom.bf_stock_until is blank
+    OR today <= bf_stock_until). Applies only to variants with compare_at_price > price, so "at the Black Friday price"
+    is only ever shown where a genuine sale price exists (pillows without a discount keep the standard wording).
+    Black/gold palette from the Black Friday hybrid collection header. Switch off by unticking bf_stock_messaging
+    (Settings > Custom data > Shop) or setting bf_stock_until to the last sale day.
+    Copy rule: urgency is tied to the sale price and real stock levels; never claim stock ran out because of Black Friday.
+
+  In-stock alternatives (added 9 Nov 2026, "Need it sooner?" card, Option A):
+    Mattresses only. When the selected size is on pre-order, lists up to 2 other mattresses from the
+    rem-fit-hybrid-mattresses collection (only products with custom.restock_date set, so Natural Lux / Remy Kidz /
+    drafts are excluded) that have the same size in stock (qty > 0), nearest price first (cheaper models allowed).
+    Size match = size name without dimensions ("King", "EU Double", "Small Single"). One-liner per model from
+    product metafield custom.alt_descriptor. Rows link to that model with the size pre-selected.
+  Copy (9 Nov): mattress sizes always shown with "Size" ("King Size", "Double Size"); pre-order button reads
+  "Pre-order now - ships from {date}" so it reads as an action, not a badge.
+  Dropdown labels (9 Nov): "UK King Size 150x200x25cm - Only 2 left" became "UK King Size 150×200×25cm · Only 2 left",
+  with non-breaking spaces so the status wraps as one unit on phone pickers. Option values are untouched.
+
+  Delivery-window mode (added 23 Nov 2026, Black Friday):
+    Mattresses only. From rf_deliv_from (visitor's local date, YYYY-MM-DD) ALL stock states are replaced by one small
+    delivery notice: no pre-order, low-stock or in-stock lines, no status in the size dropdown, no "Need it sooner?" card,
+    normal add-to-cart button. Any "N-N ... day(s)" range in a short delivery line on the page (strap under the title,
+    green delivery box, guarantee line, description, cart drawer) is rewritten to rf_deliv_range, and the "Order in Xh"
+    countdown is hidden. Line-item property properties[Note] = "Delivery: {rf_deliv_range} working days" so it reaches
+    the order and the confirmation email. Before rf_deliv_from the widget behaves exactly as before.
+    Preview any day with ?rf_today=YYYY-MM-DD. To turn off: set rf_deliv_from to blank ('').
+
+  Black Friday price promise (added 23 Nov 2026, gold shield + "order now" copy same day):
+    Mattresses only. Small block under the stock / delivery notice, shown from publish until rf_promise_until
+    (inclusive, visitor's local date; ?rf_today works here too), then hidden automatically. Terms in a <details> toggle.
+    Wording and dates are in the Liquid below. To turn off: set rf_promise_until to blank ('').
 {%- endcomment -%}
 {%- assign rf_rd = product.metafields.custom.restock_date.value -%}
 {%- if rf_rd != blank -%}
+{%- assign rf_deliv_from = '2026-11-25' -%}
+{%- assign rf_deliv_range = '5-10' -%}
+{%- assign rf_promise_until = '' -%}
 {%- assign rf_rd_txt = rf_rd | date: '%-d %b' -%}
 {%- if product.metafields.custom.restock_text.value != blank -%}{%- assign rf_rd_txt = product.metafields.custom.restock_text.value -%}{%- endif -%}
 {%- assign rf_type = product.type | downcase -%}
 {%- assign rf_is_mattress = false -%}
 {%- if rf_type contains 'mattress' and rf_type contains 'protector' -%}{%- elsif rf_type contains 'mattress' -%}{%- assign rf_is_mattress = true -%}{%- endif -%}
 {%- assign rf_threshold = 10 -%}
-{%- capture rf_vjson -%}{ {%- for v in product.variants -%}"{{ v.id }}":{"t":{{ v.title | json }},"o":{{ v.options | json }},"q":{{ v.inventory_quantity | default: 0 }},"m":{% if v.inventory_management == 'shopify' %}1{% else %}0{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}
+{%- assign rf_bf = false -%}
+{%- if shop.metafields.custom.bf_stock_messaging.value == true -%}
+  {%- assign rf_bf = true -%}
+  {%- assign rf_bf_until = shop.metafields.custom.bf_stock_until.value -%}
+  {%- if rf_bf_until != blank -%}
+    {%- assign rf_today = 'now' | date: '%Y%m%d' | plus: 0 -%}
+    {%- assign rf_until_n = rf_bf_until | date: '%Y%m%d' | plus: 0 -%}
+    {%- if rf_today > rf_until_n -%}{%- assign rf_bf = false -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- capture rf_vjson -%}{ {%- for v in product.variants -%}"{{ v.id }}":{"t":{{ v.title | json }},"o":{{ v.options | json }},"q":{{ v.inventory_quantity | default: 0 }},"m":{% if v.inventory_management == 'shopify' %}1{% else %}0{% endif %},"s":{% if v.compare_at_price > v.price %}1{% else %}0{% endif %},"p":{{ v.price | default: 0 }},"pd":{{ v.metafields.custom.preorder_delivery.value | default: "" | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}
+{%- capture rf_altjson -%}[
+{%- if rf_is_mattress -%}
+{%- assign rf_af = true -%}
+{%- for p in collections['rem-fit-hybrid-mattresses'].products -%}
+{%- if p.id != product.id and p.metafields.custom.restock_date.value != blank -%}
+{%- unless rf_af -%},{%- endunless -%}{%- assign rf_af = false -%}
+{%- assign rf_pn = p.title | remove: 'REM-Fit® ' | remove: 'REM-Fit ' | remove: ' Hybrid Mattress' -%}
+{"n":{{ rf_pn | json }},"d":{{ p.metafields.custom.alt_descriptor.value | default: '' | json }},"u":{{ p.url | json }},"i":{% if p.featured_image %}{{ p.featured_image | image_url: width: 200 | json }}{% else %}""{% endif %},"v":[
+{%- for v in p.variants -%}{"o":{{ v.options[0] | json }},"id":{{ v.id }},"q":{{ v.inventory_quantity | default: 0 }},"m":{% if v.inventory_management == 'shopify' %}1{% else %}0{% endif %},"pn":{{ v.price | default: 0 }},"pr":{{ v.price | money | json }},"c":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
+]}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+]{%- endcapture -%}
 <style>
 .rf-restock{display:flex;align-items:flex-start;gap:10px;background:#f3eff7;border-left:3px solid #3f2155;border-radius:6px;padding:10px 12px;margin:10px 0 12px;box-sizing:border-box;width:100%;}
 .rf-restock--ok{background:#eef7f1;border-left-color:#1d7a46;}
 .rf-restock[hidden]{display:none !important;}
 .rf-restock svg{flex:0 0 auto;margin-top:1px;}
-.rf-restock .rf-ic-ok{display:none;}
+.rf-restock .rf-ic-ok,.rf-restock .rf-ic-flame{display:none;}
 .rf-restock--ok .rf-ic-ok{display:block;}
 .rf-restock--ok .rf-ic-clock{display:none;}
+.rf-restock .rf-body{min-width:0;}
+.rf-restock .rf-eyebrow{display:block;font-size:11px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 3px;}
+.rf-restock .rf-eyebrow:empty{display:none;}
 .rf-restock p{margin:0 !important;font-size:13px;line-height:1.4;color:#1f1a24 !important;text-align:left;}
 .rf-restock p strong{font-weight:700;color:#1f1a24 !important;}
 .pdp-badges-sectext > .rf-restock{margin-left:-14px;width:calc(100% + 14px);}
 .rf-hidden{display:none !important;}
+.rf-restock--bfdark{background:#131315;border-left:0;border-radius:8px;padding:12px 14px;}
+.rf-restock--bfdark .rf-ic-clock{stroke:#d4a95a;}
+.rf-restock--bfdark .rf-eyebrow{color:#d4a95a;}
+.rf-restock--bfdark p{color:#c9c9ce !important;}
+.rf-restock--bfdark p strong{color:#fff !important;}
+.rf-restock--bfgold{background:#fff;border:1.5px solid #d4a95a;border-radius:8px;padding:12px 14px;}
+.rf-restock--bfgold .rf-ic-clock{display:none;}
+.rf-restock--bfgold .rf-ic-flame{display:block;}
+.rf-restock--bfgold .rf-eyebrow{color:#b8893a;}
+.rf-restock--bfgold p{color:#6b6b70 !important;}
+.rf-restock--bfgold p strong{color:#131315 !important;}
+.rf-restock--bfcalm{background:#f4f4f5;border-left:0;border-radius:8px;}
+.rf-restock--bfcalm .rf-ic-ok{display:block;stroke:#131315;}
+.rf-restock--bfcalm .rf-ic-clock{display:none;}
+.rf-restock--bfcalm p,.rf-restock--bfcalm p strong{color:#131315 !important;}
+.rf-restock--bfnote{background:#fff;border:1px solid #e6d3ad;border-left:3px solid #d4a95a;border-radius:8px;padding:9px 12px;gap:8px;}
+.rf-restock--bfnote svg{width:16px;height:16px;}
+.rf-restock--bfnote .rf-ic-clock{stroke:#b8893a;}
+.rf-restock--bfnote .rf-eyebrow{color:#b8893a;font-size:10.5px;}
+.rf-restock--bfnote p{font-size:12.5px;line-height:1.4;color:#4a4a50 !important;}
+.rf-restock--bfnote p strong{color:#131315 !important;}
+.rf-promise{display:flex;align-items:flex-start;gap:6px;background:#fff;border:1px solid #d4a95a;border-radius:6px;padding:5px 10px;margin:0 0 12px;box-sizing:border-box;width:fit-content;max-width:100%;text-align:left;}
+.rf-promise[hidden]{display:none !important;}
+.pdp-badges-sectext > .rf-promise{margin-left:-14px;max-width:calc(100% + 14px);}
+.rf-promise > svg{flex:0 0 auto;margin-top:2px;}
+.rf-promise__body{min-width:0;font-size:12px;line-height:1.4;color:#4a4a50 !important;}
+.rf-promise__body strong{color:#131315 !important;font-weight:700;}
+.rf-promise summary{display:inline;cursor:pointer;list-style:none;}
+.rf-promise summary::-webkit-details-marker{display:none;}
+.rf-promise summary svg{display:inline-block;vertical-align:-2px;margin-left:4px;}
+.rf-promise details p{margin:5px 0 2px !important;font-size:11.5px;line-height:1.45;color:#6b6b70 !important;}
+.rf-promise details p strong{color:#131315 !important;}
+.rf-promise .rf-nw{white-space:nowrap;color:inherit !important;font-weight:inherit !important;font-size:inherit !important;}
+.rf-bf-line{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;opacity:.85;}
+#my-button.rf-bf-btn{background:#131315 !important;border:1px solid #d4a95a !important;color:#fff !important;}
+#my-button.rf-bf-btn [data-button-text]{color:#fff !important;}
+.rf-alts{border:1px solid #e2e2e5;border-radius:10px;overflow:hidden;margin:0 0 12px;background:#fff;box-sizing:border-box;width:100%;text-align:left;}
+.rf-alts[hidden]{display:none !important;}
+.pdp-badges-sectext > .rf-alts{margin-left:-14px;width:calc(100% + 14px);}
+.rf-alts__h{display:flex;align-items:center;gap:8px;background:#f4f4f5;padding:10px 14px;margin:0 !important;font-size:13px !important;line-height:1.35;font-weight:700;color:#131315 !important;}
+.rf-alts__h svg{flex:0 0 auto;}
+.rf-alts__row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #e2e2e5;text-decoration:none !important;color:#131315 !important;}
+.rf-alts__row:hover{background:#fafafa;}
+.rf-alts__img{width:64px;height:50px;flex:0 0 auto;border-radius:6px;background:#ebebee;object-fit:cover;display:block;}
+.rf-alts__main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.rf-alts__name{font-size:14px;line-height:1.3;font-weight:600;color:#131315 !important;}
+.rf-alts__desc{font-size:12px;line-height:1.35;color:#6b6b70 !important;}
+.rf-alts__stock{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.35;font-weight:600;color:#1d7a46 !important;}
+.rf-alts__stock::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto;}
+.rf-alts__stock--low{color:#8a6420 !important;}
+.rf-alts__side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;}
+.rf-alts__price{font-size:14px;line-height:1.2;font-weight:700;color:#131315 !important;}
+.rf-alts__was{display:block;font-size:11px;font-weight:400;color:#6b6b70 !important;text-decoration:line-through;}
+.rf-alts__btn{font-size:12px;font-weight:600;border:1px solid #131315;border-radius:6px;padding:7px 12px;color:#131315 !important;white-space:nowrap;}
+.rf-alts__chev{display:none;}
+.rf-alts__foot{padding:9px 14px 11px;border-top:1px solid #e2e2e5;font-size:12px;line-height:1.45;color:#6b6b70 !important;}
+@media (max-width:600px){.rf-alts__btn{display:none;}.rf-alts__chev{display:block;}.rf-alts__img{width:56px;height:44px;}}
 </style>
-<div class="rf-restock" data-rf-restock data-product="{{ product.id }}" data-date="{{ rf_rd_txt | escape }}" data-threshold="{{ rf_threshold }}" data-mattress="{% if rf_is_mattress %}1{% else %}0{% endif %}" hidden>
+<div class="rf-restock" data-rf-restock data-product="{{ product.id }}" data-date="{{ rf_rd_txt | escape }}" data-threshold="{{ rf_threshold }}" data-mattress="{% if rf_is_mattress %}1{% else %}0{% endif %}" data-bf="{% if rf_bf %}1{% else %}0{% endif %}" data-deliv-from="{{ rf_deliv_from }}" data-deliv-range="{{ rf_deliv_range }}" hidden>
   <svg class="rf-ic-clock" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f2155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
   <svg class="rf-ic-ok" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d7a46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
-  <p data-rf-text></p>
+  <svg class="rf-ic-flame" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8893a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.77 4.74-3 6-1.23 1.27-2 3.26-2 5a6 6 0 0 0 12 0c0-1.53-1.06-3.94-2-5-1.79 3-2.8 3-4 2z"/></svg>
+  <div class="rf-body"><span class="rf-eyebrow" data-rf-eyebrow></span><p data-rf-text></p></div>
 </div>
+{%- if rf_is_mattress and rf_promise_until != blank -%}
+<div class="rf-promise" data-rf-promise="{{ product.id }}" data-until="{{ rf_promise_until }}" hidden>
+  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b8893a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+  <details class="rf-promise__body"><summary><strong>Black Friday Price Promise:</strong> this is our Black Friday price and it won't go lower between now and 2 <span class="rf-nw">December.<svg role="img" aria-label="Price promise details" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#131315" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span></summary><p>Applies to mattress orders placed on rem-fit.co.uk from 23 November 2026. If the price shown on rem-fit.co.uk for the same model and size goes down on or before 2 December 2026, contact us with your order number by 9 December 2026 and we'll refund the difference to your original payment method. Based on the website price, not personal or one-off discount codes. Does not apply to clearance mattresses or to orders that are cancelled or returned.</p></details>
+</div>
+{%- endif -%}
 <script type="application/json" data-rf-variants="{{ product.id }}">{{ rf_vjson }}</script>
+<script type="application/json" data-rf-alts="{{ product.id }}">{{ rf_altjson }}</script>
 <script>
 (function(){
   var pid = '{{ product.id }}';
   var roots = document.querySelectorAll('[data-rf-restock][data-product="' + pid + '"]');
   if (!roots.length) return;
   for (var i = 1; i < roots.length; i++) { roots[i].parentNode.removeChild(roots[i]); }
+  var proms = document.querySelectorAll('[data-rf-promise="' + pid + '"]');
+  for (var j = 1; j < proms.length; j++) { proms[j].parentNode.removeChild(proms[j]); }
   var root = roots[0];
   if (root.dataset.rfBound) return; root.dataset.rfBound = '1';
   var dataEl = document.querySelector('script[data-rf-variants="' + pid + '"]');
   var data; try { data = JSON.parse(dataEl.textContent); } catch (e) { if (window.console) console.warn('rf-restock: bad variant JSON', e); return; }
   var date = root.getAttribute('data-date'), thr = parseInt(root.getAttribute('data-threshold'), 10) || 10;
   var isMattress = root.getAttribute('data-mattress') === '1';
+  var bfOn = root.getAttribute('data-bf') === '1';
+
+  // Delivery-window mode (23 Nov 2026): from data-deliv-from, mattresses show one delivery notice instead of stock states.
+  var delivFrom = root.getAttribute('data-deliv-from') || '';
+  var delivRange = root.getAttribute('data-deliv-range') || '5-10';
+  function todayStr() {
+    var m = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(window.location.search);
+    if (m) return m[1];
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  var delivMode = isMattress && !!delivFrom && todayStr() >= delivFrom;
+
+  // Price promise (23 Nov 2026): visible up to and including data-until, then removed.
+  var promiseEl = proms[0] || null;
+  if (promiseEl) {
+    var pu = promiseEl.getAttribute('data-until') || '';
+    if (pu && todayStr() <= pu) { promiseEl.hidden = false; }
+    else { promiseEl.parentNode.removeChild(promiseEl); promiseEl = null; }
+  }
+
+  var DELIV_NOTE = 'Delivery: ' + delivRange + ' working days';
+  // A short line counts as a delivery line when it has an "N-N ... day(s)" range AND mentions delivery.
+  // Only the text node holding the range is changed, so markup (e.g. <strong>2-5</strong>) is kept.
+  var DAYS_RE = /\b\d{1,2}\s*-\s*\d{1,2}\s*(?:working\s+|business\s+)?days?\b/i;
+  var RANGE_RE = /\b\d{1,2}\s*-\s*\d{1,2}\s*(?:working\s+|business\s+)?days?\s+delivery\b/gi;
+  var RANGE_TXT = delivRange + ' working days delivery';
+  var NUM_RE = /\b\d{1,2}\s*-\s*\d{1,2}\b/g;
+  function isDelivLine(el) { var t = el.textContent || ''; return t.length < 240 && DAYS_RE.test(t) && /deliver/i.test(t); }
+  function applyDelivText() {
+    if (!document.body || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(document.body, 4, null), n, hits = [];
+    while ((n = w.nextNode())) { if (/\d\s*-\s*\d/.test(n.nodeValue)) hits.push(n); }
+    hits.forEach(function (t) {
+      var el = t.parentNode, k = 0;
+      if (!el || !el.closest || el.closest('script, style, noscript, select, textarea, [data-rf-restock], .rf-alts, .rf-promise')) return;
+      while (el && el !== document.body && k < 4 && !isDelivLine(el)) { el = el.parentNode; k++; }
+      if (!el || el === document.body || !isDelivLine(el)) return;
+      var v = t.nodeValue;
+      RANGE_RE.lastIndex = 0;
+      var nv = v.replace(RANGE_RE, RANGE_TXT);
+      if (nv === v) { NUM_RE.lastIndex = 0; nv = v.replace(NUM_RE, delivRange); }
+      if (nv !== v) t.nodeValue = nv;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.base_style, .product__urgency'), function (b) { b.classList.add('rf-hidden'); });
+  }
+
   var keys = Object.keys(data), single = keys.length === 1;
   var textEl = root.querySelector('[data-rf-text]');
+  var eyeEl = root.querySelector('[data-rf-eyebrow]');
   var input = document.querySelector('[data-bstr-variant-input="' + pid + '"]');
   var STRIP = /\s*[-–]?\s*shipping from (nov|november)\.?\s*2[0-9](st|nd|rd|th)?\s*/i;
   var NOTE_PREFIX = 'Pre-order: ships from ';
   var READY = 'ready for immediate dispatch';
+  var BFP = 'at the Black Friday price';
+  var STATE_CLASSES = ['rf-restock--ok', 'rf-restock--bfdark', 'rf-restock--bfgold', 'rf-restock--bfcalm', 'rf-restock--bfnote'];
   var homeParent = root.parentNode, homeNext = root.nextSibling;
+  var alts = []; try { var altEl = document.querySelector('script[data-rf-alts="' + pid + '"]'); if (altEl) alts = JSON.parse(altEl.textContent) || []; } catch (e) { if (window.console) console.warn('rf-restock: bad alternatives JSON', e); alts = []; }
+  var altsBox = document.createElement('div'); altsBox.className = 'rf-alts'; altsBox.hidden = true; altsBox.setAttribute('data-rf-alts-box', pid);
+
+  function isBf(v) { return bfOn && !!(v && v.s); }
+  function anyBf() { if (!bfOn) return false; for (var k in data) { if (data[k].s) return true; } return false; }
 
   function allSelects() { return Array.prototype.slice.call(document.querySelectorAll('select[data-swatch-index^="' + pid + '-"]')); }
   function isVisible(el) { return !!(el && el.offsetParent !== null); }
@@ -75,11 +260,19 @@
     if (!anchor || !anchor.parentNode) return;
     if (root.previousSibling === anchor) return;
     anchor.parentNode.insertBefore(root, anchor.nextSibling);
+    keepAlts();
     setTimeout(function () {
       if (!root.hidden && !isVisible(root) && homeParent) {
         homeParent.insertBefore(root, homeNext && homeNext.parentNode === homeParent ? homeNext : null);
       }
+      keepAlts();
     }, 150);
+  }
+  // Keeps the order root -> alternatives card -> price promise wherever the root ends up.
+  function keepAlts() {
+    if (!root.parentNode) return;
+    if (altsBox.previousSibling !== root) root.parentNode.insertBefore(altsBox, root.nextSibling);
+    if (promiseEl && promiseEl.previousSibling !== altsBox) root.parentNode.insertBefore(promiseEl, altsBox.nextSibling);
   }
 
   // Delivery messaging that contradicts pre-order: the green "Free 2-5 working days delivery" box, the "Free next day delivery"
@@ -97,7 +290,7 @@
     var all = document.querySelectorAll('div, p, span, li');
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.closest('[data-rf-restock]') || el.closest('.base_style') || el.closest('#my-button')) continue;
+      if (el.closest('[data-rf-restock]') || el.closest('.base_style') || el.closest('#my-button') || el.closest('.rf-promise')) continue;
       if (!DELIV_RE.test(el.textContent || '')) continue;
       var childMatch = false;
       for (var c = 0; c < el.children.length; c++) { if (DELIV_RE.test(el.children[c].textContent || '')) { childMatch = true; break; } }
@@ -126,21 +319,37 @@
   function state(v) { if (!v || !v.m) return 'in'; if (v.q <= 0) return 'pre'; if (v.q <= thr) return 'low'; return 'in'; }
   function sizeOf(v) { var s = ((v.o && v.o[0]) || v.t || '').replace(STRIP, '').trim(); return /^default title$/i.test(s) ? '' : s; }
   function shortSize(s) { return s.replace(/\s*\d+\s*x\s*\d+(\s*x\s*\d+)?\s*cm.*$/i, '').replace(/^UK\s+/i, '').replace(/\s+Size$/i, '').trim(); }
-  function labelFor(v) { var s = state(v); if (s === 'pre') return 'Pre-order, ships from ' + date; if (s === 'low') return 'Only ' + v.q + ' left'; return 'In stock'; }
-  function setButton(txt) { var t = btnText(); if (!t) return; var o = origText(); t.textContent = txt || o || t.textContent; }
+  function sizeLabel(s) { var n = shortSize(s); return n && isMattress ? n + ' Size' : n; }
+  // Dropdown option labels. The open list is drawn by the browser / phone, so only the text can be shaped:
+  // dimensions are tightened ("150x200x25cm" -> "150×200×25cm") and non-breaking spaces keep the status together,
+  // so a wrapped row reads "UK King Size 150×200×25cm" / "· Only 2 left" instead of splitting mid-phrase.
+  function nb(t) { return String(t).replace(/ /g, ' '); }
+  function optBase(val) {
+    var b = String(val).replace(STRIP, '').trim();
+    var m = b.match(/^(.*?)\s*(\d+)\s*x\s*(\d+)(?:\s*x\s*(\d+))?\s*cm\s*(.*)$/i);
+    if (!m) return b;
+    var dims = m[2] + '×' + m[3] + (m[4] ? '×' + m[4] : '') + 'cm';
+    return (m[1] ? m[1].trim() + ' ' : '') + dims + (m[5] ? ' ' + m[5].trim() : '');
+  }
+  function labelFor(v) { if (delivMode) return (v && v.pd) ? PRE_DOT + nb('delivery ' + v.pd) : ''; var s = state(v); if (s === 'pre') return '· Pre-order, ' + nb('ships ' + date); if (s === 'low') return nb('· Only ' + v.q + ' left'); return nb('· In stock'); }
+  function setButton(txt, bf) {
+    var b = btn(); if (b) b.classList.toggle('rf-bf-btn', !!(txt && bf));
+    var t = btnText(); if (!t) return; var o = origText(); t.textContent = txt || o || t.textContent;
+  }
 
   // Line-item property. The theme's own JS rewrites properties[Note] per variant, so we keep the wanted value and re-assert it
   // on a timer and right before the form is read (capture-phase click on any add-to-cart control, and form submit).
   var pendingNote = '';
   function noteInputs() { return Array.prototype.slice.call(document.querySelectorAll('input[name="properties[Note]"], #properties_note')); }
+  function isOurNote(val) { val = val || ''; return val.indexOf('Pre-order: ') === 0 || val === DELIV_NOTE; }
   function applyNote() {
     noteInputs().forEach(function (n) {
       if (pendingNote) { if (n.value !== pendingNote) n.value = pendingNote; }
-      else if ((n.value || '').indexOf(NOTE_PREFIX) === 0) { n.value = n.dataset.rfOrig || ''; }
+      else if (isOurNote(n.value)) { n.value = n.dataset.rfOrig || ''; }
     });
   }
   function setNote(txt) {
-    noteInputs().forEach(function (n) { if (n.dataset.rfOrig === undefined && (n.value || '').indexOf(NOTE_PREFIX) !== 0) n.dataset.rfOrig = n.value || ''; });
+    noteInputs().forEach(function (n) { if (n.dataset.rfOrig === undefined && !isOurNote(n.value)) n.dataset.rfOrig = n.value || ''; });
     pendingNote = txt || '';
     applyNote();
   }
@@ -151,7 +360,58 @@
   }, true);
   document.addEventListener('submit', function () { applyNote(); }, true);
 
-  function show(html, ok) { textEl.innerHTML = html; root.classList.toggle('rf-restock--ok', !!ok); root.hidden = false; }
+  // cls: '' (standard purple), 'ok' (standard green), 'bfdark', 'bfgold', 'bfcalm', 'bfnote'
+  function show(html, cls, eyebrow) {
+    textEl.innerHTML = html;
+    eyeEl.textContent = eyebrow || '';
+    STATE_CLASSES.forEach(function (c) { root.classList.remove(c); });
+    if (cls) root.classList.add('rf-restock--' + cls);
+    root.hidden = false;
+  }
+
+  // In-stock alternatives ("Need it sooner?"): other mattresses in the same size with stock, nearest price first, max 2.
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function sizeKey(s) { return shortSize(String(s || '').replace(STRIP, '').trim()).toLowerCase().replace(/\s+/g, ' '); }
+  function findAlts(v) {
+    var key = sizeKey(sizeOf(v)); if (!key) return [];
+    var out = [];
+    alts.forEach(function (p) {
+      var vs = p.v || [];
+      for (var i = 0; i < vs.length; i++) {
+        var x = vs[i];
+        if (sizeKey(x.o) === key && x.m && x.q > 0) { out.push({ p: p, x: x }); break; }
+      }
+    });
+    var cur = v.p || 0;
+    out.sort(function (a, b) { return Math.abs(a.x.pn - cur) - Math.abs(b.x.pn - cur); });
+    return out.slice(0, 2);
+  }
+  var lastAlts = '';
+  function hideAlts() { altsBox.hidden = true; }
+  function showAlts(v) {
+    var list = findAlts(v);
+    if (!list.length) { hideAlts(); return; }
+    var nm = sizeLabel(sizeOf(v));
+    var h = '<p class="rf-alts__h"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d7a46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Need it sooner? In stock now in ' + esc(nm) + '</p>';
+    list.forEach(function (a) {
+      var low = a.x.q <= thr;
+      var url = a.p.u + (a.p.u.indexOf('?') > -1 ? '&' : '?') + 'variant=' + a.x.id;
+      h += '<a class="rf-alts__row" href="' + esc(url) + '">'
+        + (a.p.i ? '<img class="rf-alts__img" src="' + esc(a.p.i) + '" alt="" width="64" height="50" loading="lazy">' : '<span class="rf-alts__img" aria-hidden="true"></span>')
+        + '<span class="rf-alts__main"><span class="rf-alts__name">' + esc(a.p.n) + ' · ' + esc(nm) + '</span>'
+        + (a.p.d ? '<span class="rf-alts__desc">' + esc(a.p.d) + '</span>' : '')
+        + '<span class="rf-alts__stock' + (low ? ' rf-alts__stock--low' : '') + '">' + (low ? 'Only ' + a.x.q + ' left, ' : 'In stock, ') + READY + '</span></span>'
+        + '<span class="rf-alts__side"><span class="rf-alts__price">' + esc(a.x.pr) + (a.x.c ? '<span class="rf-alts__was">' + esc(a.x.c) + '</span>' : '') + '</span>'
+        + '<span class="rf-alts__btn">View ' + esc(nm) + '</span></span>'
+        + '<svg class="rf-alts__chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+        + '</a>';
+    });
+    h += '<div class="rf-alts__foot">' + (anyBf() ? 'Every hybrid includes the Black Friday free gifts, 100-night trial and 15-year guarantee.' : 'Every hybrid includes a 100-night trial and 15-year guarantee.')
+      + ' Each model has a different feel.</div>';
+    if (lastAlts !== h) { altsBox.innerHTML = h; lastAlts = h; }
+    keepAlts();
+    altsBox.hidden = false;
+  }
 
   function labelOptions() {
     allSelects().forEach(function (sel) {
@@ -160,9 +420,9 @@
         var v = null;
         for (var k in data) { if (data[k].o && data[k].o.indexOf(opt.value) > -1) { v = data[k]; break; } }
         if (!v) return;
-        var base = opt.value.replace(STRIP, '').trim();
+        var base = optBase(opt.value);
         var l = labelFor(v);
-        opt.textContent = l ? base + ' - ' + l : base;
+        opt.textContent = l ? base + ' ' + l : base;
         opt.dataset.rfLabelled = '1';
       });
     });
@@ -181,32 +441,116 @@
     return null;
   }
 
+  // 25 Nov 2026: the separate delivery notice is hidden; the Black Friday line is added inside the green delivery box instead.
+  var BF_LINE = bfOn ? 'Black Friday is our busiest time of year, so deliveries are taking a little longer than usual.' : 'Demand is high, so deliveries are taking a little longer than usual.';
+  function addBfLine() {
+    if (!document.body || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(document.body, 4, null), n, els = [];
+    while ((n = w.nextNode())) { if (/removal available at the checkout/i.test(n.nodeValue)) els.push(n.parentNode); }
+    els.forEach(function (el) {
+      if (!el || !el.closest || el.closest('script, style, [data-rf-restock], .rf-promise, .rf-alts, [data-rf-pre]')) return;
+      var k = 0;
+      while (el && el !== document.body && k < 3 && !/working days delivery/i.test(el.textContent || '')) { el = el.parentNode; k++; }
+      if (!el || el === document.body || (el.textContent || '').length > 260 || el.querySelector('.rf-bf-line')) return;
+      var s = document.createElement('span'); s.className = 'rf-bf-line'; s.textContent = BF_LINE; el.appendChild(s);
+    });
+  }
+
+  // 1 Dec 2026: per-size pre-order inside delivery mode. A variant with metafield custom.preorder_delivery (e.g. "early January")
+  // shows pre-order messaging for that size only: panel under the dropdown, button, dropdown label, order note, the green
+  // delivery box and the short "5-10 working days" lines in the product column. No Black Friday demand wording.
+  // Clear the variant metafield to put that size back on the general delivery messaging.
+  var PRE_DOT = '· Pre-order, ';
+  var RANGE_DAYS = delivRange + ' working days';
+  var preApplied = '', preNodes = [];
+  function restorePreNodes() {
+    preNodes.forEach(function (n) { if (n.isConnected && n.rfGen) { n.nodeValue = n.rfGen; } n.rfGen = ''; });
+    preNodes = [];
+  }
+  function syncPre(pd) {
+    pd = pd || '';
+    if (preApplied && preApplied !== pd) restorePreNodes();
+    preApplied = pd;
+    Array.prototype.forEach.call(document.querySelectorAll('.product__delivery-note'), function (el) {
+      if (pd) {
+        if (el.getAttribute('data-rf-pre') !== pd) {
+          if (!el.hasAttribute('data-rf-pre')) el.rfOrigHtml = el.innerHTML;
+          el.innerHTML = '<p>Pre-order: <strong>delivery in ' + esc(pd) + '</strong>, free to your room of choice - old mattress removal available at the checkout</p>';
+          el.setAttribute('data-rf-pre', pd);
+        }
+      } else if (el.hasAttribute('data-rf-pre')) {
+        if (el.rfOrigHtml) el.innerHTML = el.rfOrigHtml;
+        el.removeAttribute('data-rf-pre');
+      }
+    });
+    if (!pd || !document.createTreeWalker) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-product-holder], .product__page--info'), function (sc) {
+      var w = document.createTreeWalker(sc, 4, null), n, hits = [];
+      while ((n = w.nextNode())) { if (n.nodeValue.indexOf(RANGE_DAYS) > -1) hits.push(n); }
+      hits.forEach(function (t) {
+        var p = t.parentNode;
+        if (!p || !p.closest || p.closest('script, style, noscript, select, textarea, [data-rf-restock], .rf-alts, .rf-promise, [data-rf-pre]')) return;
+        t.rfGen = t.nodeValue; t.nodeValue = t.nodeValue.split(RANGE_DAYS).join(pd); preNodes.push(t);
+      });
+    });
+  }
+  function renderDelivNotice() {
+    var v = current(), pd = (v && v.pd) ? String(v.pd) : '';
+    if (pd) {
+      // Standard purple panel and normal button: no Black Friday wording or colours, so it can stay up after the sale.
+      var nm = sizeLabel(sizeOf(v));
+      show('<strong>' + (nm ? nm + ': pre-order.' : 'Pre-order.') + '</strong> Delivery in ' + esc(pd) + '. Order now and yours ships first.', '', '');
+      setButton('Pre-order now - delivery ' + pd, false); setNote('Pre-order: delivery ' + pd);
+    } else {
+      root.hidden = true;
+      setButton('', false); setNote(DELIV_NOTE);
+    }
+    hideAlts(); applyDelivText(); syncPre(pd); addBfLine();
+  }
+
   function render() {
     labelOptions();
+    keepAlts();
+    if (delivMode) { renderDelivNotice(); return; }
     var v = current();
     if (!v) {
       var pre = [], low = [], total = 0;
-      for (var k in data) { total++; var x = data[k]; var s = state(x); if (s === 'pre') pre.push(shortSize(sizeOf(x))); else if (s === 'low') low.push(shortSize(sizeOf(x)) + ' (' + x.q + ' left)'); }
+      for (var k in data) { total++; var x = data[k]; var s = state(x); if (s === 'pre') pre.push(sizeLabel(sizeOf(x))); else if (s === 'low') low.push(sizeLabel(sizeOf(x)) + ' (' + x.q + ' left)'); }
       var parts = [];
       if (low.length) parts.push('<strong>Low stock:</strong> ' + low.join(', ') + '.');
       if (pre.length) parts.push('<strong>Pre-order:</strong> ' + pre.join(', ') + '. Ships from ' + date + '.');
       var flagged = pre.length + low.length;
-      if (!flagged) { show('<strong>All sizes in stock,</strong> ' + READY + '.', true); }
-      else if (flagged < total) { parts.push('All other sizes in stock, ' + READY + '.'); show(parts.join(' '), false); }
-      else { show(parts.join(' '), false); }
-      setButton(''); setNote(''); toggleDelivery(false);
+      var bf = anyBf();
+      if (!flagged) {
+        if (bf) show('<strong>All sizes in stock ' + BFP + ',</strong> ' + READY + '.', 'bfcalm', '');
+        else show('<strong>All sizes in stock,</strong> ' + READY + '.', 'ok', '');
+      } else {
+        if (flagged < total) parts.push(bf ? 'All other sizes in stock at the sale price, ' + READY + '.' : 'All other sizes in stock, ' + READY + '.');
+        if (bf) show(parts.join(' '), pre.length ? 'bfdark' : 'bfgold', 'High Black Friday demand');
+        else show(parts.join(' '), '', '');
+      }
+      setButton('', false); setNote(''); toggleDelivery(false); hideAlts();
       return;
     }
-    var st = state(v), nm = shortSize(sizeOf(v));
+    var st = state(v), nm = sizeLabel(sizeOf(v)), bfv = isBf(v);
     if (st === 'pre') {
-      show('<strong>' + (nm ? nm + ': pre-order.' : 'Pre-order.') + '</strong> More stock arrives ' + date + '. Order now and yours ships first.', false);
-      setButton('Pre-order - ships from ' + date); setNote(NOTE_PREFIX + date); toggleDelivery(true);
+      if (bfv) {
+        show('<strong>' + (nm ? nm + ': pre-order ' + BFP + '.' : 'Pre-order ' + BFP + '.') + '</strong> More stock arrives ' + date + '. Order now to lock in your saving - pre-orders ship in the order they\'re placed.', 'bfdark', 'Black Friday · High demand');
+      } else {
+        show('<strong>' + (nm ? nm + ': pre-order.' : 'Pre-order.') + '</strong> More stock arrives ' + date + '. Order now and yours ships first.', '', '');
+      }
+      setButton('Pre-order now - ships from ' + date, bfv); setNote(NOTE_PREFIX + date); toggleDelivery(true); showAlts(v);
     } else if (st === 'low') {
-      show('<strong>Only ' + v.q + ' left' + (nm ? ' in ' + nm : '') + ',</strong> ' + READY + '. Next restock ' + date + '.', false);
-      setButton(''); setNote(''); toggleDelivery(false);
+      if (bfv) {
+        show('<strong>Only ' + v.q + ' left' + (nm ? ' in ' + nm : '') + ' ' + BFP + '.</strong> Ready for immediate dispatch. Once these go, the next stock ships from ' + date + '.', 'bfgold', 'Black Friday · Low stock');
+      } else {
+        show('<strong>Only ' + v.q + ' left' + (nm ? ' in ' + nm : '') + ',</strong> ' + READY + '. Next restock ' + date + '.', '', '');
+      }
+      setButton('', false); setNote(''); toggleDelivery(false); hideAlts();
     } else {
-      show('<strong>' + (nm ? nm + ': in stock,' : 'In stock,') + '</strong> ' + READY + '.', true);
-      setButton(''); setNote(''); toggleDelivery(false);
+      if (bfv) show('<strong>' + (nm ? nm + ': in stock ' + BFP + ',' : 'In stock ' + BFP + ',') + '</strong> ' + READY + '.', 'bfcalm', '');
+      else show('<strong>' + (nm ? nm + ': in stock,' : 'In stock,') + '</strong> ' + READY + '.', 'ok', '');
+      setButton('', false); setNote(''); toggleDelivery(false); hideAlts();
     }
   }
 
@@ -214,8 +558,8 @@
   document.addEventListener('change', function (e) { if (e.target && e.target.matches && e.target.matches('select[data-swatch-index^="' + pid + '-"]')) { setTimeout(render, 0); setTimeout(render, 250); setTimeout(render, 800); } }, true);
   document.addEventListener('booster:initialized', function () { setTimeout(function () { place(); render(); }, 50); setTimeout(render, 500); });
   window.addEventListener('load', function () { setTimeout(function () { place(); render(); }, 100); });
-  var last = key();
-  setInterval(function () { if (!root.isConnected && homeParent) { homeParent.appendChild(root); } var k = key(); if (k !== last) { last = k; render(); } else { applyNote(); } }, 400);
+  var last = key(), tick = 0;
+  setInterval(function () { tick++; if (!root.isConnected && homeParent) { homeParent.appendChild(root); } var k = key(); if (k !== last) { last = k; render(); } else { applyNote(); if (delivMode && tick % 2 === 0) { applyDelivText(); syncPre(preApplied); addBfLine(); } } }, 400);
   render();
   place();
 })();
