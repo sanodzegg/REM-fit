@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -82,8 +91,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -93,8 +100,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -103,9 +108,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_position": {
@@ -177,8 +180,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -187,9 +188,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_partner_position": {
@@ -271,9 +270,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_pressure": {
@@ -334,8 +331,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -345,8 +340,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -355,9 +348,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_back": {
@@ -418,8 +409,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -429,8 +418,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -439,9 +426,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_build": {
@@ -502,8 +487,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -513,8 +496,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -523,9 +504,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_couple_weight": {
@@ -597,8 +576,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -607,9 +584,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_temperature": {
@@ -670,8 +645,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -681,8 +654,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -691,9 +662,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_feel": {
@@ -765,8 +734,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -775,9 +742,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_materials": {
@@ -838,8 +803,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -849,8 +812,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -859,9 +820,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_size": {
@@ -1006,8 +965,6 @@
             "opt_4_extended": false,
             "opt_4_next": "",
             "opt_4_tension_op": "none",
-            "opt_4_tension_value": null,
-            "opt_4_tension_weight": null,
             "opt_5_value": "",
             "opt_5_label": "",
             "opt_5_hint": "",
@@ -1017,8 +974,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -1027,9 +982,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "q_budget": {
@@ -1101,8 +1054,6 @@
             "opt_5_extended": false,
             "opt_5_next": "",
             "opt_5_tension_op": "none",
-            "opt_5_tension_value": null,
-            "opt_5_tension_weight": null,
             "opt_6_value": "",
             "opt_6_label": "",
             "opt_6_hint": "",
@@ -1111,9 +1062,7 @@
             "opt_6_link": "",
             "opt_6_extended": false,
             "opt_6_next": "",
-            "opt_6_tension_op": "none",
-            "opt_6_tension_value": null,
-            "opt_6_tension_weight": null
+            "opt_6_tension_op": "none"
           }
         },
         "email": {
@@ -1156,8 +1105,7 @@
             "boost_1_amount": -2,
             "boost_2_when": "who=guest",
             "boost_2_amount": 2.5,
-            "boost_3_when": "",
-            "boost_3_amount": null
+            "boost_3_when": ""
           }
         },
         "p_supreme3000": {
@@ -1183,11 +1131,8 @@
             "feature_3": "Made in the UK",
             "exclude_unless": "",
             "boost_1_when": "",
-            "boost_1_amount": null,
             "boost_2_when": "",
-            "boost_2_amount": null,
-            "boost_3_when": "",
-            "boost_3_amount": null
+            "boost_3_when": ""
           }
         },
         "p_ortho4000": {
@@ -1245,9 +1190,7 @@
             "boost_1_when": "coupleWeight=heavy",
             "boost_1_amount": 0.75,
             "boost_2_when": "",
-            "boost_2_amount": null,
-            "boost_3_when": "",
-            "boost_3_amount": null
+            "boost_3_when": ""
           }
         },
         "p_natural_lux": {
@@ -1273,11 +1216,8 @@
             "feature_3": "Naturally temperature-regulating",
             "exclude_unless": "materials=natural,sizeExtended!=true",
             "boost_1_when": "",
-            "boost_1_amount": null,
             "boost_2_when": "",
-            "boost_2_amount": null,
-            "boost_3_when": "",
-            "boost_3_amount": null
+            "boost_3_when": ""
           }
         },
         "g_disc": {
