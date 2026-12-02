@@ -1,0 +1,140 @@
+{%- comment -%}
+  Redesign layout. Used by templates that set "layout": "redesign" (index.redesign.json, previewed at /?view=redesign).
+  Loads none of the Booster CSS or JS (rem-fit.css, global-scss, booster.js, jQuery): sections here are styled by
+  redesign.tokens.css and rf-base.css only. See DESIGN.md.
+
+  The tracking and app code below is copied from theme.liquid. If you change it there, change it here too.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <script>
+      var head = document.head;
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = "https://211074.t.hyros.com/v1/lst/universal-script?ph=2c888a2db60febf2ddb0973b61c57bdab606464ce824d38392d27509619a18bc&tag=!clicked&origin=SHOPIFY&ref_url=" + encodeURI(document.URL) ;
+      head.appendChild(script);
+    </script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      {{ page_title }}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%}Preview templates (?view=redesign) stay out of search results until they replace the live page.{%- endcomment -%}
+    {%- if template.suffix == 'redesign' %}
+      <meta name="robots" content="noindex, follow">
+    {%- endif %}
+    {% render 'layout__favicon' %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    {{ 'redesign.tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'rf-base.css' | asset_url | stylesheet_tag }}
+
+    {% capture h_content %}
+      {{ content_for_header }}
+    {% endcapture %}
+    {{
+      h_content
+      | remove: 'https:\/\/s3.eu-west-1.amazonaws.com\/production-klarna-il-shopify-osm\/a6c5e37d3b587ca7438f15aa90b429b47085a035\/rem-fit-uk.myshopify.com-1708626902082.js?shop=rem-fit-uk.myshopify.com'
+    }}
+
+    {% unless settings.headHTML == blank %}
+      {{ settings.headHTML }}
+    {% endunless %}
+    {% unless settings.headJS == blank %}
+      <script>
+        {{ settings.headJS }}
+      </script>
+    {% endunless %}
+
+    <script type="text/javascript">
+      var _conv_page_type = "{{ request.page_type }}";
+      var _conv_category_id = "{{ collection.id }}";
+      var _conv_category_name = "{{ collection.title }}";
+      var _conv_product_sku = "{{ product.selected_or_first_available_variant.sku }}";
+      var _conv_product_name = '{{ product.title }}';
+      var _conv_product_price = "{{ product.price_min | money_without_currency }}";
+      var _conv_customer_id = "{{ customer.id }}";
+      var _conv_custom_v1 = "{{ product.tags.first }}";
+      var _conv_custom_v2 = "{{ collection.current_type }}";
+      var _conv_custom_v3 = "{{ cart.item_count }}";
+      var _conv_custom_v4 = "{{ cart.total_price | money_without_currency }}";
+    </script>
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "xbg1rj5w2u");
+    </script>
+
+    {% render 'schema-organization' %}
+    {% render 'schema-breadcrumbs' %}
+  </head>
+
+  <body class="rf rf-template--{{ template.name }}{% if template.suffix %} rf-template--{{ template.name }}-{{ template.suffix }}{% endif %}">
+    {% unless settings.bodyHTML == blank %}
+      {{ settings.bodyHTML }}
+    {% endunless %}
+
+    <a class="rf-skip" href="#MainContent">Skip to content</a>
+
+    {% sections 'rf-header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'rf-footer-group' %}
+
+    {% unless settings.bodyJS == blank %}
+      <script>
+        {{ settings.bodyJS }}
+      </script>
+    {% endunless %}
+
+    <!-- Gorgias Chat Widget Start -->
+    <script>
+      var initGorgiasChatPromise = (window.GorgiasChat) ? window.GorgiasChat.init() : new Promise(function (resolve) { window.addEventListener('gorgias-widget-loaded', function () { resolve(); })});
+
+      initGorgiasChatPromise.then(function () {
+        var timer = setInterval(function () {
+          var chatButtonHead = document.querySelector('#gorgias-chat-container')?.querySelector('#chat-button')?.contentWindow.document.querySelector('head');
+          if (!chatButtonHead || ![...chatButtonHead?.children].some(x => x.getAttribute("data-emotion"))) {
+            return;
+          }
+          clearInterval(timer);
+
+          var buttonStyle = document.createElement('style');
+          var scale = 0.75;
+          var paddingStyles = 'padding-right: 0px; padding-bottom: 0px; position: relative;left: 15px;top: 11px;';
+          buttonStyle.textContent = `#mountHere{ transform: scale(${scale}); transition: transform 200ms ease; ${paddingStyles} }`;
+          chatButtonHead.appendChild(buttonStyle);
+        }, 50);
+      });
+
+      // Hide the Gorgias chat button on mobile. It can be injected after 2s on slow connections, so wait for it
+      setTimeout(function() {
+        if (window.innerWidth > 768) return;
+        var tries = 0;
+        var hideChatButton = setInterval(function() {
+          var iframe = document.getElementById('chat-button');
+          if (iframe) iframe.style.display = 'none';
+          if (iframe || ++tries > 120) clearInterval(hideChatButton);
+        }, 250);
+      }, 2000);
+    </script>
+    <!-- Gorgias Chat Widget End -->
+
+    {% render 'inject-js-after-scroll-or-click' %}
+  </body>
+</html>

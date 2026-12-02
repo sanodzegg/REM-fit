@@ -2,7 +2,7 @@
  
 Rules for building REM-Fit pages and sections. Everything here comes from the approved homepage redesign. When something isn't covered, copy the nearest existing homepage section. Don't invent a new pattern.
  
-Tokens live in `tokens.css`. Use the variables, not raw hex values.
+Tokens live in `assets/redesign.tokens.css`. Use the variables, not raw hex values. Shared reset, layout, buttons and links live in `assets/rf-base.css`.
  
 Visual reference (the approved homepage canvas): https://claude.ai/artifact/NzKHTqjVqavbmGjCyNdyeP
  

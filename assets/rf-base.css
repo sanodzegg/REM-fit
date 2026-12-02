@@ -1,0 +1,169 @@
+/* REM-Fit redesign base: reset, layout and shared pieces from DESIGN.md.
+   Needs redesign.tokens.css first. Everything is scoped to .rf (the <body> in layout/redesign.liquid,
+   or a section's root element) so these rules also work inside the old theme.liquid.
+   The reset uses :where() to keep its specificity at one class, so section styles override it. */
+
+/* ---------- Reset ---------- */
+.rf {
+  font-family: var(--rf-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--rf-ink);
+  background: var(--rf-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body.rf { margin: 0; }
+.rf *, .rf *::before, .rf *::after { box-sizing: border-box; }
+.rf :where(p, h1, h2, h3, h4, h5, h6, figure, blockquote, dl, dd) { margin: 0; }
+.rf :where(h1, h2, h3, h4, h5, h6) { font-weight: 900; text-wrap: balance; }
+.rf :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.rf :where(em, i) { font-style: normal; }
+.rf :where(a) { color: inherit; text-decoration: none; }
+.rf :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.rf :where(input, select, textarea) { font: inherit; color: inherit; }
+.rf :where(input, textarea)::placeholder { color: var(--rf-placeholder); opacity: 1; }
+.rf :where(img, svg, video, picture) { display: block; max-width: 100%; }
+.rf :where(img) { height: auto; }
+.rf :focus-visible { outline: 3px solid var(--rf-orange); outline-offset: 2px; }
+.rf #MainContent:focus { outline: 0; }
+
+.rf-skip {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  padding: 12px 20px; border-radius: var(--rf-r-pill);
+  background: var(--rf-purple); color: var(--rf-white);
+  font-size: 15px; font-weight: 800;
+}
+.rf-skip:focus { top: 16px; }
+.rf-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Colour pairs (DESIGN.md 2) ----------
+   Sections set one background class. Children read the --rf-c-* variables, so the same
+   component works on light and dark backgrounds. */
+.rf, .rf-bg-white, .rf-bg-lav {
+  --rf-c-heading: var(--rf-purple);
+  --rf-c-body: var(--rf-ink-2);
+  --rf-c-muted: var(--rf-ink-muted);
+  --rf-c-link: var(--rf-purple);
+  --rf-c-hl: var(--rf-orange-text);
+  --rf-c-eyebrow: var(--rf-orange-text);
+}
+.rf-bg-purple, .rf-bg-deep {
+  --rf-c-heading: var(--rf-white);
+  --rf-c-body: var(--rf-lav-soft);
+  --rf-c-muted: var(--rf-lav-soft);
+  --rf-c-link: var(--rf-peach);
+  --rf-c-hl: var(--rf-peach);
+  --rf-c-eyebrow: var(--rf-peach);
+}
+.rf-bg-white { background: var(--rf-white); color: var(--rf-ink); }
+.rf-bg-lav { background: var(--rf-lav-tint); color: var(--rf-ink); }
+.rf-bg-purple { background: var(--rf-purple); color: var(--rf-white); }
+.rf-bg-deep { background: var(--rf-purple-deep); color: var(--rf-white); --rf-c-muted: var(--rf-lav-muted); }
+
+/* ---------- Layout (DESIGN.md 4) ---------- */
+.rf-wrap { width: 100%; max-width: var(--rf-max); margin-inline: auto; padding-inline: var(--rf-gutter); }
+.rf-section { padding-block: var(--rf-section-y); }
+
+/* Section header: H2 then lead; side by side (7fr 5fr) from 1100px */
+.rf-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.rf-h2 {
+  font-size: 36px; line-height: 1.02; font-weight: 900;
+  letter-spacing: var(--rf-track-display);
+  color: var(--rf-c-heading); text-wrap: balance;
+}
+.rf-lead { max-width: 33em; font-size: 17px; line-height: 1.55; font-weight: 600; color: var(--rf-c-body); }
+.rf-hl { color: var(--rf-c-hl); }
+.rf-eyebrow { font-size: 13px; line-height: 1.2; font-weight: 900; color: var(--rf-c-eyebrow); }
+
+/* Mobile and tablet rail: scrolls sideways and bleeds to the screen edge. Sections set the desktop layout. */
+@media (max-width: 1099px) {
+  .rf-rail {
+    display: flex; gap: 12px;
+    margin-inline: calc(var(--rf-gutter) * -1); padding-inline: var(--rf-gutter);
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--rf-gutter);
+    scrollbar-width: none;
+  }
+  .rf-rail::-webkit-scrollbar { display: none; }
+  .rf-rail > * { flex: 0 0 74%; scroll-snap-align: start; }
+}
+
+/* ---------- Buttons and links (DESIGN.md 6) ---------- */
+.rf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px; border-radius: var(--rf-r-pill);
+  font-size: 16px; font-weight: 900; line-height: 1.2; text-align: center;
+  transition: transform var(--rf-fast), background-color var(--rf-fast), color var(--rf-fast);
+}
+.rf-btn:hover { transform: translateY(-1px); }
+.rf-btn:active { transform: translateY(1px); }
+/* Primary on light */
+.rf-btn--primary { background: var(--rf-purple); color: var(--rf-white); }
+.rf-btn--primary:hover { background: var(--rf-orange); color: var(--rf-ink); }
+/* Primary on purple */
+.rf-btn--light { min-height: 56px; padding: 0 28px; font-size: 17px; background: var(--rf-white); color: var(--rf-purple); }
+.rf-btn--light:hover { background: var(--rf-lav-tint); }
+/* Orange CTA (quiz, subscribe). Always ink text. */
+.rf-btn--orange { background: var(--rf-orange); color: var(--rf-ink); }
+.rf-btn--orange:hover { background: var(--rf-orange-hover); }
+
+/* Round icon button: purple on light, white overlay on purple */
+.rf-icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rf-purple); color: var(--rf-white);
+  transition: transform var(--rf-fast), background-color var(--rf-fast), color var(--rf-fast);
+}
+.rf-icon-btn:hover { transform: translateY(-1px); background: var(--rf-orange); color: var(--rf-ink); }
+.rf-icon-btn:active { transform: scale(.98); }
+.rf-icon-btn--lg { width: 52px; height: 52px; }
+.rf-bg-purple .rf-icon-btn, .rf-bg-deep .rf-icon-btn { background: var(--rf-on-dark-12); color: var(--rf-white); }
+.rf-bg-purple .rf-icon-btn:hover, .rf-bg-deep .rf-icon-btn:hover { background: var(--rf-on-dark-22); color: var(--rf-white); }
+
+/* Underline link: purple on light, white on purple */
+.rf-link {
+  display: inline-block; font-size: 16px; font-weight: 800;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  transition: transform var(--rf-fast);
+}
+.rf-link:hover { transform: translateY(-1px); }
+.rf-link:active { transform: translateY(1px); }
+
+/* Arrow link: 14px/900 plus a 16px arrow. Peach on purple, purple on light. */
+.rf-arrow-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 900; color: var(--rf-c-link);
+  transition: transform var(--rf-fast);
+}
+.rf-arrow-link svg { width: 16px; height: 16px; transition: transform var(--rf-fast) var(--rf-ease); }
+.rf-arrow-link:hover svg { transform: translateX(3px); }
+
+/* ---------- Breakpoints: tablet 700px+, desktop 1100px+ ---------- */
+@media (min-width: 700px) {
+  .rf-head { gap: 12px; margin-bottom: 32px; }
+  .rf-h2 { font-size: 52px; }
+  .rf-lead { font-size: 18px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .rf-rail > * { flex-basis: 280px; }
+}
+@media (min-width: 1100px) {
+  .rf-head { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: end; margin-bottom: 40px; }
+  .rf-h2 { font-size: 64px; line-height: .98; }
+  .rf-lead { font-size: 19px; padding-bottom: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf *, .rf *::before, .rf *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
