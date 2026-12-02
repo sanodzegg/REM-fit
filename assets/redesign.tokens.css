@@ -1,0 +1,86 @@
+/* REM-Fit design tokens. Source of truth: approved homepage redesign (Dec 2026).
+   See DESIGN.md for when to use each token. */
+:root {
+  /* Brand purples */
+  --rf-purple: #3F2155;        /* primary brand, dark sections, primary buttons, headings on light */
+  --rf-purple-deep: #2B1640;   /* topbar, footer, panels inside purple sections */
+  --rf-purple-mid: #58327A;    /* chip hover on purple, slider track */
+
+  /* Orange */
+  --rf-orange: #F0602A;        /* accent fills only: CTAs, active tabs, pins, bars, badges */
+  --rf-orange-hover: #FF7A47;  /* hover for orange fills */
+  --rf-orange-text: #C2410C;   /* orange as small text on light backgrounds (eyebrows) */
+  --rf-peach: #FFB59A;         /* links and highlights on purple backgrounds only */
+  --rf-peach-soft: #FFE7DB;    /* soft orange card surface */
+  --rf-peach-tint: #FFF1EA;    /* award pill surface */
+  --rf-rust: #9A3412;          /* text on peach-tint */
+
+  /* Lavender neutrals */
+  --rf-lav-tint: #F3EFF8;      /* light section background, soft surfaces, hover on white */
+  --rf-lav-line: #ECE6F3;      /* hairlines on white */
+  --rf-lav-200: #E6DDF1;       /* hover on lav surfaces, bar gradient start */
+  --rf-lav-300: #C9B7DF;       /* bar gradient end */
+  --rf-lav-soft: #D9CFE6;      /* secondary text on purple */
+  --rf-lav-text: #E4DCEE;      /* body text in purple cards */
+  --rf-lav-hero: #EAE3F2;      /* hero subcopy on purple */
+  --rf-lav-muted: #BFB2D0;     /* small labels on purple-deep */
+  --rf-lav-fine: #9C92AC;      /* fine print on purple-deep */
+
+  /* Ink */
+  --rf-ink: #121317;           /* default text on white, text on orange */
+  --rf-ink-strong: #2E2838;    /* list and bar labels */
+  --rf-ink-2: #4B4459;         /* body copy on light backgrounds */
+  --rf-ink-muted: #6B6378;     /* captions, sources, slider end labels */
+  --rf-placeholder: #8A8199;   /* input placeholder */
+  --rf-white: #FFFFFF;
+
+  /* Third party */
+  --rf-trustpilot: #00B67A;
+
+  /* Overlays on purple */
+  --rf-on-dark-08: rgba(255, 255, 255, .08); /* tile on purple */
+  --rf-on-dark-10: rgba(255, 255, 255, .10); /* payment chips */
+  --rf-on-dark-12: rgba(255, 255, 255, .12); /* icon buttons */
+  --rf-on-dark-14: rgba(255, 255, 255, .14); /* dividers, chips */
+  --rf-on-dark-16: rgba(255, 255, 255, .16); /* tile hover */
+  --rf-on-dark-22: rgba(255, 255, 255, .22); /* outline pill border, icon button hover */
+  --rf-on-dark-28: rgba(255, 255, 255, .28); /* inactive pager dots */
+
+  /* Type */
+  --rf-font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rf-track-display: -.03em;
+  --rf-track-title: -.01em;
+
+  /* Layout */
+  --rf-max: 1440px;
+  --rf-gutter: 16px;           /* 32px from 700px, 56px from 1100px */
+  --rf-section-y: 56px;        /* 80px from 700px, 112px from 1100px */
+
+  /* Radius */
+  --rf-r-pill: 999px;
+  --rf-r-xl: 28px;             /* review cards */
+  --rf-r-lg: 26px;             /* feature panels, spotlight, statement band */
+  --rf-r-md: 24px;             /* tiles, category cards, hero panel */
+  --rf-r-card: 22px;           /* small dark cards, stat tiles */
+  --rf-r-sm: 16px;             /* inner panels, list rows */
+  --rf-r-xs: 14px;             /* chips, badge plates */
+  --rf-r-thumb: 12px;          /* thumbnails */
+  --rf-r-tag: 8px;             /* payment chips */
+
+  /* Shadow */
+  --rf-shadow-card: 0 18px 40px rgba(63, 33, 85, .16);
+  --rf-shadow-pin: 0 4px 12px rgba(18, 19, 23, .28);
+  --rf-shadow-plate: 0 4px 14px rgba(43, 22, 64, .18);
+  --rf-shadow-knob: 0 2px 6px rgba(63, 33, 85, .3);
+
+  /* Motion */
+  --rf-ease: cubic-bezier(.2, .7, .2, 1);
+  --rf-ease-spring: cubic-bezier(.3, 1.4, .5, 1);
+  --rf-fast: .15s;
+}
+@media (min-width: 700px) {
+  :root { --rf-gutter: 32px; --rf-section-y: 80px; }
+}
+@media (min-width: 1100px) {
+  :root { --rf-gutter: 56px; --rf-section-y: 112px; }
+}
