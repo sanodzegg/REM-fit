@@ -246,6 +246,12 @@
             "noMargin": true
           }
         },
+        "product_page_delivery_note_rfxmas": {
+          "type": "productPageDeliveryNote",
+          "settings": {
+            "text": "<p>🎄 <strong>Guaranteed delivery before Christmas</strong> on orders placed by 1pm on 7 December. Free delivery to your room of choice - old mattress removal available at the checkout. Excludes Small Single and EU Single.</p>"
+          }
+        },
         "ppATC": {
           "type": "productPageATC",
           "settings": {
@@ -448,6 +454,7 @@
         "dividebuy_spread_the_cost_dividebuyproduct_r4Bdxc",
         "freegiftbundle_WEt8zE",
         "ppSwatch",
+        "product_page_delivery_note_rfxmas",
         "ppATC",
         "49659766-1623-4eb2-b106-2a8952aaefb1",
         "product_page_upgrades_7BwfxH",
