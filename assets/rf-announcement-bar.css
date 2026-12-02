@@ -1,0 +1,87 @@
+/* Redesign topbar (sections/rf-announcement-bar.liquid). DESIGN.md 7 "Topbar".
+   Needs redesign.tokens.css and rf-base.css first. Class prefix: rf-ab. */
+.rf-ab {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+.rf-ab__in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+.rf-ab__msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 560px;
+  min-width: 0;
+}
+
+/* All messages share one grid cell, so the bar keeps the height of the tallest one
+   and nothing jumps when a message wraps to two lines on small phones. */
+.rf-ab__slides {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  text-align: center;
+}
+.rf-ab__slide {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+}
+.rf-ab__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s var(--rf-ease);
+}
+
+/* Linked message: white underline link (DESIGN.md 2, purple pairs) at topbar size */
+.rf-ab__link {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rf-on-dark-28);
+  transition: transform var(--rf-fast), text-decoration-color var(--rf-fast);
+}
+.rf-ab__link:hover { transform: translateY(-1px); text-decoration-color: currentColor; }
+.rf-ab__link:active { transform: translateY(1px); }
+
+/* Arrows: 36px circle as in the canvas. The hit area is 44px wide and the full 40px bar tall
+   (DESIGN.md 6 asks for 44px targets; the bar is 40px). Negative margins keep the 36px footprint. */
+.rf-ab__arrow {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  margin-inline: -4px;
+  opacity: .8;
+  transition: opacity var(--rf-fast), transform var(--rf-fast);
+}
+.rf-ab__arrow::before {
+  content: "";
+  position: absolute;
+  inset: 2px 4px;
+  border-radius: 50%;
+  transition: background-color var(--rf-fast);
+}
+.rf-ab__arrow svg { position: relative; }
+.rf-ab__arrow:hover { opacity: 1; transform: translateY(-1px); }
+.rf-ab__arrow:hover::before { background: var(--rf-on-dark-12); }
+.rf-ab__arrow:active { transform: translateY(1px); }
+.rf-ab__arrow:focus-visible { outline: 0; opacity: 1; }
+.rf-ab__arrow:focus-visible::before { outline: 3px solid var(--rf-orange); outline-offset: 2px; }
+
+/* Arrows do nothing until the script loads, so keep their space but hide them */
+rf-announcement-bar:not(:defined) .rf-ab__arrow { visibility: hidden; }
+
+@media (min-width: 700px) {
+  .rf-ab { font-size: 14px; line-height: 20px; }
+}

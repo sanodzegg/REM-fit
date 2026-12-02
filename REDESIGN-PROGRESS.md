@@ -23,7 +23,8 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | # | Piece | Status | Notes |
 |---|---|---|---|
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
-| 1 | Header: topbar, nav, mega menu, mobile drawer | Waiting for prompt | |
+| 1a | Header: announcement bar (topbar) | Done, 2 Dec | `rf-announcement-bar`, checked at 390 and 1440 on the development theme |
+| 1b | Header: nav, mega menu, mobile drawer | Waiting for prompt | Canvas: "Menus" page (`Menu`, `MegaGallery`, `Quiz` boards) |
 | 2 | Hero | Waiting for prompt | |
 | 3 | Awards and promises | Waiting for prompt | |
 | 4 | Shop the range (shop by sleeper) | Waiting for prompt | |
@@ -44,7 +45,9 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 |---|---|
 | [layout/redesign.liquid](layout/redesign.liquid) | Clean layout: Nunito, tokens, `rf-base.css`, tracking copied from `theme.liquid`, then the header group, `content_for_layout` and the footer group. No Booster CSS, `booster.js` or jQuery. |
 | [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. No sections yet. |
-| [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Empty. |
+| [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Holds the announcement bar with its four default messages. |
+| [sections/rf-announcement-bar.liquid](sections/rf-announcement-bar.liquid) | Announcement bar (topbar). Class prefix `rf-ab`. Loads its own CSS and JS. |
+| [assets/rf-announcement-bar.css](assets/rf-announcement-bar.css) / [.js](assets/rf-announcement-bar.js) | Topbar styles, and the `<rf-announcement-bar>` custom element that runs the rotation. |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
 
@@ -71,6 +74,40 @@ Checked on the development theme on 2 December: Rebuy Smart Cart, Gorgias, Klavi
 - Buttons and links: `.rf-btn` with `--primary` (on light), `--light` (on purple) or `--orange`. Also `.rf-icon-btn` (and `--lg`), `.rf-link`, `.rf-arrow-link`.
 - The highlighted phrase in headings uses `--rf-orange-text` on light backgrounds rather than `--rf-orange`, following the DESIGN.md 12 contrast rule.
 
+### Customisation (what the client can change)
+
+The client must be able to run these sections from the theme editor, without being able to change every detail.
+
+- **Editable:**
+  - copy, links and images, and the products or collections a section uses
+  - repeating items (messages, cards, links) as blocks, which can be added, removed and reordered
+  - on/off toggles for optional parts
+  - behaviour such as auto-rotate and its timing
+- **Not editable:** colours, fonts, sizes, spacing and radii. These come from DESIGN.md, so the design can't drift.
+- Setting labels and help text are written in plain English for a non-developer. Each section ships with real defaults, in its schema `presets` and in the group or template JSON.
+
+| Section | What the client can change |
+|---|---|
+| Announcement bar | Messages, up to 6 blocks, each with text and an optional link. Auto-rotate on or off. Time per message, 3 to 10 seconds (default 5). |
+
+### Section notes
+
+**Announcement bar.** Built from DESIGN.md 7 and the canvas topbar:
+- Purple-deep, 40px tall.
+- Text 13/18px at weight 700, rising to 14/20px from 700px.
+- The message area is up to 560px wide, between two 36px arrows.
+
+Behaviour:
+- One message shows at a time. All messages share a grid cell, so the bar never jumps in height.
+- Rotation pauses on hover, on keyboard focus, when the bar is off screen and in a background tab.
+- It stops for good once the shopper uses the arrows. It never runs with reduced motion.
+- In the theme editor, selecting a message block shows that message and holds it.
+- With one message the arrows are hidden. With no messages the bar doesn't render.
+
+Two deliberate readings of DESIGN.md:
+- **Live region.** DESIGN.md 12 asks for `aria-live="polite"` on the rotating message. The live region is `off` while the bar rotates on its own and switches to `polite` once the shopper uses the arrows. Otherwise screen readers would be interrupted every 5 seconds, which the WAI carousel pattern advises against.
+- **Arrow size.** DESIGN.md 6 asks for 44px touch targets, but the bar is 40px tall. The arrows look like the canvas's 36px circles, but their hit area is 44px wide and 40px tall.
+
 ### Conventions
 
 - Each section uses its own class prefix, so styles never collide (DESIGN.md 7).
@@ -90,12 +127,14 @@ Checked on the development theme on 2 December: Rebuy Smart Cart, Gorgias, Klavi
 | 7 | **GTM tag uses jQuery.** An old Magento-era Google Ads remarketing tag in GTM-NFT2J24 (it checks `body.catalog-product-view`) calls `jQuery`. It already fails on live because GTM runs before jQuery loads. Not a regression, but whoever owns GTM should rewrite or remove it. | GTM owner | Open |
 | 8 | **Klarna `remove:` filter no longer works.** Klarna's script URL has changed, so the filter on `content_for_header` strips nothing. `theme check` flags it as an error. Kept in both layouts for now. | Us | Later |
 | 9 | **Fonts.** Nunito loads from Google Fonts, as DESIGN.md says. Self-hosting it on the Shopify CDN would be faster (`theme check` warns about remote assets). | Us | Later |
+| 10 | **Old top bar links.** Today's desktop-only top bar (`top-info-bar`) shows two link menus, `top-bar-menu` and `top-bar-menu-right-2`. The new design has no place for them. Decide whether they move to the nav or the footer, or are dropped. | Laurie | Open |
+| 11 | **Announcement bar content.** It is seeded with the canvas's four evergreen messages, which match the facts in today's live bar. None has a link yet. Seasonal lines (Black Friday and similar) are added as message blocks in the editor. | Laurie | Add links if wanted |
 
 ## Switch-over checklist (after approval)
 
 - [ ] Run `shopify theme list -s rem-fit-uk` and confirm which theme is live. Laurie's Claude sometimes publishes "(Claude)" copies, so diff the live theme against master before publishing anything.
 - [ ] Homepage: move the sections from `index.redesign.json` into `index.json` and set `"layout": "redesign"` there. With no suffix, the `noindex` tag goes away automatically.
-- [ ] Header and footer on every other page: render `rf-header-group` and `rf-footer-group` in `theme.liquid` in place of the old header, info bars and footer. Test early for old CSS leaking in, ideally around mid-December, not on the 24th.
+- [ ] Header and footer on every other page: render `rf-header-group` and `rf-footer-group` in `theme.liquid` in place of the old header, info bars (`top-info-bar` and `bottom-info-bar`) and footer. `theme.liquid` must also load Nunito, `redesign.tokens.css` and `rf-base.css`. Test early for old CSS leaking in, ideally around mid-December, not on the 24th.
 - [ ] Remove or adapt the old sticky-header JS in `theme.liquid`, which targets `#shopify-section-header--default`.
 - [ ] Check that the basket icon opens Rebuy Smart Cart and that the cart count updates.
 - [ ] Confirm the tracking list above still matches `theme.liquid`.
@@ -104,3 +143,8 @@ Checked on the development theme on 2 December: Rebuy Smart Cart, Gorgias, Klavi
 ## Log
 
 - **2 Dec 2026.** Decided on the separate layout and building in Booster. Added the layout, preview template, empty header and footer groups and `rf-base.css`. Fixed the token file name in DESIGN.md. Checked on the development theme. Master was caught up with live and published by the user; `REM-fit/master` is the live theme.
+- **2 Dec 2026, later.** Built the announcement bar (`rf-announcement-bar`) and added it to the header group with four default messages. Agreed the customisation rule: content and behaviour are editable, design tokens are not. Checked on the development theme:
+  - 40px tall, purple-deep, Nunito 700, 13px on mobile and 14px from 700px.
+  - All four messages fit on one line at 390px.
+  - Arrows go to the next and previous message and stop the rotation. The live region switches to `polite`.
+  - No new console errors. Theme check is clean for the new files.
