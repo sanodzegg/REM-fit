@@ -168,20 +168,28 @@
         "heading_Kq7Tzp": {
           "type": "heading",
           "settings": {
-            "heading": "BLACK FRIDAY SALE",
-            "accent": "Save Up To £270",
+            "heading": "OUR CHRISTMAS",
+            "accent": "GIFT TO YOU 🎄",
             "accent_new_line": true,
             "heading_tag": "h1",
             "size": 58,
             "color": "#ffffff",
-            "accent_color": "#d4a95a"
+            "accent_color": "#EDDFB4"
           }
         },
         "text_Vn3Rbx": {
           "type": "text",
           "settings": {
-            "text": "Save 10% off every mattress plus get 2 FREE luxury memory foam pillows and FREE Tencel cool pillow protectors (worth £159.97)",
+            "text": "<strong>Order any mattress and we'll add two luxury memory foam pillows, free.&nbsp;</strong>",
             "color": "#ffffff"
+          }
+        },
+        "text_kXgVJ4": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<strong>While stocks last.</strong>",
+            "color": "#EDDFB4"
           }
         },
         "button_tHamKi": {
@@ -254,7 +262,7 @@
         "small_print_7y67bm": {
           "type": "small_print",
           "settings": {
-            "text": "100-night trial · 15-year guarantee · free delivery",
+            "text": "<strong>100-night trial · 15-year guarantee · free delivery</strong>",
             "color": "#ffffff"
           }
         },
@@ -297,7 +305,7 @@
             "heading_tag": "h1",
             "size": 62,
             "color": "#ffffff",
-            "accent_color": "#d4a95a"
+            "accent_color": "#EDDFB4"
           }
         },
         "text_gwbUJ9": {
@@ -368,7 +376,7 @@
             "heading_tag": "h1",
             "size": 62,
             "color": "#ffffff",
-            "accent_color": "#d4a95a"
+            "accent_color": "#EDDFB4"
           }
         },
         "text_nWzzVH": {
@@ -518,6 +526,7 @@
         "slide_Hq4Vnd",
         "heading_Kq7Tzp",
         "text_Vn3Rbx",
+        "text_kXgVJ4",
         "button_tHamKi",
         "button_Hd2Qsj",
         "rating_Zt6Ygf",
@@ -561,7 +570,7 @@
         "stacked_image_size": "large",
         "heading_font": "nunito_n9",
         "body_font": "nunito_n5",
-        "panel_background": "#131315",
+        "panel_background": "#3B2252",
         "media_background": "#eeeaf2"
       }
     },
@@ -2488,7 +2497,7 @@
       "settings": {
         "seo-title": "<h2>Better Sleep, Backed by Science (and 100,000+ Happy Customers)\n</h2>",
         "short-desc": "<p>Sleep isn’t just rest, it’s recovery. That’s why every REM-Fit product is designed to help you fall asleep faster, stay asleep longer, and wake up ready to take on the day.</p>",
-        "read-more-content": "<p><strong>Hybrid & Elite Mattresses</strong></p><p>Looking for pressure relief without losing support? Our <a href=\"https://www.rem-fit.co.uk/collections/rem-fit-hybrid-mattresses\"><span style=\"text-decoration:underline\">Hybrid mattresses</span></a> combine breathable memory foam with thousands of pocket springs to keep your spine aligned and your body cool. Want the ultimate upgrade? The <a href=\"https://www.rem-fit.co.uk/collections/elite-hybrid-mattresses\"><span style=\"text-decoration:underline\">Elite range</span></a> takes it further with advanced cooling layers and zoned support, built for deep, uninterrupted sleep.</p><p><strong>Toppers & Protectors</strong></p><p>Not ready to change your mattress? Add instant comfort with a <a href=\"https://www.rem-fit.co.uk/products/rem-fit-halo-topper\"><span style=\"text-decoration:underline\">luxury mattress topper</span></a>, or keep your sleep space fresh with our <a href=\"https://www.rem-fit.co.uk/collections/rem-fit-mattress-protectors\"><span style=\"text-decoration:underline\">waterproof protectors</span></a>, ideal for extending the life of your mattress and pillows.</p><p><strong>Hybrid & Cooling Pillows</strong></p><p>Neck pain? Restless nights? Our <a href=\"https://www.rem-fit.co.uk/collections/rem-fit-pillows\"><span style=\"text-decoration:underline\">Hybrid pillows</span></a> adjust to your shape while keeping their structure night after night. And if you run hot, our <a href=\"https://www.rem-fit.co.uk/products/rem-fit-500-cool-gel-pillow\"><span style=\"text-decoration:underline\">cooling gel pillows</span></a> regulate temperature so you don’t wake up tossing the covers off at 3 am.<br/><strong>Bed Frames & Kids Mattresses</strong></p><p>Build the perfect sleep setup with a durable <a href=\"https://www.rem-fit.co.uk/products/rem-fit-luxe-unity-bed-frame\"><span style=\"text-decoration:underline\">bed frame</span></a> or <a href=\"https://www.rem-fit.co.uk/products/rem-fit-divan-base\"><span style=\"text-decoration:underline\">divan</span></a>, or give your little ones the same support you enjoy with our <a href=\"https://www.rem-fit.co.uk/products/rem-fit-remy-kidz-mattress\"><span style=\"text-decoration:underline\">kids’ mattress collection</span></a>.</p><p><strong>Why choose REM-Fit?</strong> </p><p>Every order includes free next-day delivery, a 200-night trial, and a 15-year guarantee. No risk, just better sleep.</p>"
+        "read-more-content": "<p><strong>Hybrid & Elite Mattresses</strong></p><p>Looking for pressure relief without losing support? Our <a href=\"https://www.rem-fit.co.uk/collections/rem-fit-hybrid-mattresses\"><span style=\"text-decoration:underline\">Hybrid mattresses</span></a> combine breathable memory foam with thousands of pocket springs to keep your spine aligned and your body cool. Want the ultimate upgrade? The <a href=\"https://www.rem-fit.co.uk/collections/elite-hybrid-mattresses\"><span style=\"text-decoration:underline\">Elite range</span></a> takes it further with advanced cooling layers and zoned support, built for deep, uninterrupted sleep.</p><p><strong>Toppers & Protectors</strong></p><p>Not ready to change your mattress? Add instant comfort with a <a href=\"https://www.rem-fit.co.uk/products/rem-fit-halo-topper\"><span style=\"text-decoration:underline\">luxury mattress topper</span></a>, or keep your sleep space fresh with our <a href=\"https://www.rem-fit.co.uk/collections/rem-fit-mattress-protectors\"><span style=\"text-decoration:underline\">waterproof protectors</span></a>, ideal for extending the life of your mattress and pillows.</p><p><strong>Hybrid & Cooling Pillows</strong></p><p>Neck pain? Restless nights? Our <a href=\"https://www.rem-fit.co.uk/collections/rem-fit-pillows\"><span style=\"text-decoration:underline\">Hybrid pillows</span></a> adjust to your shape while keeping their structure night after night. And if you run hot, our <a href=\"https://www.rem-fit.co.uk/products/rem-fit-500-cool-gel-pillow\"><span style=\"text-decoration:underline\">cooling gel pillows</span></a> regulate temperature so you don’t wake up tossing the covers off at 3 am.<br/><strong>Bed Frames & Kids Mattresses</strong></p><p>Build the perfect sleep setup with a durable <a href=\"https://www.rem-fit.co.uk/products/rem-fit-luxe-unity-bed-frame\"><span style=\"text-decoration:underline\">bed frame</span></a> or <a href=\"https://www.rem-fit.co.uk/products/rem-fit-divan-base\"><span style=\"text-decoration:underline\">divan</span></a>, or give your little ones the same support you enjoy with our <a href=\"https://www.rem-fit.co.uk/products/rem-fit-remy-kidz-mattress\"><span style=\"text-decoration:underline\">kids’ mattress collection</span></a>.</p><p><strong>Why choose REM-Fit?</strong>&nbsp;</p><p>Every order includes free next-day delivery, a 200-night trial, and a 15-year guarantee. No risk, just better sleep.</p>"
       }
     },
     "178134146609fb6738": {
