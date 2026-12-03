@@ -52,7 +52,7 @@
 {%- assign rf_rd = product.metafields.custom.restock_date.value -%}
 {%- if rf_rd != blank -%}
 {%- assign rf_deliv_from = '2026-11-25' -%}
-{%- assign rf_deliv_range = '5-10' -%}{%- comment -%} 3 Dec 2026: per-product override, product metafield custom.delivery_days (e.g. 2-5) {%- endcomment -%}{%- if product.metafields.custom.delivery_days.value != blank -%}{%- assign rf_deliv_range = product.metafields.custom.delivery_days.value | strip -%}{%- endif -%}
+{%- assign rf_deliv_range = '2-5' -%}{%- comment -%} 3 Dec 2026: per-product override, product metafield custom.delivery_days (e.g. 2-5) {%- endcomment -%}{%- if product.metafields.custom.delivery_days.value != blank -%}{%- assign rf_deliv_range = product.metafields.custom.delivery_days.value | strip -%}{%- endif -%}
 {%- assign rf_promise_until = '' -%}
 {%- comment -%} 3 Dec 2026: Christmas guarantee headline in the green delivery box on mattresses in delivery mode (not on pre-order sizes). Shown up to and including this date (visitor's local date), then removed automatically. Blank = off. {%- endcomment -%}
 {%- assign rf_xmas_until = '2026-12-16' -%}
@@ -196,7 +196,7 @@
 
   // Delivery-window mode (23 Nov 2026): from data-deliv-from, mattresses show one delivery notice instead of stock states.
   var delivFrom = root.getAttribute('data-deliv-from') || '';
-  var delivRange = root.getAttribute('data-deliv-range') || '5-10';
+  var delivRange = root.getAttribute('data-deliv-range') || '2-5';
   function todayStr() {
     var m = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(window.location.search);
     if (m) return m[1];
