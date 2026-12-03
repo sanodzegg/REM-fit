@@ -299,8 +299,8 @@
         "heading_LYwECn": {
           "type": "heading",
           "settings": {
-            "heading": "RISK FREE",
-            "accent": "100-NIGHT SLEEP TRIAL",
+            "heading": "100-Night",
+            "accent": "Sleep Trial",
             "accent_new_line": true,
             "heading_tag": "h1",
             "size": 62,
@@ -370,8 +370,8 @@
         "heading_pwBdkj": {
           "type": "heading",
           "settings": {
-            "heading": "DIVAN BUNDLES  ",
-            "accent": "SAVE £200.",
+            "heading": "Divan Bundles",
+            "accent": "Save £200.",
             "accent_new_line": true,
             "heading_tag": "h1",
             "size": 62,
