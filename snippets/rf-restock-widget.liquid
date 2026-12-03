@@ -52,7 +52,7 @@
 {%- assign rf_rd = product.metafields.custom.restock_date.value -%}
 {%- if rf_rd != blank -%}
 {%- assign rf_deliv_from = '2026-11-25' -%}
-{%- assign rf_deliv_range = '5-10' -%}
+{%- assign rf_deliv_range = '5-10' -%}{%- comment -%} 3 Dec 2026: per-product override, product metafield custom.delivery_days (e.g. 2-5) {%- endcomment -%}{%- if product.metafields.custom.delivery_days.value != blank -%}{%- assign rf_deliv_range = product.metafields.custom.delivery_days.value | strip -%}{%- endif -%}
 {%- assign rf_promise_until = '' -%}
 {%- assign rf_rd_txt = rf_rd | date: '%-d %b' -%}
 {%- if product.metafields.custom.restock_text.value != blank -%}{%- assign rf_rd_txt = product.metafields.custom.restock_text.value -%}{%- endif -%}
@@ -444,6 +444,7 @@
   // 25 Nov 2026: the separate delivery notice is hidden; the Black Friday line is added inside the green delivery box instead.
   var BF_LINE = bfOn ? 'Black Friday is our busiest time of year, so deliveries are taking a little longer than usual.' : 'Demand is high, so deliveries are taking a little longer than usual.';
   function addBfLine() {
+    return; // 3 Dec 2026: the Black Friday / high demand line is no longer added to the green delivery box
     if (!document.body || !document.createTreeWalker) return;
     var w = document.createTreeWalker(document.body, 4, null), n, els = [];
     while ((n = w.nextNode())) { if (/removal available at the checkout/i.test(n.nodeValue)) els.push(n.parentNode); }

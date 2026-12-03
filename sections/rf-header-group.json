@@ -1,57 +1,6 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "Redesign header",
-  "sections": {
-    "announcement_bar": {
-      "type": "rf-announcement-bar",
-      "blocks": {
-        "message_trial": {
-          "type": "message",
-          "settings": {
-            "text": "100-night risk-free sleep trial"
-          }
-        },
-        "message_ghi": {
-          "type": "message",
-          "settings": {
-            "text": "Good Housekeeping approved, 8 years"
-          }
-        },
-        "message_divan": {
-          "type": "message",
-          "settings": {
-            "text": "Save £200 on a divan with any mattress"
-          }
-        },
-        "message_finance": {
-          "type": "message",
-          "settings": {
-            "text": "0% finance with Klarna, PayPal and more"
-          }
-        }
-      },
-      "block_order": [
-        "message_trial",
-        "message_ghi",
-        "message_divan",
-        "message_finance"
-      ],
-      "settings": {
-        "autoplay": true,
-        "speed": 5
-      }
-    }
-  },
-  "order": [
-    "announcement_bar"
-  ]
+  "sections": {},
+  "order": []
 }
