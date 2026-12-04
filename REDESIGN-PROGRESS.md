@@ -28,7 +28,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 |---|---|---|---|
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
 | 1a | Header: announcement bar (topbar) | Done, 4 Dec | `rf-announcement-bar`, added through the theme editor (df4f668). Checked at 390 and 1440 |
-| 1b | Header: nav, mega menu, mobile drawer | Waiting for prompt | Canvas: "Menus" page (`Menu`, `MegaGallery`, `Quiz` boards) |
+| 1b | Header: nav, mega menu, mobile drawer | Built, 5 Dec. Main menu and metafields set up 5 Dec. Still needs the drawer links menu (see "Nav data setup") | `rf-nav`. Checked on the development theme at 390, 768, 1023, 1024, 1100, 1279, 1280, 1400 and 1440, with a 17px Windows scrollbar from 1023 up |
 | 2 | Hero | Waiting for prompt | |
 | 3 | Awards and promises | Waiting for prompt | |
 | 4 | Shop the range (shop by sleeper) | Waiting for prompt | |
@@ -49,9 +49,12 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 |---|---|
 | [layout/redesign.liquid](layout/redesign.liquid) | Clean layout: Nunito, tokens, `rf-base.css`, tracking copied from `theme.liquid`, then the header group, `content_for_layout` and the footer group. No Booster CSS, `booster.js` or jQuery. |
 | [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. No sections yet. |
-| [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Holds the announcement bar with its four default messages. |
+| [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Holds the announcement bar (four default messages) and the nav (five Mega menu blocks seeded from the canvas). |
 | [sections/rf-announcement-bar.liquid](sections/rf-announcement-bar.liquid) | Announcement bar (topbar). Class prefix `rf-ab`. Loads its own CSS and JS. |
 | [assets/rf-announcement-bar.css](assets/rf-announcement-bar.css) / [.js](assets/rf-announcement-bar.js) | Topbar styles, and the `<rf-announcement-bar>` custom element that runs the rotation. |
+| [sections/rf-nav.liquid](sections/rf-nav.liquid) | Nav bar, desktop mega menus and the phone and tablet drawer. Class prefixes `rf-nav`, `rf-mm`, `rf-dr`. |
+| [snippets/rf-nav-product.liquid](snippets/rf-nav-product.liquid) | One product as a mega menu card or a drawer row: short name, firmness gauge, price and monthly price. |
+| [assets/rf-nav.css](assets/rf-nav.css) / [.js](assets/rf-nav.js) | Nav styles, and the `<rf-nav>` custom element (open and close, scroll lock, Rebuy basket, editor block selection). |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
 
@@ -93,6 +96,9 @@ The client must be able to run these sections from the theme editor, without bei
 | Section | What the client can change |
 |---|---|
 | Announcement bar | Messages, up to 6 blocks, each with text and an optional link. Auto-rotate on or off. Time per message, 3 to 10 seconds (default 5). |
+| Navigation | Logo (falls back to the Theme settings logo). Main menu and drawer links menu (Shopify menus). Sticky on or off. Search, help (with link) and account icons on or off. Price from which cards show a monthly price (default £250). Trustpilot line: on or off, score word, rating, review count. |
+| Navigation, Quiz button block (one) | The Find my mattress button in the bar and the drawer card: title, small line, link. Remove the block to hide it. |
+| Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
 ### Section notes
 
@@ -112,6 +118,66 @@ Two deliberate readings of DESIGN.md:
 - **Live region.** DESIGN.md 12 asks for `aria-live="polite"` on the rotating message. The live region is `off` while the bar rotates on its own and switches to `polite` once the shopper uses the arrows. Otherwise screen readers would be interrupted every 5 seconds, which the WAI carousel pattern advises against.
 - **Arrow size.** DESIGN.md 6 asks for 44px touch targets, but the bar is 40px tall. The arrows look like the canvas's 36px circles, but their hit area is 44px wide and 40px tall.
 
+**Nav.** Built from DESIGN.md 7 and the canvas "Menus" page (`Menu.dc.html`, `menu.css`, `rf.css`).
+
+Where the content comes from:
+- Nav links: the Shopify menu chosen in the section. Only two levels are used.
+- An item opens a mega menu when it links to a collection, has links nested under it, or has a Mega menu block. Anything else is a plain link (Topper).
+- Side links in the mega menu: the item's nested links.
+- Product cards: the Mega menu block's product list, else the first five products of the item's collection. Five cards fill the row. With fewer, the promo tile spans the empty columns.
+- "Shop all" link: the item's own link.
+- Card name: `custom.short_name`, else the title without "REM-Fit®". Firmness gauge: `custom.firmness`, hidden when empty. Its label comes from the number, with the same bands as the collection range section (under 4 Soft, under 7 Medium, under 9 Medium-firm, else Firm); no label metafield (decided 5 Dec). Price: lowest variant, with "from" when prices vary.
+- Monthly price: the product card bands (3 months up to £50, 6 up to £250, 9 up to £450, else 12), rounded to the pound. Shown from £250 by default, so pillows and bedding have none (see open item 2).
+
+Behaviour:
+- Mega menus open on click (decided 4 Dec), one at a time. They close on a second click, Escape (focus goes back to the button), the scrim, a click outside, tabbing out of the nav, or crossing the desktop breakpoint.
+- Each panel sits in the DOM right after its button, so keyboard users tab straight into it.
+- The drawer sits right after the burger for the same reason. Its categories are an accordion, one open at a time, and the first starts open, as on the canvas.
+- Page scroll is locked while anything is open. The panel can scroll inside itself on short screens.
+- Sticky is a section setting (decided 4 Dec), on by default. Only the nav sticks; the topbar scrolls away.
+- Search is an icon that goes to the search page. Its design comes later (decided 4 Dec).
+- Basket opens Rebuy Smart Cart when it has loaded, otherwise goes to `/cart`. The count updates on Rebuy's `rebuy:cart.change` event.
+- Theme editor: selecting a Mega menu block opens that panel (or its drawer category on smaller screens).
+- Theme editor only: a strip above the bar says why a block isn't showing (Mega menu item not in the menu, a second block for the same item, no item set, or a Quiz button without a title or link). Selecting that block highlights its line.
+
+Deliberate readings of DESIGN.md and the canvas:
+- **Desktop links from 1024px, not 1100px (decided 5 Dec), and the quiz button as an orange icon from 1024 to 1279px.** The full canvas bar (six links, the quiz button, four icons) needs a 1391px window once the 17px Windows scrollbar is counted. Laptops at 1024 to 1279px (1280-wide screens at 125% scaling, small Surface laptops, windows that aren't full screen) and iPads held sideways should get the links. Without the full quiz button the bar fits from 1024 with 28px to spare. So from 1024 to 1279px the quiz shows as a 44px orange icon in the account icon's place (same width), with its title and small line in a label on hover and keyboard focus. The full button and the account icon return at 1280. Without a Quiz button block the account icon stays. Tiers, measured with the scrollbar:
+  - 1024 to 1279px: links, orange quiz icon, search, basket (account icon hidden while there's a quiz block). Tighter link padding (6px). Mega menus have a 220px side column and four card columns. Cards come first and the promo takes the columns left over (at least one), so with four cards and a promo the fourth card hides.
+  - 1280 to 1399px: the full quiz button and the account icon come back (27px to spare at 1280). Five card columns, 220px side column.
+  - 1400px+: canvas spacing, help icon, 312px side column (9px to spare at 1400).
+  - The old 1280 breakpoint overflowed by 6px on 1280px Windows laptops. Fixed by the tighter spacing.
+  - The bar is 72px tall from 700px and 80px from 1100px, as in DESIGN.md.
+- **Open nav item is purple with white text**, as on the canvas `menu.css`. DESIGN.md 7 says "hovered or open link gets lav-tint". Hover is lav-tint.
+- **Account icon ignores the store's customer accounts setting.** That setting is off (`shop.customer_accounts_enabled` is false), yet the store links to My account from its top bar. The icon follows the section toggle and goes to `/account`.
+- **Drawer shows products, not the nested links**, as on the canvas. Links like Kids mattress go in the drawer links menu if they're needed on phones. An item that has nested links but no products lists its nested links in the drawer instead.
+- **Panel shadows are clipped above** so they don't cast a grey band onto the white bar.
+
+### Nav data setup
+
+**Menus** (Online Store, Navigation, Add menu). The menu name sets the handle the section uses, so use these names exactly.
+
+1. **Redesign main menu** (`redesign-main-menu`)
+
+| Item | Links to | Nested under it |
+|---|---|---|
+| Mattresses | Collection: Hybrid Mattresses | All hybrid mattresses (Hybrid Mattresses); Good Housekeeping approved (Good Housekeeping Approved Collection); Kids mattress (product: Remy Kidz Eco Mattress). Optional: Elite range, Black Friday deals |
+| Divan beds | Collection: Divan Beds | Chesterfield headboard, Cube headboard, Modern headboard (the three divan products) |
+| Bed frames | Collection: Bed frames (`bed-frames-1`, the 3 frames only) | none |
+| Pillows | Collection: Pillows | none |
+| Bedding | Collection: Mattress Protectors | none |
+| Topper | Product: REM-Fit Halo Memory Foam Topper | none |
+
+2. **Redesign drawer links** (`redesign-drawer-links`): Compare mattresses, Reviews, 100-night sleep trial, Support and FAQ, Register my guarantee, My account (`/account`).
+
+**Product metafields** (Settings, Custom data, Products, Add definition):
+
+| Name | Namespace and key | Type | Validation | Used for |
+|---|---|---|---|---|
+| Short name | `custom.short_name` | Single line text | none | Card and drawer name, for example "Pocket 1000 Hybrid" |
+| Firmness | `custom.firmness` | Decimal | min 1, max 10, 1 decimal place | Gauge and "7/10" |
+
+Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 7.5 Medium-firm, Natural Lux 7.5 Medium-firm, 4000 Ortho Elite 9 Firm (the old mega menu shows the same numbers).
+
 ### Conventions
 
 - Each section uses its own class prefix, so styles never collide (DESIGN.md 7).
@@ -125,17 +191,22 @@ Two deliberate readings of DESIGN.md:
 | # | Item | Owner | Status |
 |---|---|---|---|
 | 1 | **Prices.** Live prices differ from the canvas (Pocket 1000 is from £314.99 live, £349.99 on the canvas). Sections must take prices from Shopify. | Us | Rule noted |
-| 2 | **Monthly finance terms.** The product page splits price over 3, 6, 9 or 12 months by price band (under £50, £50 to £250, £250 to £450, £450+, rounded to the pound). The canvas shows pillows and protectors "over 3 months", but the product-page rule gives 6. Which is right? | Laurie | Open |
+| 2 | **Monthly finance terms.** The product page splits price over 3, 6, 9 or 12 months by price band (under £50, £50 to £250, £250 to £450, £450+, rounded to the pound). The canvas shows pillows and protectors "over 3 months", but the product-page rule gives 6. Which is right? The nav uses the product-page bands and only shows a monthly price from £250 (a setting), so pillows and bedding show none for now. | Laurie | Open |
 | 3 | **Trustpilot count.** DESIGN.md says "4.2 out of 5 from 2,914+ reviews, check the live count". Get the real numbers before launch. | Laurie | Open |
-| 4 | **Firmness (tension) data.** No product metafield holds firmness. Today it is hardcoded in snippets (6/10 Medium, 7/10 Medium-firm and so on). The mega menu, hero and shop-by-sleeper all need it. Decide where it lives: section settings or a product metafield. | Us and Laurie | Open |
-| 5 | **Search.** The canvas has a search button but no designed search state. | Us | Open |
-| 6 | **Quiz link.** "Find my mattress, 7 questions, 5% off" should point to the new Mattress Finder. That quiz is still an alternate template (`/pages/mattress-finder?view=mattress-quiz`), waiting for Laurie's sign-off. | Laurie | Open |
+| 4 | **Firmness (tension) data.** Decided 4 Dec: product metafields `custom.firmness`, plus `custom.short_name` for card names. See "Nav data setup". The hero and shop-by-sleeper will read the same fields. | Giorgi | Done 5 Dec: definitions created, five hybrids filled (Natural Lux is 7, not the canvas's 7.5). Other products use the title fallback |
+| 5 | **Search.** Decided 4 Dec: the nav has the icon only, linking to the search page. The search experience gets designed later. | Giorgi | Later |
+| 6 | **Quiz link.** "Find my mattress, 7 questions, 10% off" should point to the new Mattress Finder. That quiz is still an alternate template (`/pages/mattress-finder?view=mattress-quiz`), waiting for Laurie's sign-off. Until then the nav points to the Typeform quiz the old mega menu uses (`form.typeform.com/to/ABP9gLq0`). | Laurie | Open |
 | 7 | **GTM tag uses jQuery.** An old Magento-era Google Ads remarketing tag in GTM-NFT2J24 (it checks `body.catalog-product-view`) calls `jQuery`. It already fails on live because GTM runs before jQuery loads. Not a regression, but whoever owns GTM should rewrite or remove it. | GTM owner | Open |
 | 8 | **Klarna `remove:` filter no longer works.** Klarna's script URL has changed, so the filter on `content_for_header` strips nothing. `theme check` flags it as an error. Kept in both layouts for now. | Us | Later |
 | 9 | **Fonts.** Nunito loads from Google Fonts, as DESIGN.md says. Self-hosting it on the Shopify CDN would be faster (`theme check` warns about remote assets). | Us | Later |
 | 10 | **Old top bar links.** Today's desktop-only top bar (`top-info-bar`) shows two link menus, `top-bar-menu` and `top-bar-menu-right-2`. The new design has no place for them. Decide whether they move to the nav or the footer, or are dropped. | Laurie | Open |
 | 11 | **Announcement bar content.** It is seeded with the canvas's four evergreen messages, which match the facts in today's live bar. None has a link yet. Seasonal lines (Black Friday and similar) are added as message blocks in the editor. | Laurie | Add links if wanted |
-| 12 | **Quiz discount.** DESIGN.md and the canvas say the quiz gives "5% off". On 3 Dec the old mega menu (`header--link-submenu`) was changed to "10% off". Which is right for the new nav? | Laurie | Open |
+| 12 | **Quiz discount.** Decided 4 Dec: 10%, matching the old mega menu. DESIGN.md 6 updated. | Us | Done |
+| 13 | **Mega menu offers.** The blocks are seeded with the canvas copy: Save £200 on a divan, Save £150 on a bed frame (both with a mattress), Buy 2 protectors save 10% (15% on 3, 20% on 4), pillows save up to 20%. The old theme carries the same offers. Confirm they're still running. | Laurie | Open |
+| 14 | **"7 questions".** The quiz button says "7 questions, 10% off" (from the canvas). Check the quiz it links to really has 7 questions. | Laurie | Open |
+| 15 | **Elite range link.** The canvas lists "Elite range" under Mattresses. A collection `elite-hybrid-mattresses` exists but shows no products on the storefront. Fill and publish it, or leave the link out. | Laurie | Open |
+| 16 | **Nav departures from DESIGN.md.** Desktop links start at 1024px, not 1100px, with the quiz as an orange icon in place of the account icon from 1024 to 1279px, and the open item is purple as on the canvas (see "Nav" above). Approve or change. | Laurie | Open |
+| 17 | **Sleep Pod and the emoji quiz link.** Today's `main-menu` also has Sleep Pod and "Help Choose My Mattress". The canvas has neither (the quiz button replaces the second). A seventh item won't fit on a 1024px laptop. Decide where Sleep Pod goes (footer, drawer links or a Mattresses side link). | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -157,3 +228,9 @@ Two deliberate readings of DESIGN.md:
   - No new console errors. Theme check is clean for the new files.
 - **4 Dec 2026.** The announcement bar was committed (72bc27e). A theme-editor save on live (3 Dec, Shopify bot) and the later "catch up" commit wrote the header group back with no sections, so the bar no longer renders. Fix: add it again from the theme editor (Redesign header, Add section, Announcement bar; the preset brings the four messages). Decided: no carousel library, native rails. Started planning the nav.
 - **4 Dec 2026, later.** Opened the redesign template in the editor with the `previewPath` link (the page picker doesn't switch to it) and added the announcement bar back. Shopify's bot committed it (df4f668). It's working on live at `/?view=redesign`.
+- **5 Dec 2026.** Built the nav (`rf-nav`): bar, click-to-open mega menus and the drawer, from the user's decisions on 4 Dec (menus from Shopify, firmness from a product metafield, quiz 10% off, click not hover, sticky as a setting, search icon only). Seeded the header group with five Mega menu blocks from the canvas. Checked on the development theme against `main-menu` at 390, 768, 1279, 1280, 1400 and 1440: panels open one at a time, Escape returns focus, scroll locks, sticky holds, drawer accordion works, no new console errors, theme check clean. The group JSON now points at the new menus, so the nav shows no links until they're created.
+- **5 Dec 2026, later.** The firmness label now always comes from the number, with the same bands as the collection range section, so there is no `custom.firmness_label` metafield. Giorgi created `redesign-main-menu` and the `short_name` and `firmness` metafields. On the development theme, all six items render, and the five hybrid cards show short names and firmness (6, 7, 7.5, 7 and 9). `redesign-drawer-links` doesn't exist yet, so the drawer's extra links are empty.
+- **5 Dec 2026, evening.** The Find my mattress button is now a Quiz button block (one at most), not section settings. The Mega menu block's "Menu item" setting id changed from `item` to `title` so the editor sidebar names each block after its item. The header group JSON was updated to match. Kept the Shopify menu for the items and the blocks for the mega menu content: menus are store data and carry over to Dawn, nested side links are native there, and the nav still works with no blocks.
+- **5 Dec 2026, evening, later.** Added the editor-only setup notes to the nav. Tested on the development theme by forcing them on with a renamed block, a duplicate and a quiz with no link, then restored.
+- **5 Dec 2026, night.** Moved desktop links from 1280px to 1024px. Between 1024 and 1279px the quiz button leaves the bar, and mega menus get four card columns. The old 1280 setup overflowed by 6px on 1280px Windows laptops. Checked at 1023, 1024, 1100, 1279, 1280, 1400 and 1440 with a forced 17px scrollbar: the bar fits everywhere (28, 27 and 9px to spare at 1024, 1280 and 1400), and every mega menu is one row.
+- **5 Dec 2026, night, later.** From 1024 to 1279px the quiz is now an orange icon (clipboard with a tick) in the account icon's place, with a label on hover and focus. It has the same width, so the spare room is unchanged. Checked at 1023, 1024, 1279 and 1280 with the scrollbar: the icon and pill swap at the right widths, and the label shows on focus and stays on screen.

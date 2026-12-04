@@ -190,7 +190,7 @@ Cards and tiles separate by colour, not by borders or shadows. Hairlines (`--rf-
 - All buttons and links: hover `translateY(-1px)`, active `translateY(1px)` or `scale(.98)`, transitions .15s.
 - Focus: `outline: 3px solid var(--rf-orange); outline-offset: 2px` on `:focus-visible`.
 - Touch targets are 44px or larger.
-- The quiz CTA in the nav is a two-line pill. The title "Find my mattress" is 15px/900, the sub line "7 questions, 5% off" is 12px/800. A round ink 40px arrow button sits inside on the right.
+- The quiz CTA in the nav is a two-line pill. The title "Find my mattress" is 15px/900, the sub line "7 questions, 10% off" is 12px/800 (10% decided 4 Dec 2026, replacing the canvas's 5%). A round ink 40px arrow button sits inside on the right.
  
 ---
  
@@ -201,7 +201,7 @@ Each section uses its own class prefix so styles never collide. Keep that conven
 | Component | Key specs |
 |---|---|
 | Topbar | purple-deep, 40px tall, one centred rotating message (13/14px, 700), arrow buttons each side, rotates every 5s |
-| Nav | white, 64 / 72 / 80px tall. Logo 26 / 30px tall. Desktop links 16px/800 in 44px pill hit areas, hovered or open link gets lav-tint. Burger under 1100px. Cart count badge 18px orange circle with ink text |
+| Nav | white, 64 / 72 / 80px tall. Logo 26 / 30px tall. Desktop links 16px/800 in 44px pill hit areas, hovered or open link gets lav-tint. Burger under 1024px; from 1024 to 1279px the quiz button shows as a 44px orange icon in place of the account icon, with its label on hover and focus, to make room for the links (decided 5 Dec 2026). Cart count badge 18px orange circle with ink text |
 | Hero | purple, 50/50 split on desktop (min-height 680px), photo on top on mobile (240 / 360px tall). Firmness panel on purple-deep, radius 24. Firmness chips 4-up, selected chip white with purple text |
 | Firmness slider | 10px track. Fill orange. Knob 26px white with 6px orange border (hero), or 22px orange with 4px white border and knob shadow (spotlight) |
 | Trustpilot line | green stars, "Excellent" 900, then "4.2 out of 5 from 2,914+ Trustpilot reviews" (check the live count) |

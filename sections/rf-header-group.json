@@ -54,9 +54,186 @@
         "autoplay": true,
         "speed": 5
       }
+    },
+    "rf_nav_main": {
+      "type": "rf-nav",
+      "blocks": {
+        "quiz": {
+          "type": "quiz",
+          "settings": {
+            "title": "Find my mattress",
+            "text": "7 questions, 10% off",
+            "link": "https://form.typeform.com/to/ABP9gLq0"
+          }
+        },
+        "mega_mattresses": {
+          "type": "mega",
+          "settings": {
+            "title": "Mattresses",
+            "lead": "Five award-winning hybrids, from softest to firmest.",
+            "products": [
+              "rem-fit-3000-supreme-hybrid-mattress",
+              "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+              "rem-fit-5000-lux-elite-hybrid-mattress",
+              "rem-fit-natural-lux-hybrid-mattress",
+              "rem-fit-4000-ortho-elite-hybrid-mattress"
+            ],
+            "shop_all": "",
+            "highlight": "",
+            "quick_1_label": "Compare",
+            "quick_1_link": "shopify://pages/mattress-comparison-page",
+            "quick_1_icon": "compare",
+            "quick_2_label": "Reviews",
+            "quick_2_link": "shopify://pages/trustpilot-reviews",
+            "quick_2_icon": "reviews",
+            "quick_3_label": "100-night trial",
+            "quick_3_link": "shopify://pages/100-night-sleep-trial",
+            "quick_3_icon": "trial",
+            "promo_heading": "",
+            "promo_text": "",
+            "promo_button": "",
+            "promo_link": ""
+          }
+        },
+        "mega_divans": {
+          "type": "mega",
+          "settings": {
+            "title": "Divan beds",
+            "lead": "Padded luxury divans that hold up to 50 stone, headboard included.",
+            "products": [
+              "padded-luxury-divan-bed-chesterfield-headboard",
+              "rem-fit-divan-base",
+              "padded-luxury-divan-bed-modern-headboard"
+            ],
+            "shop_all": "",
+            "highlight": "",
+            "quick_1_label": "Reviews",
+            "quick_1_link": "shopify://pages/trustpilot-reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_link": "/policies/shipping-policy",
+            "quick_2_icon": "delivery",
+            "quick_3_label": "",
+            "quick_3_link": "",
+            "quick_3_icon": "none",
+            "promo_heading": "Save £200",
+            "promo_text": "On any divan bought with a mattress. Applied automatically at checkout.",
+            "promo_button": "Shop divan beds",
+            "promo_link": "shopify://collections/divan-beds"
+          }
+        },
+        "mega_frames": {
+          "type": "mega",
+          "settings": {
+            "title": "Bed frames",
+            "lead": "Reinforced upholstered frames that hold up to 40 stone.",
+            "products": [
+              "rem-fit-essence-unity-bed-frame",
+              "rem-fit-luxe-unity-bed-frame",
+              "rem-fit-signature-unity-bed-frame"
+            ],
+            "shop_all": "",
+            "highlight": "",
+            "quick_1_label": "Reviews",
+            "quick_1_link": "shopify://pages/trustpilot-reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_link": "/policies/shipping-policy",
+            "quick_2_icon": "delivery",
+            "quick_3_label": "",
+            "quick_3_link": "",
+            "quick_3_icon": "none",
+            "promo_heading": "Save £150",
+            "promo_text": "On any bed frame bought with a mattress.",
+            "promo_button": "Shop bed frames",
+            "promo_link": "shopify://collections/bed-frames-1"
+          }
+        },
+        "mega_pillows": {
+          "type": "mega",
+          "settings": {
+            "title": "Pillows",
+            "lead": "Cooling gel, pocket sprung and memory foam pillows. Save up to 20% when you buy more than one.",
+            "products": [
+              "rem-fit-500-cool-gel-pillow",
+              "rem-fit-deluxe-pocket-sprung-pillow",
+              "rem-fit-snow-pillow",
+              "rem-fit-bamboo-charcoal-pillow-choice-of-depths",
+              "400-memory-foam-crumbed-pillow"
+            ],
+            "shop_all": "",
+            "highlight": "",
+            "quick_1_label": "Reviews",
+            "quick_1_link": "shopify://pages/trustpilot-reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_link": "/policies/shipping-policy",
+            "quick_2_icon": "delivery",
+            "quick_3_label": "",
+            "quick_3_link": "",
+            "quick_3_icon": "none",
+            "promo_heading": "",
+            "promo_text": "",
+            "promo_button": "",
+            "promo_link": ""
+          }
+        },
+        "mega_bedding": {
+          "type": "mega",
+          "settings": {
+            "title": "Bedding",
+            "lead": "Protectors and bamboo bedding to keep your mattress fresh.",
+            "products": [
+              "rem-fit-500-silent-tencel-cool-mattress-protector",
+              "rem-fit-400-bamboo-mattress-protector",
+              "rem-fit-400-cotton-mattress-protector",
+              "rem-fit-luxury-bamboo-bedding-set"
+            ],
+            "shop_all": "",
+            "highlight": "",
+            "quick_1_label": "Reviews",
+            "quick_1_link": "shopify://pages/trustpilot-reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_link": "/policies/shipping-policy",
+            "quick_2_icon": "delivery",
+            "quick_3_label": "",
+            "quick_3_link": "",
+            "quick_3_icon": "none",
+            "promo_heading": "Buy 2, save 10%",
+            "promo_text": "Or 15% on 3 and 20% on 4 protectors.",
+            "promo_button": "Shop bedding",
+            "promo_link": "shopify://collections/rem-fit-mattress-protectors"
+          }
+        }
+      },
+      "block_order": [
+        "quiz",
+        "mega_mattresses",
+        "mega_divans",
+        "mega_frames",
+        "mega_pillows",
+        "mega_bedding"
+      ],
+      "name": "Navigation",
+      "settings": {
+        "menu": "redesign-main-menu",
+        "drawer_menu": "redesign-drawer-links",
+        "sticky": true,
+        "show_search": true,
+        "show_help": true,
+        "help_link": "shopify://pages/faq",
+        "show_account": true,
+        "finance_from": 250,
+        "show_trustpilot": true,
+        "tp_label": "Excellent",
+        "tp_rating": 4.2,
+        "tp_count": "2,914+"
+      }
     }
   },
   "order": [
-    "rf_announcement_bar_UKhxV7"
+    "rf_announcement_bar_UKhxV7",
+    "rf_nav_main"
   ]
 }

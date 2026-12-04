@@ -1,0 +1,103 @@
+{%- comment -%}
+  One product in the redesign nav (sections/rf-nav.liquid).
+
+  Accepts:
+  - product: the product
+  - layout: 'card' (desktop mega menu) or 'row' (mobile and tablet drawer)
+  - finance_min: lowest price, in pence, that shows a monthly price. false hides it.
+
+  Name: custom.short_name metafield, else the title without the "REM-Fit" prefix.
+  Firmness: custom.firmness metafield (1 to 10). The label comes from the number, with the same bands as
+  sections/custom--collection-rem-fit-range.liquid (under 4 Soft, under 7 Medium, under 9 Medium-firm, else Firm).
+  Monthly price: same bands as the product cards (3, 6, 9 or 12 months by price), rounded to the pound.
+{%- endcomment -%}
+{%- liquid
+  assign name = product.metafields.custom.short_name.value
+  if name == blank
+    assign name = product.title | remove_first: 'REM-Fit® ' | remove_first: 'REM-Fit '
+  endif
+
+  assign has_t = false
+  assign t = product.metafields.custom.firmness.value
+  if t != blank
+    assign has_t = true
+    assign t_num = t | times: 1.0
+    assign t_text = t_num | round: 1 | append: '' | remove: '.0'
+    assign t_fill = t_num | minus: 1 | times: 100 | divided_by: 9 | round: 1 | at_least: 0 | at_most: 100
+    if t_num < 4
+      assign t_label = 'Soft'
+    elsif t_num < 7
+      assign t_label = 'Medium'
+    elsif t_num < 9
+      assign t_label = 'Medium-firm'
+    else
+      assign t_label = 'Firm'
+    endif
+  endif
+
+  assign price = product.price_min
+  assign price_text = price | money
+  if product.price_varies
+    assign price_text = 'from ' | append: price_text
+  endif
+
+  assign has_fin = false
+  if finance_min and price >= finance_min
+    assign has_fin = true
+    if price <= 5000
+      assign months = 3
+    elsif price <= 25000
+      assign months = 6
+    elsif price <= 45000
+      assign months = 9
+    else
+      assign months = 12
+    endif
+    assign monthly = price | times: 1.0 | divided_by: months | divided_by: 100 | round | times: 100 | money_without_trailing_zeros
+  endif
+
+  assign image = product.featured_media.preview_image
+-%}
+
+{%- if layout == 'row' -%}
+  <a class="rf-dr__row" href="{{ product.url }}">
+    {%- if image -%}
+      {{ image | image_url: width: 104, height: 104, crop: 'center' | image_tag: width: 52, height: 52, loading: 'lazy', alt: '', class: 'rf-dr__row-img' }}
+    {%- else -%}
+      <span class="rf-dr__row-img" aria-hidden="true"></span>
+    {%- endif -%}
+    <span class="rf-dr__row-main">
+      <span class="rf-dr__row-name">{{ name | escape }}</span>
+      {%- if has_t -%}
+        <span class="rf-dr__row-sub">
+          <span class="rf-mm__gauge" aria-hidden="true"><span class="rf-mm__fill" style="width: {{ t_fill }}%"></span></span>
+          <span><span class="rf-visually-hidden">Firmness </span>{{ t_text }}/10, {{ t_label | escape }}</span>
+        </span>
+      {%- elsif has_fin -%}
+        <span class="rf-dr__row-sub">{{ monthly }}/month, {{ months }} months</span>
+      {%- endif -%}
+    </span>
+    <span class="rf-dr__row-price">{{ price_text }}</span>
+  </a>
+{%- else -%}
+  <a class="rf-mm__card" href="{{ product.url }}">
+    <span class="rf-mm__card-img">
+      {%- if image -%}
+        {{ image | image_url: width: 480, height: 480, crop: 'center' | image_tag: widths: '240, 360, 480', sizes: '(min-width: 1440px) 230px, 16vw', loading: 'lazy', alt: '' }}
+      {%- endif -%}
+    </span>
+    <span class="rf-mm__card-body">
+      <span class="rf-mm__name">{{ name | escape }}</span>
+      {%- if has_t -%}
+        <span class="rf-mm__t">
+          <span class="rf-mm__gauge" aria-hidden="true"><span class="rf-mm__fill" style="width: {{ t_fill }}%"></span></span>
+          <span><span class="rf-visually-hidden">Firmness </span>{{ t_text }}/10, {{ t_label | escape }}</span>
+        </span>
+      {%- endif -%}
+      <span class="rf-mm__price">
+        <strong>{{ price_text }}</strong>
+        {%- if has_fin -%}<span>or {{ monthly }} a month over {{ months }} months</span>{%- endif -%}
+      </span>
+    </span>
+  </a>
+{%- endif -%}

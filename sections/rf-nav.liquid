@@ -1,0 +1,839 @@
+{%- comment -%}
+  Redesign nav (DESIGN.md 7 "Nav", canvas "Menus" page). Class prefixes: rf-nav (bar), rf-mm (mega menu), rf-dr (drawer).
+
+  Links come from a Shopify menu (section setting "Main menu"). Two levels are used:
+  - Top-level items are the nav links. An item opens a mega menu when it links to a collection, has links
+    nested under it, or has a matching "Mega menu" block. Other items are plain links.
+  - Links nested under an item are its mega menu's side links.
+  - Product cards: the block's product list if set, else the first five products of the item's collection.
+  - A "Mega menu" block (matched to an item by title) adds an intro line, quick links, a highlighted side link
+    and a promo tile that fills the space when there are fewer than five cards. Its "Menu item" setting has the id
+    "title" so the editor sidebar lists each block by its item name.
+  - A "Quiz button" block (one at most) adds the Find my mattress button to the bar and the drawer.
+
+  Desktop (1024px+, see rf-nav.css): mega menus open on click. Under 1024px: the burger opens a drawer with the quiz card,
+  the same items as an accordion, an extra links menu and a Trustpilot line.
+
+  Editable: logo, menus, which icons show, sticky, monthly price threshold, Trustpilot line, blocks (mega menus, quiz button).
+  Fixed by DESIGN.md and the canvas: colours, type, sizes.
+{%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign drawer_menu = section.settings.drawer_menu
+
+  assign logo = section.settings.logo
+  if logo == blank
+    assign logo = settings.defaultLogo
+  endif
+
+  assign finance_min = false
+  if section.settings.finance_from != blank
+    assign finance_min = section.settings.finance_from | times: 100
+  endif
+
+  assign quiz = false
+  for b in section.blocks
+    if b.type == 'quiz' and b.settings.title != blank and b.settings.link != blank
+      assign quiz = b
+      break
+    endif
+  endfor
+  assign show_help = false
+  if section.settings.show_help and section.settings.help_link != blank
+    assign show_help = true
+  endif
+  assign show_account = false
+  if section.settings.show_account
+    assign show_account = true
+  endif
+
+  assign drawer_id = 'RfDrawer-' | append: section.id
+  assign desktop_items = ''
+  assign drawer_items = ''
+  assign drawer_first_open = false
+-%}
+
+{%- capture arrow_18 -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endcapture -%}
+{%- capture arrow_16 -%}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- endcapture -%}
+{%- capture chevron_down_16 -%}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>{%- endcapture -%}
+{%- capture chevron_down_20 -%}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>{%- endcapture -%}
+{%- capture chevron_right_18 -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>{%- endcapture -%}
+
+{%- for link in menu.links -%}
+  {%- liquid
+    assign key = link.title | handleize
+    assign mm = false
+    for b in section.blocks
+      if b.type != 'mega'
+        continue
+      endif
+      assign b_key = b.settings.title | handleize
+      if b_key != blank and b_key == key
+        assign mm = b
+        break
+      endif
+    endfor
+
+    assign products = false
+    if mm and mm.settings.products != blank
+      assign products = mm.settings.products
+    elsif link.type == 'collection_link' and link.object
+      assign products = link.object.products
+    endif
+    assign card_count = 0
+    if products
+      assign card_count = products.size | at_most: 5
+    endif
+
+    assign has_mega = false
+    if link.links.size > 0 or link.type == 'collection_link' or mm
+      assign has_mega = true
+    endif
+
+    assign shop_all = link.title | downcase | prepend: 'Shop all '
+    if mm and mm.settings.shop_all != blank
+      assign shop_all = mm.settings.shop_all
+    endif
+
+    # Cards and promo share five columns from 1280px, four from 1024 to 1279px (see rf-nav.css). In four
+    # columns the cards come first and the promo takes what's left, at least one column, so with four
+    # cards and a promo the fourth card hides. Cards past compact_cards get rf-mm__cell--wide.
+    assign has_promo = false
+    assign compact_cards = 4
+    if mm and mm.settings.promo_heading != blank and card_count < 5
+      assign has_promo = true
+      assign promo_span = 5 | minus: card_count
+      assign compact_span = 4 | minus: card_count | at_least: 1
+      assign compact_cards = 4 | minus: compact_span
+    endif
+
+    assign panel_id = 'RfMm-' | append: section.id | append: '-' | append: forloop.index
+    assign dr_panel_id = 'RfDr-' | append: section.id | append: '-' | append: forloop.index
+  -%}
+
+  {%- comment -%} Desktop item {%- endcomment -%}
+  {%- capture item -%}
+    <li class="rf-nav__item">
+      {%- if has_mega -%}
+        <button type="button" class="rf-nav__link" aria-expanded="false" aria-controls="{{ panel_id }}" data-rf-mm-trigger>
+          {{- link.title | escape }}{{ chevron_down_16 -}}
+        </button>
+        <div class="rf-mm" id="{{ panel_id }}" data-rf-mm-panel data-index="{{ forloop.index }}" hidden {% if mm %}{{ mm.shopify_attributes }}{% endif %}>
+          <div class="rf-wrap rf-mm__in">
+            <div class="rf-mm__side">
+              <div>
+                <p class="rf-mm__title">{{ link.title | escape }}</p>
+                {%- if mm and mm.settings.lead != blank -%}
+                  <p class="rf-mm__lead">{{ mm.settings.lead | escape }}</p>
+                {%- endif -%}
+              </div>
+              {%- if link.links.size > 0 -%}
+                {%- liquid
+                  assign hot_key = ''
+                  if mm
+                    assign hot_key = mm.settings.highlight | handleize
+                  endif
+                -%}
+                <ul class="rf-mm__plain">
+                  {%- for child in link.links -%}
+                    {%- assign child_key = child.title | handleize -%}
+                    <li>
+                      <a class="rf-mm__plain-link{% if hot_key != blank and child_key == hot_key %} is-hot{% endif %}" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>
+                        {{- child.title | escape }}{{ arrow_18 -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+
+            <div class="rf-mm__main">
+              <div class="rf-mm__head">
+                <a class="rf-mm__all" href="{{ link.url }}">{{ shop_all | escape }} {{ arrow_18 }}</a>
+                {%- if mm -%}
+                  {%- capture pills -%}
+                    {%- for i in (1..3) -%}
+                      {%- liquid
+                        assign k_label = 'quick_' | append: i | append: '_label'
+                        assign k_link = 'quick_' | append: i | append: '_link'
+                        assign k_icon = 'quick_' | append: i | append: '_icon'
+                        assign q_label = mm.settings[k_label]
+                        assign q_link = mm.settings[k_link]
+                        assign q_icon = mm.settings[k_icon]
+                      -%}
+                      {%- if q_label != blank and q_link != blank -%}
+                        <li>
+                          <a class="rf-mm__pill{% if q_icon == 'none' or q_icon == blank %} rf-mm__pill--plain{% endif %}" href="{{ q_link }}">
+                            {%- unless q_icon == 'none' or q_icon == blank -%}
+                              <span class="rf-mm__ico" aria-hidden="true">
+                                {%- case q_icon -%}
+                                  {%- when 'compare' -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+                                  {%- when 'reviews' -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+                                  {%- when 'trial' -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+                                  {%- when 'delivery' -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+                                {%- endcase -%}
+                              </span>
+                            {%- endunless -%}
+                            {{- q_label | escape -}}
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endcapture -%}
+                  {%- if pills != blank -%}
+                    <ul class="rf-mm__pills">{{ pills }}</ul>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+
+              {%- if card_count > 0 or has_promo -%}
+                <ul class="rf-mm__cards">
+                  {%- if card_count > 0 -%}
+                    {%- for p in products limit: 5 -%}
+                      <li class="rf-mm__cell{% if forloop.index > compact_cards %} rf-mm__cell--wide{% endif %}">{% render 'rf-nav-product', product: p, layout: 'card', finance_min: finance_min %}</li>
+                    {%- endfor -%}
+                  {%- endif -%}
+                  {%- if has_promo -%}
+                    <li class="rf-mm__promo{% if mm.settings.promo_image %} rf-mm__promo--img{% endif %}" style="--rf-mm-span: {{ promo_span }}; --rf-mm-span-c: {{ compact_span }}">
+                      {%- if mm.settings.promo_image -%}
+                        {{ mm.settings.promo_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 1440px) 560px, 40vw', loading: 'lazy', alt: '', class: 'rf-mm__promo-img' }}
+                      {%- endif -%}
+                      <p class="rf-mm__promo-h">{{ mm.settings.promo_heading | escape }}</p>
+                      {%- if mm.settings.promo_text != blank -%}
+                        <p class="rf-mm__promo-p">{{ mm.settings.promo_text | escape }}</p>
+                      {%- endif -%}
+                      {%- if mm.settings.promo_button != blank and mm.settings.promo_link != blank -%}
+                        <a class="rf-btn rf-btn--light rf-mm__promo-btn" href="{{ mm.settings.promo_link }}">{{ mm.settings.promo_button | escape }}</a>
+                      {%- endif -%}
+                    </li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- else -%}
+        <a class="rf-nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
+    </li>
+  {%- endcapture -%}
+  {%- assign desktop_items = desktop_items | append: item -%}
+
+  {%- comment -%} Drawer item (phones and tablets). The first item with a panel starts open, as on the canvas. {%- endcomment -%}
+  {%- capture item -%}
+    <li class="rf-dr__cat">
+      {%- if has_mega -%}
+        {%- liquid
+          assign dr_open = false
+          unless drawer_first_open
+            assign dr_open = true
+            assign drawer_first_open = true
+          endunless
+        -%}
+        <button type="button" class="rf-dr__cat-btn" aria-expanded="{{ dr_open }}" aria-controls="{{ dr_panel_id }}" data-rf-dr-trigger data-index="{{ forloop.index }}">
+          {{- link.title | escape }}{{ chevron_down_20 -}}
+        </button>
+        <div class="rf-dr__panel" id="{{ dr_panel_id }}"{% unless dr_open %} hidden{% endunless %}>
+          {%- if card_count > 0 -%}
+            <ul class="rf-dr__rows">
+              {%- for p in products limit: 5 -%}
+                <li>{% render 'rf-nav-product', product: p, layout: 'row', finance_min: finance_min %}</li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif link.links.size > 0 -%}
+            {%- comment -%} No products (for example an information item): list its nested links instead. {%- endcomment -%}
+            <ul class="rf-dr__sublinks">
+              {%- for child in link.links -%}
+                <li><a href="{{ child.url }}">{{ child.title | escape }}{{ chevron_right_18 }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <a class="rf-dr__all" href="{{ link.url }}">{{ shop_all | escape }} {{ arrow_16 }}</a>
+        </div>
+      {%- else -%}
+        <a class="rf-dr__cat-btn" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
+    </li>
+  {%- endcapture -%}
+  {%- assign drawer_items = drawer_items | append: item -%}
+{%- endfor -%}
+
+{%- comment -%}
+  Theme editor only: say why a block isn't showing. Each line carries its block's editor attributes, so
+  selecting that block in the sidebar highlights the line. Matching works like the loop above (by handle, so
+  capitals and punctuation don't matter, and the first block for an item wins).
+{%- endcomment -%}
+{%- liquid
+  assign editor_notes = ''
+  if request.design_mode
+    assign menu_keys = '|'
+    for link in menu.links
+      assign k = link.title | handleize
+      assign menu_keys = menu_keys | append: k | append: '|'
+    endfor
+    assign menu_titles = menu.links | map: 'title' | join: ', ' | escape
+    if menu.links.size == 0
+      assign editor_notes = '<li>The nav has no links. Choose a menu with items in the “Main menu” setting.</li>'
+    endif
+
+    assign used_keys = '|'
+    for b in section.blocks
+      assign note = ''
+      if b.type == 'mega'
+        assign k = b.settings.title | handleize
+        assign k_pipe = '|' | append: k | append: '|'
+        assign t = b.settings.title | escape
+        if k == blank
+          assign note = 'A Mega menu block has no menu item set, so it isn’t shown.'
+        elsif used_keys contains k_pipe
+          assign note = 'Mega menu “' | append: t | append: '” isn’t shown: another Mega menu block above it is already set to that item.'
+        elsif menu_keys contains k_pipe
+          assign used_keys = used_keys | append: k | append: '|'
+        elsif menu.links.size > 0
+          assign note = 'Mega menu “' | append: t | append: '” isn’t shown: the main menu has no item called that. Set its menu item to one of: ' | append: menu_titles | append: '.'
+        endif
+      elsif b.type == 'quiz'
+        if b.settings.title == blank or b.settings.link == blank
+          assign note = 'The Quiz button isn’t shown until it has a title and a link.'
+        endif
+      endif
+      if note != blank
+        assign editor_notes = editor_notes | append: '<li ' | append: b.shopify_attributes | append: '>' | append: note | append: '</li>'
+      endif
+    endfor
+  endif
+-%}
+
+{{ 'rf-nav.css' | asset_url | stylesheet_tag }}
+
+<rf-nav class="rf rf-nav{% if quiz %} rf-nav--quiz{% endif %}"{% if section.settings.sticky %} data-sticky{% endif %}>
+  {%- if editor_notes != blank -%}
+    <div class="rf-nav__notes" role="note">
+      <div class="rf-wrap">
+        <b>Navigation setup (only shown in the theme editor)</b>
+        <ul>{{ editor_notes }}</ul>
+      </div>
+    </div>
+  {%- endif -%}
+  <header class="rf-nav__bar">
+    <div class="rf-wrap rf-nav__in">
+      <button type="button" class="rf-nav__burger" aria-expanded="false" aria-controls="{{ drawer_id }}" aria-label="Menu" data-rf-nav-burger>
+        <svg class="rf-nav__burger-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="rf-nav__burger-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      {%- comment -%} Drawer sits right after the burger so it comes next in the tab order. {%- endcomment -%}
+      <div class="rf-dr" id="{{ drawer_id }}" data-rf-nav-drawer hidden>
+        <nav aria-label="Menu">
+          {%- if quiz -%}
+            <div class="rf-wrap rf-dr__quiz">
+              <a class="rf-dr__q" href="{{ quiz.settings.link }}">
+                <span class="rf-dr__q-t">
+                  <b>{{ quiz.settings.title | escape }}</b>
+                  {%- if quiz.settings.text != blank -%}<span>{{ quiz.settings.text | escape }}</span>{%- endif -%}
+                </span>
+                <span class="rf-dr__q-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </a>
+            </div>
+          {%- endif -%}
+
+          {%- if drawer_items != blank -%}
+            <ul class="rf-wrap rf-dr__cats">{{ drawer_items }}</ul>
+          {%- endif -%}
+
+          {%- if drawer_menu.links.size > 0 or section.settings.show_trustpilot -%}
+            <div class="rf-dr__more">
+              <div class="rf-wrap">
+                {%- if drawer_menu.links.size > 0 -%}
+                  <ul class="rf-dr__more-links">
+                    {%- for link in drawer_menu.links -%}
+                      <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}{{ chevron_right_18 }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
+                  {%- liquid
+                    assign tp_rating = section.settings.tp_rating | times: 1.0
+                    assign tp_full = tp_rating | floor
+                    assign tp_part = tp_rating | minus: tp_full | times: 20 | round: 1
+                  -%}
+                  <p class="rf-dr__tp">
+                    <svg width="94" height="16" viewBox="0 0 116 20" aria-hidden="true" focusable="false">
+                      {%- for i in (0..4) -%}
+                        {%- assign x = i | times: 24 -%}
+                        {%- if i < tp_full -%}
+                          <rect x="{{ x }}" width="20" height="20" fill="#00B67A"/>
+                        {%- else -%}
+                          <rect x="{{ x }}" width="20" height="20" fill="#DCDCE6"/>
+                          {%- if i == tp_full and tp_part > 0 -%}<rect x="{{ x }}" width="{{ tp_part }}" height="20" fill="#00B67A"/>{%- endif -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      <g fill="#fff">
+                        {%- for i in (0..4) -%}
+                          <path transform="translate({{ i | times: 24 }} 0)" d="M10 3.6l1.9 4 4.4.5-3.3 3 .9 4.4L10 13.3l-3.9 2.2.9-4.4-3.3-3 4.4-.5z"/>
+                        {%- endfor -%}
+                      </g>
+                    </svg>
+                    <span><span class="rf-visually-hidden">Trustpilot: </span><b>{{ section.settings.tp_label | escape }}</b> {{ tp_rating }} out of 5 from {{ section.settings.tp_count | escape }} reviews</span>
+                  </p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </nav>
+      </div>
+
+      <a class="rf-nav__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+        {%- if logo != blank -%}
+          {{ logo | image_url: height: 90 | image_tag: alt: '', loading: 'eager', fetchpriority: 'high' }}
+        {%- else -%}
+          <span class="rf-nav__logo-text">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+
+      {%- if desktop_items != blank -%}
+        <nav class="rf-nav__links" aria-label="Main">
+          <ul class="rf-nav__list">{{ desktop_items }}</ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if quiz -%}
+        {%- comment -%} The editor marker sits on this button only. Under 700px it's hidden, so rf-nav.js opens the drawer when the block is selected. {%- endcomment -%}
+        <a class="rf-nav__quiz" href="{{ quiz.settings.link }}" data-rf-nav-quiz {{ quiz.shopify_attributes }}>
+          <span class="rf-nav__quiz-t">
+            <b>{{ quiz.settings.title | escape }}</b>
+            {%- if quiz.settings.text != blank -%}<small>{{ quiz.settings.text | escape }}</small>{%- endif -%}
+          </span>
+          <span class="rf-nav__quiz-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        {%- comment -%} 1024 to 1279px only: the full button doesn't fit next to the links, so this orange icon takes the account icon's place. Its label shows on hover and keyboard focus. {%- endcomment -%}
+        {%- liquid
+          assign quiz_name = quiz.settings.title
+          if quiz.settings.text != blank
+            assign quiz_name = quiz_name | append: ', ' | append: quiz.settings.text
+          endif
+        -%}
+        <a class="rf-nav__quiz-ico" href="{{ quiz.settings.link }}" aria-label="{{ quiz_name | escape }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          <span class="rf-nav__quiz-tip" aria-hidden="true">
+            <b>{{ quiz.settings.title | escape }}</b>
+            {%- if quiz.settings.text != blank -%}<small>{{ quiz.settings.text | escape }}</small>{%- endif -%}
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.show_search -%}
+        <a class="rf-nav__icon" href="{{ routes.search_url }}" aria-label="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </a>
+      {%- endif -%}
+
+      {%- if show_help -%}
+        <a class="rf-nav__icon rf-nav__help" href="{{ section.settings.help_link }}" aria-label="Help and support">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2h.01"/></svg>
+        </a>
+      {%- endif -%}
+
+      {%- if show_account -%}
+        <a class="rf-nav__icon rf-nav__acc" href="{{ routes.account_url }}" aria-label="My account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+      {%- endif -%}
+
+      <a class="rf-nav__icon" href="{{ routes.cart_url }}" aria-label="Basket, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}" data-rf-nav-cart>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="rf-nav__count" data-rf-nav-count aria-hidden="true"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="rf-nav__scrim" data-rf-nav-scrim hidden></div>
+</rf-nav>
+
+<script src="{{ 'rf-nav.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Navigation",
+  "tag": "div",
+  "class": "rf-nav-section",
+  "limit": 1,
+  "max_blocks": 8,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Links come from a Shopify menu. An item that links to a collection, or has links nested under it, opens a mega menu with that collection's first five products. Add a Mega menu block to choose an item's products, or to add an intro line, quick links or a promo tile. Colours and sizes follow the REM-Fit design system and can't be changed here."
+    },
+    {
+      "type": "header",
+      "content": "Logo and menus"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Shown 26px tall on phones and 30px tall from tablets up. Leave empty to use the logo from Theme settings."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu",
+      "info": "Top-level items become the nav links. Links nested under an item become its mega menu's side links. A third level isn't used. Keep to about six short items so they fit on one line on laptops."
+    },
+    {
+      "type": "link_list",
+      "id": "drawer_menu",
+      "label": "Extra links on phones and tablets",
+      "info": "Listed at the bottom of the menu drawer, under the product categories. Add help, account and guarantee links here, since those icons only show on desktop."
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Keep the navigation on screen when scrolling",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true,
+      "info": "Goes to the search page."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_help",
+      "label": "Show help",
+      "default": true,
+      "info": "Shows on screens 1400px and wider. On smaller screens, put a help link in the extra links menu."
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Help link",
+      "info": "The icon stays hidden until this is set.",
+      "visible_if": "{{ section.settings.show_help }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account",
+      "default": true,
+      "info": "Shows on screens 1024px and wider, except from 1024 to 1279px when there's a Quiz button block: the quiz icon takes its place there. Goes to the account page, which asks shoppers to log in first."
+    },
+    {
+      "type": "paragraph",
+      "content": "The basket icon always shows. It opens the Rebuy cart and shows the number of items."
+    },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+    {
+      "type": "number",
+      "id": "finance_from",
+      "label": "Show the monthly price on products from (£)",
+      "default": 250,
+      "info": "Cards show \"or £X a month over N months\" from this price up, using the same 3, 6, 9 or 12 month bands as the product pages. Leave empty to hide it."
+    },
+    {
+      "type": "header",
+      "content": "Trustpilot line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trustpilot",
+      "label": "Show at the bottom of the menu drawer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tp_label",
+      "label": "Score word",
+      "default": "Excellent",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "range",
+      "id": "tp_rating",
+      "label": "Rating",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 4.2,
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "text",
+      "id": "tp_count",
+      "label": "Number of reviews",
+      "default": "2,914+",
+      "info": "Copy the current score and count from Trustpilot.",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quiz",
+      "name": "Quiz button",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "The Find my mattress button. Shows as a large card at the top of the menu drawer on phones and tablets, in the bar on tablets (700 to 1023px), and in the bar on screens 1280px and wider. From 1024 to 1279px the full button doesn't fit next to the links, so it shows as an orange icon in place of the account icon, with the title and small line on hover."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Find my mattress"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Small line",
+          "default": "7 questions, 10% off"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "The button stays hidden until this is set."
+        }
+      ]
+    },
+    {
+      "type": "mega",
+      "name": "Mega menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu item",
+          "info": "The title of the item this block belongs to, as it is in the menu. For example: Mattresses."
+        },
+        {
+          "type": "text",
+          "id": "lead",
+          "label": "Intro line",
+          "info": "One short sentence under the title."
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 5,
+          "info": "Up to five. Leave empty to show the first five products of the item's collection."
+        },
+        {
+          "type": "text",
+          "id": "shop_all",
+          "label": "Shop all link text",
+          "info": "Leave empty for \"Shop all\" and the item's title."
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Side link to highlight",
+          "info": "Shows one of the item's nested links in orange, for a sale. Type its title as it is in the menu."
+        },
+        {
+          "type": "header",
+          "content": "Quick links"
+        },
+        {
+          "type": "paragraph",
+          "content": "Small pill links next to Shop all. Each needs a label and a link."
+        },
+        {
+          "type": "text",
+          "id": "quick_1_label",
+          "label": "Link 1 label"
+        },
+        {
+          "type": "url",
+          "id": "quick_1_link",
+          "label": "Link 1"
+        },
+        {
+          "type": "select",
+          "id": "quick_1_icon",
+          "label": "Link 1 icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "compare", "label": "Compare" },
+            { "value": "reviews", "label": "Reviews (star)" },
+            { "value": "trial", "label": "Sleep trial (moon)" },
+            { "value": "delivery", "label": "Delivery (van)" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "quick_2_label",
+          "label": "Link 2 label"
+        },
+        {
+          "type": "url",
+          "id": "quick_2_link",
+          "label": "Link 2"
+        },
+        {
+          "type": "select",
+          "id": "quick_2_icon",
+          "label": "Link 2 icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "compare", "label": "Compare" },
+            { "value": "reviews", "label": "Reviews (star)" },
+            { "value": "trial", "label": "Sleep trial (moon)" },
+            { "value": "delivery", "label": "Delivery (van)" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "quick_3_label",
+          "label": "Link 3 label"
+        },
+        {
+          "type": "url",
+          "id": "quick_3_link",
+          "label": "Link 3"
+        },
+        {
+          "type": "select",
+          "id": "quick_3_icon",
+          "label": "Link 3 icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "compare", "label": "Compare" },
+            { "value": "reviews", "label": "Reviews (star)" },
+            { "value": "trial", "label": "Sleep trial (moon)" },
+            { "value": "delivery", "label": "Delivery (van)" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "header",
+          "content": "Promo tile"
+        },
+        {
+          "type": "paragraph",
+          "content": "Fills the empty space after the cards when there are fewer than five products. Hidden when there are five."
+        },
+        {
+          "type": "image_picker",
+          "id": "promo_image",
+          "label": "Background image",
+          "info": "Optional. Without one the tile is purple."
+        },
+        {
+          "type": "text",
+          "id": "promo_heading",
+          "label": "Heading",
+          "info": "Short, for example: Save £200"
+        },
+        {
+          "type": "text",
+          "id": "promo_text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "promo_button",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "promo_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Navigation",
+      "blocks": [
+        {
+          "type": "quiz"
+        },
+        {
+          "type": "mega",
+          "settings": {
+            "title": "Mattresses",
+            "lead": "Five award-winning hybrids, from softest to firmest.",
+            "quick_1_label": "Compare",
+            "quick_1_icon": "compare",
+            "quick_2_label": "Reviews",
+            "quick_2_icon": "reviews",
+            "quick_3_label": "100-night trial",
+            "quick_3_icon": "trial"
+          }
+        },
+        {
+          "type": "mega",
+          "settings": {
+            "title": "Divan beds",
+            "lead": "Padded luxury divans that hold up to 50 stone, headboard included.",
+            "quick_1_label": "Reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_icon": "delivery",
+            "promo_heading": "Save £200",
+            "promo_text": "On any divan bought with a mattress. Applied automatically at checkout.",
+            "promo_button": "Shop divan beds"
+          }
+        },
+        {
+          "type": "mega",
+          "settings": {
+            "title": "Bed frames",
+            "lead": "Reinforced upholstered frames that hold up to 40 stone.",
+            "quick_1_label": "Reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_icon": "delivery",
+            "promo_heading": "Save £150",
+            "promo_text": "On any bed frame bought with a mattress.",
+            "promo_button": "Shop bed frames"
+          }
+        },
+        {
+          "type": "mega",
+          "settings": {
+            "title": "Pillows",
+            "lead": "Cooling gel, pocket sprung and memory foam pillows. Save up to 20% when you buy more than one.",
+            "quick_1_label": "Reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_icon": "delivery"
+          }
+        },
+        {
+          "type": "mega",
+          "settings": {
+            "title": "Bedding",
+            "lead": "Protectors and bamboo bedding to keep your mattress fresh.",
+            "quick_1_label": "Reviews",
+            "quick_1_icon": "reviews",
+            "quick_2_label": "Delivery",
+            "quick_2_icon": "delivery",
+            "promo_heading": "Buy 2, save 10%",
+            "promo_text": "Or 15% on 3 and 20% on 4 protectors.",
+            "promo_button": "Shop bedding"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

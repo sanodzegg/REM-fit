@@ -1,0 +1,357 @@
+/* Redesign nav (sections/rf-nav.liquid). DESIGN.md 7 "Nav" and the approved canvas "Menus" page
+   (Menu.dc.html, menu.css, rf.css). Needs redesign.tokens.css and rf-base.css first.
+   Class prefixes: rf-nav (bar), rf-mm (desktop mega menu), rf-dr (phone and tablet drawer).
+   Sizes and radii without a token (20px cards, 12px side links, 10px row images) are the canvas values. */
+
+/* ---------- Section wrapper and sticky ---------- */
+.rf-nav-section { position: relative; z-index: 40; }
+.rf-nav-section:has(> .rf-nav[data-sticky]) { position: sticky; top: 0; }
+
+/* Page scroll is locked while a mega menu or the drawer is open */
+html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
+
+/* ---------- Bar ---------- */
+.rf-nav { display: block; position: relative; }
+.rf-nav__in { display: flex; align-items: center; gap: 8px; height: 64px; }
+
+.rf-nav__burger,
+.rf-nav__icon {
+  position: relative; flex: none;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  transition: background-color var(--rf-fast);
+}
+.rf-nav__burger:hover,
+.rf-nav__icon:hover { background: var(--rf-lav-tint); }
+.rf-nav__burger { margin-left: -10px; }
+.rf-nav__burger-close,
+.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-open { display: none; }
+.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-close { display: block; }
+
+.rf-nav__logo { display: block; flex: none; margin-right: auto; }
+.rf-nav__logo img { width: auto; height: 26px; }
+.rf-nav__logo-text { font-size: 22px; line-height: 1; font-weight: 900; color: var(--rf-purple); }
+
+.rf-nav__links,
+.rf-nav__help,
+.rf-nav__acc { display: none; }
+
+.rf-nav__count {
+  position: absolute; top: 4px; right: 2px;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--rf-orange); color: var(--rf-ink);
+  font-size: 11px; font-weight: 800; line-height: 18px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.rf-nav__count[hidden] { display: none; }
+
+/* Find my mattress: two-line orange pill with a round ink arrow (DESIGN.md 6). From 700px. */
+.rf-nav__quiz {
+  display: none; flex: none; align-items: center; gap: 12px;
+  height: 52px; padding: 0 6px 0 20px; border-radius: var(--rf-r-pill);
+  background: var(--rf-orange); color: var(--rf-ink); white-space: nowrap;
+  transition: background-color var(--rf-fast), transform var(--rf-fast);
+}
+.rf-nav__quiz:hover { background: var(--rf-orange-hover); transform: translateY(-1px); }
+.rf-nav__quiz:active { transform: translateY(1px); }
+.rf-nav__quiz-t { display: flex; flex-direction: column; line-height: 1.1; }
+.rf-nav__quiz-t b { font-size: 15px; font-weight: 900; }
+.rf-nav__quiz-t small { font-size: 12px; font-weight: 800; }
+.rf-nav__quiz-go {
+  display: grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--rf-ink); color: var(--rf-white);
+}
+.rf-nav__quiz-go svg { transition: transform .2s var(--rf-ease); }
+.rf-nav__quiz:hover .rf-nav__quiz-go svg { transform: translateX(3px); }
+
+/* Find my mattress as an orange icon, 1024 to 1279px only (see breakpoints). Same size as the other icons.
+   The label drops below it on hover and keyboard focus. */
+.rf-nav__quiz-ico {
+  display: none; position: relative; flex: none; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rf-orange); color: var(--rf-ink);
+  transition: background-color var(--rf-fast);
+}
+.rf-nav__quiz-ico:hover { background: var(--rf-orange-hover); }
+.rf-nav__quiz-tip {
+  position: absolute; top: calc(100% + 12px); left: 50%; z-index: 3;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 14px; border-radius: 12px;
+  background: var(--rf-purple-deep); color: var(--rf-white);
+  white-space: nowrap; text-align: left; pointer-events: none;
+  box-shadow: 0 12px 24px rgba(18, 19, 23, .2);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -4px);
+  transition: opacity var(--rf-fast), transform var(--rf-fast) var(--rf-ease), visibility 0s linear .15s;
+}
+.rf-nav__quiz-tip::before {
+  content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -6px;
+  border: 6px solid transparent; border-bottom-color: var(--rf-purple-deep);
+}
+.rf-nav__quiz-tip b { font-size: 15px; font-weight: 900; line-height: 1.2; }
+.rf-nav__quiz-tip small { font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--rf-lav-soft); }
+.rf-nav__quiz-ico:hover .rf-nav__quiz-tip,
+.rf-nav__quiz-ico:focus-visible .rf-nav__quiz-tip {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition: opacity var(--rf-fast), transform var(--rf-fast) var(--rf-ease), visibility 0s;
+}
+
+/* Scrim over the page under an open menu */
+.rf-nav__scrim {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
+  height: 100vh; background: rgba(18, 19, 23, .55);
+  animation: rf-nav-fade .2s var(--rf-ease);
+}
+.rf-nav__scrim[hidden] { display: none; }
+
+@keyframes rf-nav-fade { from { opacity: 0; } }
+@keyframes rf-nav-drop { from { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- Desktop links and mega menu (1024px+) ---------- */
+.rf-nav__list { display: flex; gap: 2px; }
+.rf-nav__link {
+  display: flex; align-items: center; gap: 4px;
+  height: 44px; padding: 0 10px; border-radius: var(--rf-r-pill);
+  font-size: 16px; font-weight: 800; white-space: nowrap;
+  transition: background-color var(--rf-fast), color var(--rf-fast);
+}
+.rf-nav__link:hover { background: var(--rf-lav-tint); }
+.rf-nav__link[aria-expanded="true"],
+.rf-nav__link[aria-expanded="true"]:hover { background: var(--rf-purple); color: var(--rf-white); }
+.rf-nav__link svg { transition: transform .2s var(--rf-ease); }
+.rf-nav__link[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* The panel sits inside its <li> for tab order, but is placed against the whole nav (rf-nav is the
+   nearest positioned ancestor), so it spans the full width under the bar. */
+.rf-mm {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
+  max-height: var(--rf-nav-room, 80vh); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--rf-lav-tint); color: var(--rf-ink);
+  box-shadow: 0 28px 48px rgba(18, 19, 23, .25);
+  clip-path: inset(0 0 -80px 0); /* shadow below only, not over the bar */
+  animation: rf-nav-drop .25s var(--rf-ease);
+}
+.rf-mm[hidden] { display: none; }
+.rf-mm__in { display: grid; grid-template-columns: 312px minmax(0, 1fr); gap: 40px; padding-block: 32px 40px; }
+
+.rf-mm__side { display: flex; flex-direction: column; gap: 24px; }
+.rf-mm__title { font-size: 30px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; color: var(--rf-purple); }
+.rf-mm__lead { margin-top: 8px; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--rf-ink-2); }
+
+.rf-mm__plain { display: flex; flex-direction: column; gap: 2px; margin-inline: -12px; }
+.rf-mm__plain-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 46px; padding: 0 12px; border-radius: var(--rf-r-thumb);
+  font-size: 17px; font-weight: 800; color: var(--rf-ink);
+  transition: background-color var(--rf-fast), color var(--rf-fast);
+}
+.rf-mm__plain-link svg {
+  flex: none; color: var(--rf-purple); opacity: 0; transform: translateX(-6px);
+  transition: opacity var(--rf-fast), transform var(--rf-fast) var(--rf-ease);
+}
+.rf-mm__plain-link:hover { background: var(--rf-white); color: var(--rf-purple); }
+.rf-mm__plain-link:hover svg,
+.rf-mm__plain-link:focus-visible svg { opacity: 1; transform: none; }
+.rf-mm__plain-link.is-hot,
+.rf-mm__plain-link.is-hot:hover { color: var(--rf-orange-text); }
+
+.rf-mm__main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rf-mm__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 36px; }
+.rf-mm__all { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 900; color: var(--rf-purple); }
+.rf-mm__all svg { transition: transform var(--rf-fast) var(--rf-ease); }
+.rf-mm__all:hover svg { transform: translateX(3px); }
+
+.rf-mm__pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rf-mm__pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 36px; padding: 0 14px 0 10px; border-radius: var(--rf-r-pill);
+  background: var(--rf-white); color: var(--rf-purple);
+  font-size: 14px; font-weight: 800;
+  transition: background-color var(--rf-fast), color var(--rf-fast);
+}
+.rf-mm__pill--plain { padding-left: 14px; }
+.rf-mm__pill:hover { background: var(--rf-purple); color: var(--rf-white); }
+.rf-mm__ico { display: grid; place-items: center; width: 20px; height: 20px; }
+
+.rf-mm__cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.rf-mm__cell { display: flex; }
+.rf-mm__card {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px; background: var(--rf-white);
+  transition: transform .2s var(--rf-ease), box-shadow .2s;
+}
+.rf-mm__card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(63, 33, 85, .16); }
+.rf-mm__card-img { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--rf-white); }
+.rf-mm__card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--rf-ease); }
+.rf-mm__card:hover .rf-mm__card-img img { transform: scale(1.05); }
+.rf-mm__card-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 14px 16px 16px; }
+.rf-mm__name { font-size: 16px; line-height: 1.25; font-weight: 900; color: var(--rf-purple); }
+.rf-mm__t { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--rf-ink-2); }
+.rf-mm__gauge {
+  position: relative; display: block; flex: none; overflow: hidden;
+  width: 100%; height: 6px; border-radius: 3px; background: var(--rf-lav-soft);
+}
+.rf-mm__fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; background: var(--rf-orange); }
+.rf-mm__price { display: flex; flex-direction: column; gap: 1px; margin-top: auto; padding-top: 4px; }
+.rf-mm__price strong { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rf-mm__price strong * { font: inherit; color: inherit; }
+.rf-mm__price > span { font-size: 12px; font-weight: 600; color: var(--rf-ink-2); font-variant-numeric: tabular-nums; }
+
+/* Promo tile: purple, or a photo under a purple-deep scrim. Spans the columns the cards leave empty. */
+.rf-mm__promo {
+  grid-column: span var(--rf-mm-span, 1);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  padding: 24px; border-radius: 20px;
+  background: var(--rf-purple); color: var(--rf-white);
+}
+.rf-mm__promo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rf-mm__promo--img::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(43, 22, 64, .55); }
+.rf-mm__promo > :not(.rf-mm__promo-img) { position: relative; z-index: 2; }
+.rf-mm__promo-h { font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -.02em; }
+.rf-mm__promo-p { max-width: 26em; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--rf-lav-hero); }
+.rf-mm__promo .rf-mm__promo-btn { align-self: flex-start; min-height: 48px; margin-top: 6px; padding: 0 22px; font-size: 16px; }
+
+/* ---------- Drawer (under 1100px) ---------- */
+.rf-dr {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
+  display: flex; flex-direction: column;
+  max-height: var(--rf-nav-room, 80vh); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--rf-white); color: var(--rf-ink);
+  box-shadow: 0 28px 48px rgba(18, 19, 23, .25);
+  clip-path: inset(0 0 -80px 0);
+  animation: rf-nav-drop .25s var(--rf-ease);
+}
+.rf-dr[hidden] { display: none; }
+
+.rf-dr__quiz { padding-block: 14px 6px; }
+.rf-dr__q {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 80px; padding: 14px 16px 14px 18px; border-radius: 20px;
+  background: var(--rf-orange); color: var(--rf-ink);
+  transition: background-color var(--rf-fast);
+}
+.rf-dr__q:hover { background: var(--rf-orange-hover); }
+.rf-dr__q-t { display: flex; flex: 1; flex-direction: column; gap: 2px; }
+.rf-dr__q-t b { font-size: 19px; line-height: 1.15; font-weight: 900; }
+.rf-dr__q-t span { font-size: 14px; font-weight: 700; }
+.rf-dr__q-go {
+  display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rf-ink); color: var(--rf-white);
+}
+
+.rf-dr__cats { display: flex; flex-direction: column; padding-block: 6px 14px; }
+.rf-dr__cat-btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 58px; font-size: 19px; font-weight: 900; text-align: left;
+}
+.rf-dr__cat-btn svg { flex: none; transition: transform .2s var(--rf-ease); }
+.rf-dr__cat-btn[aria-expanded="true"] { color: var(--rf-purple); }
+.rf-dr__cat-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.rf-dr__panel { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; }
+.rf-dr__panel[hidden] { display: none; }
+.rf-dr__rows { display: flex; flex-direction: column; gap: 6px; }
+.rf-dr__row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 12px 8px 8px; border-radius: var(--rf-r-sm);
+  background: var(--rf-lav-tint);
+  transition: background-color var(--rf-fast);
+}
+.rf-dr__row:hover { background: var(--rf-lav-200); }
+.rf-dr__row-img { flex: none; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--rf-white); }
+.rf-dr__row-main { flex: 1; min-width: 0; }
+.rf-dr__row-name { display: block; font-size: 15px; line-height: 1.25; font-weight: 900; color: var(--rf-purple); }
+.rf-dr__row-sub { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--rf-ink-2); }
+.rf-dr__row-sub .rf-mm__gauge { width: 44px; height: 5px; }
+.rf-dr__row-price { flex: none; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rf-dr__row-price * { font: inherit; color: inherit; }
+.rf-dr__all {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 2px 4px; font-size: 15px; font-weight: 900; color: var(--rf-purple);
+}
+.rf-dr__all svg { transition: transform var(--rf-fast) var(--rf-ease); }
+.rf-dr__all:hover svg { transform: translateX(3px); }
+
+.rf-dr__sublinks a,
+.rf-dr__more-links a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 46px; font-size: 16px; font-weight: 700;
+}
+.rf-dr__more { background: var(--rf-lav-tint); padding-block: 16px 24px; }
+.rf-dr__tp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--rf-ink-2);
+}
+.rf-dr__tp:first-child { margin-top: 0; }
+.rf-dr__tp b { font-weight: 900; color: var(--rf-ink); }
+
+/* ---------- Theme editor only: why a block isn't showing ---------- */
+.rf-nav__notes {
+  background: var(--rf-peach-tint); color: var(--rf-rust);
+  border-bottom: 1px solid var(--rf-peach-soft);
+  font-size: 14px; font-weight: 700; line-height: 1.4;
+}
+.rf-nav__notes .rf-wrap { padding-block: 10px; }
+.rf-nav__notes b { font-weight: 900; }
+.rf-nav__notes ul { margin: 4px 0 0; padding-left: 20px; list-style: disc; }
+
+/* ---------- Breakpoints ----------
+   Tablet from 700px. Desktop links from 1024px, not 1100px as DESIGN.md says (decided 5 Dec), so laptops
+   at 1024 to 1099px get them too. Sizes are measured with the 17px Windows scrollbar included, six menu
+   items and DESIGN.md's 16px links:
+   - 1024 to 1279px: links, search, account and basket need 915px of content, and 943px is there at 1024px.
+     The quiz button would add about 210px, so it shows as an orange icon in the account icon's place
+     (same width, so the spare room stays 28px). Mega menus use four columns.
+   - 1280 to 1399px: the quiz button comes back. The bar needs 1254px of window, so 26px to spare at 1280.
+   - 1400px+: the canvas spacing and the help icon. It needs 1391px, so 9px to spare at 1400.
+   A longer menu than six short items can overflow at the low end of each range. */
+@media (min-width: 700px) {
+  .rf-nav__in { height: 72px; gap: 12px; }
+  .rf-nav__logo img { height: 30px; }
+  .rf-nav__quiz { display: inline-flex; }
+  .rf-dr__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .rf-nav__in { gap: 6px; }
+  .rf-nav__burger,
+  .rf-dr,
+  .rf-nav__quiz { display: none; }
+  .rf-nav__logo { margin-right: 8px; }
+  .rf-nav__links { display: flex; margin-right: auto; min-width: 0; }
+  .rf-nav__link { padding: 0 6px; }
+  .rf-nav__acc { display: grid; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .rf-nav__quiz-ico { display: grid; }
+  .rf-nav--quiz .rf-nav__acc { display: none; }
+}
+@media (min-width: 1100px) {
+  .rf-nav__in { height: 80px; }
+}
+@media (min-width: 1280px) {
+  .rf-nav__quiz { display: inline-flex; }
+}
+@media (min-width: 1400px) {
+  .rf-nav__in { gap: 10px; }
+  .rf-nav__logo { margin-right: 24px; }
+  .rf-nav__link { padding: 0 10px; }
+  .rf-nav__help { display: grid; }
+}
+
+/* Mega menu under 1400px: a narrower side column, so five cards are about 168px wide at 1280px rather than 150.
+   From 1024 to 1279px: four card columns. Cards past the fourth column's worth (rf-mm__cell--wide, set in
+   rf-nav.liquid) hide, and the promo takes the columns left over. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .rf-mm__in { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .rf-mm__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .rf-mm__cell--wide { display: none; }
+  .rf-mm__promo { grid-column: span var(--rf-mm-span-c, 1); padding: 18px; }
+  .rf-mm__promo-h { font-size: 30px; }
+}
+@media (max-width: 1023px) {
+  .rf-mm { display: none; }
+}
