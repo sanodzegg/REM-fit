@@ -14,6 +14,10 @@ Built in this Booster theme (not the Dawn migration) because of the deadline.
 | Live theme (after master is pushed) | `https://www.rem-fit.co.uk/?view=redesign` |
 | Development theme | `https://rem-fit-uk.myshopify.com/?preview_theme_id=191848907132&view=redesign` |
 
+**Editing the redesign template in the theme editor.** Choosing "redesign" from the editor's page picker keeps showing the old homepage. Open it directly instead:
+https://admin.shopify.com/store/rem-fit-uk/themes/187478212988/editor?previewPath=%2F%3Fview%3Dredesign
+You're on the right template when the left panel shows "Redesign header" and "Redesign footer".
+
 The preview page has `noindex` (set in the layout while the template suffix is `redesign`). Customers never see it unless they have the link.
 
 Local `shopify theme dev` shows an upload error on every page because of `assets/site.webmanifest` ("Cannot overwrite generated asset"). This was already the case before the redesign. Use the development theme link instead.
@@ -23,7 +27,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | # | Piece | Status | Notes |
 |---|---|---|---|
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
-| 1a | Header: announcement bar (topbar) | Done, 2 Dec | `rf-announcement-bar`, checked at 390 and 1440 on the development theme |
+| 1a | Header: announcement bar (topbar) | Done, 4 Dec | `rf-announcement-bar`, added through the theme editor (df4f668). Checked at 390 and 1440 |
 | 1b | Header: nav, mega menu, mobile drawer | Waiting for prompt | Canvas: "Menus" page (`Menu`, `MegaGallery`, `Quiz` boards) |
 | 2 | Hero | Waiting for prompt | |
 | 3 | Awards and promises | Waiting for prompt | |
@@ -111,6 +115,8 @@ Two deliberate readings of DESIGN.md:
 ### Conventions
 
 - Each section uses its own class prefix, so styles never collide (DESIGN.md 7).
+- No carousel library (decided 4 Dec). Rails use native scroll-snap (`.rf-rail`). Rotating, tabbed or stacked content uses small custom elements like `<rf-announcement-bar>`. Revisit (Embla) only if a prompt needs looping, mouse drag or synced galleries.
+- Section group and template JSON (`rf-header-group.json`, `index.redesign.json`) round-trips through Shopify's GitHub sync, and the theme editor's state wins. Add sections and their content through the theme editor (each section's preset seeds real defaults). Treat local edits to these JSON files as likely to be overwritten.
 - Header and footer sections go into `rf-header-group` and `rf-footer-group`. Homepage sections go into `index.redesign.json`.
 - Prices, images and product names come from Shopify, never from the canvas (see open items).
 
@@ -129,6 +135,7 @@ Two deliberate readings of DESIGN.md:
 | 9 | **Fonts.** Nunito loads from Google Fonts, as DESIGN.md says. Self-hosting it on the Shopify CDN would be faster (`theme check` warns about remote assets). | Us | Later |
 | 10 | **Old top bar links.** Today's desktop-only top bar (`top-info-bar`) shows two link menus, `top-bar-menu` and `top-bar-menu-right-2`. The new design has no place for them. Decide whether they move to the nav or the footer, or are dropped. | Laurie | Open |
 | 11 | **Announcement bar content.** It is seeded with the canvas's four evergreen messages, which match the facts in today's live bar. None has a link yet. Seasonal lines (Black Friday and similar) are added as message blocks in the editor. | Laurie | Add links if wanted |
+| 12 | **Quiz discount.** DESIGN.md and the canvas say the quiz gives "5% off". On 3 Dec the old mega menu (`header--link-submenu`) was changed to "10% off". Which is right for the new nav? | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -148,3 +155,5 @@ Two deliberate readings of DESIGN.md:
   - All four messages fit on one line at 390px.
   - Arrows go to the next and previous message and stop the rotation. The live region switches to `polite`.
   - No new console errors. Theme check is clean for the new files.
+- **4 Dec 2026.** The announcement bar was committed (72bc27e). A theme-editor save on live (3 Dec, Shopify bot) and the later "catch up" commit wrote the header group back with no sections, so the bar no longer renders. Fix: add it again from the theme editor (Redesign header, Add section, Announcement bar; the preset brings the four messages). Decided: no carousel library, native rails. Started planning the nav.
+- **4 Dec 2026, later.** Opened the redesign template in the editor with the `previewPath` link (the page picker doesn't switch to it) and added the announcement bar back. Shopify's bot committed it (df4f668). It's working on live at `/?view=redesign`.
