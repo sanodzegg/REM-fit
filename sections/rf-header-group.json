@@ -10,6 +10,53 @@
 {
   "type": "header",
   "name": "Redesign header",
-  "sections": {},
-  "order": []
+  "sections": {
+    "rf_announcement_bar_UKhxV7": {
+      "type": "rf-announcement-bar",
+      "blocks": {
+        "message_CfgUMa": {
+          "type": "message",
+          "settings": {
+            "text": "100-night risk-free sleep trial",
+            "link": ""
+          }
+        },
+        "message_Bd4w6Y": {
+          "type": "message",
+          "settings": {
+            "text": "Good Housekeeping approved, 8 years",
+            "link": ""
+          }
+        },
+        "message_DaiAE4": {
+          "type": "message",
+          "settings": {
+            "text": "Save £200 on a divan with any mattress",
+            "link": ""
+          }
+        },
+        "message_LaLQwq": {
+          "type": "message",
+          "settings": {
+            "text": "0% finance with Klarna, PayPal and more",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "message_CfgUMa",
+        "message_Bd4w6Y",
+        "message_DaiAE4",
+        "message_LaLQwq"
+      ],
+      "name": "Announcement bar",
+      "settings": {
+        "autoplay": true,
+        "speed": 5
+      }
+    }
+  },
+  "order": [
+    "rf_announcement_bar_UKhxV7"
+  ]
 }
