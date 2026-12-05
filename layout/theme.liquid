@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="{{ request.locale.iso_code }}">
   <head>
     <script>
 var head = document.head;
@@ -41,6 +41,15 @@ head.appendChild(script);
       {%- if current_tags != blank or current_page > 1 %}
     <meta name="robots" content="noindex, follow">
       {%- endif -%}
+    {%- endif %}
+    {%- comment -%}Shopify's seo.hidden metafield only removes a resource from the sitemap; the noindex tag has to come from the theme. Added 5 Dec 2026.{%- endcomment -%}
+    {%- assign rf_seo_hidden = false -%}
+    {%- if template.name == 'product' -%}{%- assign rf_hidden_val = product.metafields.seo.hidden | append: '' -%}{%- if rf_hidden_val == '1' -%}{%- assign rf_seo_hidden = true -%}{%- endif -%}{%- endif -%}
+    {%- if template.name == 'collection' -%}{%- assign rf_hidden_val = collection.metafields.seo.hidden | append: '' -%}{%- if rf_hidden_val == '1' -%}{%- assign rf_seo_hidden = true -%}{%- endif -%}{%- endif -%}
+    {%- if template.name == 'page' -%}{%- assign rf_hidden_val = page.metafields.seo.hidden | append: '' -%}{%- if rf_hidden_val == '1' -%}{%- assign rf_seo_hidden = true -%}{%- endif -%}{%- endif -%}
+    {%- if template.name == 'article' -%}{%- assign rf_hidden_val = article.metafields.seo.hidden | append: '' -%}{%- if rf_hidden_val == '1' -%}{%- assign rf_seo_hidden = true -%}{%- endif -%}{%- endif -%}
+    {%- if rf_seo_hidden %}
+    <meta name="robots" content="noindex, follow">
     {%- endif %}
     <link href="https://static.boostertheme.co" rel="preconnect" crossorigin>
     <link rel="dns-prefetch" href="//static.boostertheme.co">
