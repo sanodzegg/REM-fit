@@ -1,0 +1,186 @@
+[
+ {
+  "file": "2026-12-06-0800-story-stat-back-pain.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "77%",
+  "statement": "report back pain when shopping for a mattress",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m4000"
+ },
+ {
+  "file": "2026-12-07-0800-story-tip-7-to-9-hours.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-divan.jpg",
+  "pos": "0% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Most adults need 7 to 9 hours of sleep a night.",
+  "body": "The exact amount is different for each of us.",
+  "source": "Source: NHS",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-08-0800-story-stat-temperature.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "84%",
+  "statement": "want advanced temperature regulation",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000"
+ },
+ {
+  "file": "2026-12-09-0800-story-tip-keep-it-cool.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-jumping.jpg",
+  "pos": "62% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Keep it cool.",
+  "body": "Around 16–18°C is the ideal bedroom temperature for sleep.",
+  "source": "Source: The Sleep Charity"
+ },
+ {
+  "file": "2026-12-10-0800-story-stat-motion-isolation.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "72%",
+  "statement": "want motion isolation from a partner",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000"
+ },
+ {
+  "file": "2026-12-11-0800-story-fact-rem.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "REM stands for",
+  "line2": "rapid eye movement.",
+  "body": "It's the stage of sleep when most of your dreaming happens.",
+  "source": "Source: US National Institutes of Health",
+  "size": 96
+ },
+ {
+  "file": "2026-12-12-0800-story-stat-side-sleepers.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "65.8%",
+  "statement": "sleep on their side at least some of the night",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000",
+  "number_size": 250
+ },
+ {
+  "file": "2026-12-13-0800-story-tip-regular-hours.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-walking.jpg",
+  "pos": "50% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Same bedtime.\nSame wake-up time.",
+  "body": "Even at weekends.",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-06-1300-story-fun-sunday-plans.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Sunday plans:",
+  "line2": "horizontal."
+ },
+ {
+  "file": "2026-12-07-1300-story-quote-dekker.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Sleep is that golden chain that ties health and our bodies together.",
+  "author": "Thomas Dekker",
+  "work": "The Gull's Hornbook, 1609"
+ },
+ {
+  "file": "2026-12-08-1300-story-fun-five-more-minutes.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Current status:",
+  "line2": "five more minutes."
+ },
+ {
+  "file": "2026-12-09-1300-story-fact-third-asleep.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "You spend about",
+  "line2": "a third of your time asleep.",
+  "body": "Worth making it comfortable.",
+  "source": "Source: US National Institutes of Health",
+  "size": 96
+ },
+ {
+  "file": "2026-12-10-1300-story-quote-shakespeare.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Sleep that knits up the ravell'd sleave of care.",
+  "author": "William Shakespeare",
+  "work": "Macbeth"
+ },
+ {
+  "file": "2026-12-11-1300-story-fun-friday-plans.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Friday night plans:",
+  "line2": "pyjamas by nine."
+ },
+ {
+  "file": "2026-12-12-1300-story-quote-irish-proverb.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "A good laugh and a long sleep are the best cures in the doctor's book.",
+  "author": "Irish proverb"
+ },
+ {
+  "file": "2026-12-13-1300-story-fun-out-of-office.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Out of office.",
+  "line2": "Gone to bed."
+ },
+ {
+  "file": "2026-12-06-1900-grid-stat-back-pain.jpg",
+  "tpl": "stat",
+  "fmt": "grid",
+  "eyebrow": "From our Mattress Finder",
+  "number": "77%",
+  "statement": "report back pain when shopping for a mattress",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m4000"
+ },
+ {
+  "file": "2026-12-08-1900-grid-tip-7-to-9-hours.jpg",
+  "tpl": "photo",
+  "fmt": "grid",
+  "photo": "photo-greybed.jpg",
+  "pos": "50% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Most adults need 7 to 9 hours of sleep a night.",
+  "body": "The exact amount is different for each of us.",
+  "source": "Source: NHS",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-11-1900-grid-quote-shakespeare.jpg",
+  "tpl": "quote",
+  "fmt": "grid",
+  "quote": "Sleep that knits up the ravell'd sleave of care.",
+  "author": "William Shakespeare",
+  "work": "Macbeth"
+ }
+]

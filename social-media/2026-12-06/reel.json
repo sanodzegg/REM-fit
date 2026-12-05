@@ -1,0 +1,7 @@
+{"intro": {"eyebrow": "From our Mattress Finder", "line1": "What 105,165 UK sleepers", "line2": "told us"},
+ "stats": [
+  {"value": 77, "decimals": 0, "suffix": "%", "statement": "report back pain when shopping for a mattress"},
+  {"value": 84, "decimals": 0, "suffix": "%", "statement": "want advanced temperature regulation"},
+  {"value": 72, "decimals": 0, "suffix": "%", "statement": "want motion isolation from a partner"}],
+ "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+ "outro": {"headline": "Award-winning mattress brand", "sub": "100-night trial · 15-year guarantee · free delivery", "product": "m5000"}}
