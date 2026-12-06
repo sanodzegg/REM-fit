@@ -120,7 +120,7 @@
         <button type="button" class="rf-nav__link" aria-expanded="false" aria-controls="{{ panel_id }}" data-rf-mm-trigger>
           {{- link.title | escape }}{{ chevron_down_16 -}}
         </button>
-        <div class="rf-mm" id="{{ panel_id }}" data-rf-mm-panel data-index="{{ forloop.index }}" hidden {% if mm %}{{ mm.shopify_attributes }}{% endif %}>
+        <div class="rf-mm" id="{{ panel_id }}" data-rf-mm-panel data-index="{{ forloop.index }}" {% if mm %}{{ mm.shopify_attributes }}{% endif %}>
           <div class="rf-wrap rf-mm__in">
             <div class="rf-mm__side">
               <div>
@@ -221,36 +221,44 @@
   {%- endcapture -%}
   {%- assign desktop_items = desktop_items | append: item -%}
 
-  {%- comment -%} Drawer item (phones and tablets). The first item with a panel starts open, as on the canvas. {%- endcomment -%}
+  {%- comment -%}
+    Drawer item (phones and tablets). It starts open when its Mega menu block has "Start open in the phone menu"
+    ticked. The accordion opens one at a time, so only the first ticked item does. The panel must come straight
+    after its button: rf-nav.css opens it from the button's aria-expanded.
+  {%- endcomment -%}
   {%- capture item -%}
     <li class="rf-dr__cat">
       {%- if has_mega -%}
         {%- liquid
           assign dr_open = false
-          unless drawer_first_open
+          if mm and mm.settings.drawer_open and drawer_first_open == false
             assign dr_open = true
             assign drawer_first_open = true
-          endunless
+          endif
         -%}
         <button type="button" class="rf-dr__cat-btn" aria-expanded="{{ dr_open }}" aria-controls="{{ dr_panel_id }}" data-rf-dr-trigger data-index="{{ forloop.index }}">
           {{- link.title | escape }}{{ chevron_down_20 -}}
         </button>
-        <div class="rf-dr__panel" id="{{ dr_panel_id }}"{% unless dr_open %} hidden{% endunless %}>
-          {%- if card_count > 0 -%}
-            <ul class="rf-dr__rows">
-              {%- for p in products limit: 5 -%}
-                <li>{% render 'rf-nav-product', product: p, layout: 'row', finance_min: finance_min %}</li>
-              {%- endfor -%}
-            </ul>
-          {%- elsif link.links.size > 0 -%}
-            {%- comment -%} No products (for example an information item): list its nested links instead. {%- endcomment -%}
-            <ul class="rf-dr__sublinks">
-              {%- for child in link.links -%}
-                <li><a href="{{ child.url }}">{{ child.title | escape }}{{ chevron_right_18 }}</a></li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-          <a class="rf-dr__all" href="{{ link.url }}">{{ shop_all | escape }} {{ arrow_16 }}</a>
+        <div class="rf-dr__panel" id="{{ dr_panel_id }}">
+          <div class="rf-dr__panel-in">
+            <div class="rf-dr__panel-body">
+              {%- if card_count > 0 -%}
+                <ul class="rf-dr__rows">
+                  {%- for p in products limit: 5 -%}
+                    <li>{% render 'rf-nav-product', product: p, layout: 'row', finance_min: finance_min %}</li>
+                  {%- endfor -%}
+                </ul>
+              {%- elsif link.links.size > 0 -%}
+                {%- comment -%} No products (for example an information item): list its nested links instead. {%- endcomment -%}
+                <ul class="rf-dr__sublinks">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}{{ chevron_right_18 }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+              <a class="rf-dr__all" href="{{ link.url }}">{{ shop_all | escape }} {{ arrow_16 }}</a>
+            </div>
+          </div>
         </div>
       {%- else -%}
         <a class="rf-dr__cat-btn" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
@@ -324,12 +332,11 @@
   <header class="rf-nav__bar">
     <div class="rf-wrap rf-nav__in">
       <button type="button" class="rf-nav__burger" aria-expanded="false" aria-controls="{{ drawer_id }}" aria-label="Menu" data-rf-nav-burger>
-        <svg class="rf-nav__burger-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <svg class="rf-nav__burger-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <svg class="rf-nav__burger-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
       </button>
 
       {%- comment -%} Drawer sits right after the burger so it comes next in the tab order. {%- endcomment -%}
-      <div class="rf-dr" id="{{ drawer_id }}" data-rf-nav-drawer hidden>
+      <div class="rf-dr" id="{{ drawer_id }}" data-rf-nav-drawer>
         <nav aria-label="Menu">
           {%- if quiz -%}
             <div class="rf-wrap rf-dr__quiz">
@@ -457,7 +464,7 @@
     </div>
   </header>
 
-  <div class="rf-nav__scrim" data-rf-nav-scrim hidden></div>
+  <div class="rf-nav__scrim" data-rf-nav-scrim></div>
 </rf-nav>
 
 <script src="{{ 'rf-nav.js' | asset_url }}" defer></script>
@@ -630,6 +637,13 @@
           "info": "The item's title as it is in the menu, for example Mattresses."
         },
         {
+          "type": "checkbox",
+          "id": "drawer_open",
+          "label": "Start open in the phone menu",
+          "default": false,
+          "info": "Phones and tablets only. If more than one is ticked, the first opens."
+        },
+        {
           "type": "text",
           "id": "lead",
           "label": "Intro line",
@@ -780,6 +794,7 @@
           "type": "mega",
           "settings": {
             "title": "Mattresses",
+            "drawer_open": true,
             "lead": "Five award-winning hybrids, from softest to firmest.",
             "quick_1_label": "Compare",
             "quick_1_icon": "compare",

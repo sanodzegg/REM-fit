@@ -70,6 +70,7 @@
           "type": "mega",
           "settings": {
             "title": "Mattresses",
+            "drawer_open": true,
             "lead": "Five award-winning hybrids, from softest to firmest.",
             "products": [
               "rem-fit-3000-supreme-hybrid-mattress",

@@ -1,8 +1,10 @@
 /* Redesign nav (sections/rf-nav.liquid).
    - Desktop (1024px+, see rf-nav.css): each mega menu trigger is a disclosure button. Click opens it, click again or
      Escape closes it, opening another closes the first. Hover does nothing (decided 4 Dec).
-   - Under 1024px: the burger opens the drawer, which fills the screen below the bar. Its categories are an
-     accordion, one open at a time.
+   - Under 1024px: the burger opens the drawer, which slides in from the left and fills the screen below the bar.
+     Its categories are an accordion, one open at a time, animated by CSS (grid rows).
+   - Panels, the drawer and the scrim are shown by CSS from state set here (data-open, or aria-expanded on each
+     drawer category button), so they animate open and closed.
    - While anything is open: page scroll is locked and a scrim covers the page. Clicking the scrim or
      anywhere outside, pressing Escape, tabbing out of the nav or crossing the 1024px breakpoint closes it.
    - Basket: opens Rebuy Smart Cart when it's loaded, otherwise follows the link to /cart. The count
@@ -39,6 +41,8 @@ if (!customElements.get('rf-nav')) {
 
       this.addEventListener('click', this.onClick);
       this.addEventListener('focusout', this.onFocusOut);
+      // iOS Safari only applies :active (the pressed state in rf-nav.css) when there's a touchstart listener.
+      this.addEventListener('touchstart', () => {}, { passive: true });
       document.addEventListener('keydown', this.onKeydown);
       this.desktop.addEventListener('change', this.onBreakpoint);
       window.addEventListener('pageshow', this.onPageShow);
@@ -95,13 +99,19 @@ if (!customElements.get('rf-nav')) {
         this.closeAll();
         return;
       }
+      // Straight from one panel to another: swap them without the reveal (rf-nav.css, data-switching).
+      const switching = !!this.openTrigger;
+      if (switching) this.setAttribute('data-switching', '');
       this.closeAll(true);
       const panel = this.panelFor(button);
       if (!panel) return;
       button.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
+      panel.setAttribute('data-open', '');
       this.openTrigger = button;
       this.lock();
+      if (switching) {
+        requestAnimationFrame(() => requestAnimationFrame(() => this.removeAttribute('data-switching')));
+      }
     }
 
     toggleDrawer() {
@@ -112,34 +122,28 @@ if (!customElements.get('rf-nav')) {
       this.closeAll(true);
       if (!this.drawer) return;
       this.burger.setAttribute('aria-expanded', 'true');
-      this.drawer.hidden = false;
+      this.drawer.setAttribute('data-open', '');
       this.lock();
     }
 
+    // Accordion, one open at a time. The CSS opens the panel that follows a button with aria-expanded="true" and
+    // animates its grid row, so this only flips the state.
     toggleCategory(button) {
       const wasOpen = button.getAttribute('aria-expanded') === 'true';
-      this.querySelectorAll('[data-rf-dr-trigger][aria-expanded="true"]').forEach((b) => {
-        b.setAttribute('aria-expanded', 'false');
-        const p = this.panelFor(b);
-        if (p) p.hidden = true;
-      });
-      if (wasOpen) return;
-      const panel = this.panelFor(button);
-      if (!panel) return;
-      button.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
+      this.querySelectorAll('[data-rf-dr-trigger][aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (!wasOpen) button.setAttribute('aria-expanded', 'true');
     }
 
     closeAll(keepLock) {
       if (this.openTrigger) {
         this.openTrigger.setAttribute('aria-expanded', 'false');
         const panel = this.panelFor(this.openTrigger);
-        if (panel) panel.hidden = true;
+        if (panel) panel.removeAttribute('data-open');
         this.openTrigger = null;
       }
       if (this.isDrawerOpen()) {
         this.burger.setAttribute('aria-expanded', 'false');
-        this.drawer.hidden = true;
+        this.drawer.removeAttribute('data-open');
       }
       if (!keepLock) this.unlock();
     }
@@ -153,14 +157,14 @@ if (!customElements.get('rf-nav')) {
 
     lock() {
       this.measure();
-      if (this.scrim) this.scrim.hidden = false;
+      if (this.scrim) this.scrim.setAttribute('data-open', '');
       document.documentElement.classList.add('rf-nav-lock');
       document.addEventListener('click', this.onDocClick);
       window.addEventListener('resize', this.onResize);
     }
 
     unlock() {
-      if (this.scrim) this.scrim.hidden = true;
+      if (this.scrim) this.scrim.removeAttribute('data-open');
       document.documentElement.classList.remove('rf-nav-lock');
       document.removeEventListener('click', this.onDocClick);
       window.removeEventListener('resize', this.onResize);

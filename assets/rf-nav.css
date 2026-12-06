@@ -12,6 +12,12 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- Bar ---------- */
 .rf-nav { display: block; position: relative; }
+
+/* Touch (decided 6 Dec, taps felt late): a tap only counts when the finger lifts, so controls show a pressed
+   state the moment it lands instead of the grey tap flash. touch-action stops any browser waiting to see if a
+   tap is a double-tap zoom (pinch zoom still works); the drawer scrolls, so it needs its own. Hover styles that
+   would stick after a tap are for mice only. rf-nav.js adds the touchstart listener iOS needs for :active. */
+.rf-nav, .rf-dr { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .rf-nav__in { display: flex; align-items: center; gap: 8px; height: 64px; }
 
 .rf-nav__burger,
@@ -21,12 +27,21 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   width: 44px; height: 44px; border-radius: 50%;
   transition: background-color var(--rf-fast);
 }
-.rf-nav__burger:hover,
-.rf-nav__icon:hover { background: var(--rf-lav-tint); }
+@media (hover: hover) {
+  .rf-nav__burger:hover,
+  .rf-nav__icon:hover { background: var(--rf-lav-tint); }
+}
+.rf-nav__burger:active,
+.rf-nav__icon:active { background: var(--rf-lav-200); transition: none; }
 .rf-nav__burger { margin-left: -10px; }
-.rf-nav__burger-close,
-.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-open { display: none; }
-.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-close { display: block; }
+/* The three burger lines turn into an X: the outer two meet in the middle and rotate, the middle one fades. */
+.rf-nav__burger-ico path {
+  transform-box: fill-box; transform-origin: center;
+  transition: transform .35s var(--rf-ease), opacity var(--rf-fast);
+}
+.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-ico path:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-ico path:nth-child(2) { opacity: 0; transform: scaleX(.3); }
+.rf-nav__burger[aria-expanded="true"] .rf-nav__burger-ico path:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
 .rf-nav__logo { display: block; flex: none; margin-right: auto; }
 .rf-nav__logo img { width: auto; height: 26px; }
@@ -96,16 +111,17 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   transition: opacity var(--rf-fast), transform var(--rf-fast) var(--rf-ease), visibility 0s;
 }
 
-/* Scrim over the page under an open menu */
+/* Scrim over the page under an open menu. Fades in and out; rf-nav.js sets data-open. */
 .rf-nav__scrim {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
   height: 100vh; background: rgba(18, 19, 23, .55);
-  animation: rf-nav-fade .2s var(--rf-ease);
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s var(--rf-ease), visibility 0s .3s;
 }
-.rf-nav__scrim[hidden] { display: none; }
-
-@keyframes rf-nav-fade { from { opacity: 0; } }
-@keyframes rf-nav-drop { from { opacity: 0; transform: translateY(-8px); } }
+.rf-nav__scrim[data-open] {
+  opacity: 1; visibility: visible;
+  transition: opacity .3s var(--rf-ease), visibility 0s;
+}
 
 /* ---------- Desktop links and mega menu (1024px+) ---------- */
 .rf-nav__list { display: flex; gap: 2px; }
@@ -117,7 +133,7 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 }
 .rf-nav__link:hover { background: var(--rf-lav-tint); }
 .rf-nav__link[aria-expanded="true"],
-.rf-nav__link[aria-expanded="true"]:hover { background: var(--rf-purple); color: var(--rf-white); }
+.rf-nav__link[aria-expanded="true"]:hover { background: var(--rf-purple); color: var(--rf-white); transition: none; }
 .rf-nav__link svg { transition: transform .2s var(--rf-ease); }
 .rf-nav__link[aria-expanded="true"] svg { transform: rotate(180deg); }
 
@@ -130,10 +146,23 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   overflow-y: auto; overscroll-behavior: contain;
   background: var(--rf-lav-tint); color: var(--rf-ink);
   box-shadow: 0 28px 48px rgba(18, 19, 23, .25);
-  clip-path: inset(0 0 -80px 0); /* shadow below only, not over the bar */
-  animation: rf-nav-drop .25s var(--rf-ease);
+  /* Closed: clipped to nothing at the top edge. Open: solid from the first frame and revealed downwards like a
+     blind while the content fades in, so a click shows something at once (decided 6 Dec: a fade-in on the panel
+     and a delay on the content made clicks feel late). Closing pulls it back up and fades it.
+     rf-nav.js sets data-open. The open clip runs 80px past the bottom for the shadow, but not over the bar. */
+  visibility: hidden; opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path .3s var(--rf-ease), opacity .3s var(--rf-ease), visibility 0s .3s;
 }
-.rf-mm[hidden] { display: none; }
+.rf-mm[data-open] {
+  visibility: visible; opacity: 1;
+  clip-path: inset(0 0 -80px 0);
+  transition: clip-path .45s var(--rf-ease), visibility 0s;
+}
+.rf-mm[data-open] .rf-mm__in { animation: rf-mm-in .35s var(--rf-ease) both; }
+@keyframes rf-mm-in { from { opacity: 0; transform: translateY(-10px); } }
+/* Going straight from one open panel to another swaps them without the blind; the new content still fades in. */
+.rf-nav[data-switching] .rf-mm { transition: none; }
 .rf-mm__in { display: grid; grid-template-columns: 312px minmax(0, 1fr); gap: 40px; padding-block: 32px 40px; }
 
 .rf-mm__side { display: flex; flex-direction: column; gap: 24px; }
@@ -182,7 +211,8 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   border-radius: 20px; background: var(--rf-white);
   transition: transform .2s var(--rf-ease), box-shadow .2s;
 }
-.rf-mm__card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(63, 33, 85, .16); }
+/* Soft lift on hover (decided 6 Dec: the earlier 16/32px shadow at 16% read too big and dark). */
+.rf-mm__card:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(63, 33, 85, .08); }
 .rf-mm__card-img { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--rf-white); }
 .rf-mm__card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--rf-ease); }
 .rf-mm__card:hover .rf-mm__card-img img { transform: scale(1.05); }
@@ -217,17 +247,23 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 /* ---------- Drawer (under 1024px) ----------
    Fills the screen from the bar down (decided 6 Dec) and scrolls inside itself. dvh follows the phone's
    browser toolbar as it shows and hides; --rf-nav-bottom is set by rf-nav.js. The lavender links and
-   Trustpilot block grows to fill whatever room the categories leave. */
+   Trustpilot block grows to fill whatever room the categories leave.
+   It slides in from the left and back out (decided 6 Dec). rf-nav.js sets data-open; visibility waits for the
+   slide to finish before hiding it, so a closed drawer can't be tabbed into. */
 .rf-dr {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
   display: flex; flex-direction: column;
   height: max(240px, calc(100vh - var(--rf-nav-bottom, 0px)));
   height: max(240px, calc(100dvh - var(--rf-nav-bottom, 0px)));
-  overflow-y: auto; overscroll-behavior: contain;
+  overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none;
   background: var(--rf-white); color: var(--rf-ink);
-  animation: rf-nav-drop .25s var(--rf-ease);
+  visibility: hidden; transform: translateX(-100%);
+  transition: transform .35s var(--rf-ease), visibility 0s .35s;
 }
-.rf-dr[hidden] { display: none; }
+.rf-dr[data-open] {
+  visibility: visible; transform: none;
+  transition: transform .35s var(--rf-ease), visibility 0s;
+}
 .rf-dr > nav { display: flex; flex: 1 0 auto; flex-direction: column; }
 .rf-dr__more { flex-grow: 1; }
 
@@ -238,7 +274,8 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   background: var(--rf-orange); color: var(--rf-ink);
   transition: background-color var(--rf-fast);
 }
-.rf-dr__q:hover { background: var(--rf-orange-hover); }
+@media (hover: hover) { .rf-dr__q:hover { background: var(--rf-orange-hover); } }
+.rf-dr__q:active { background: var(--rf-orange-hover); transition: none; }
 .rf-dr__q-t { display: flex; flex: 1; flex-direction: column; gap: 2px; }
 .rf-dr__q-t b { font-size: 19px; line-height: 1.15; font-weight: 900; }
 .rf-dr__q-t span { font-size: 14px; font-weight: 700; }
@@ -254,11 +291,32 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   min-height: 58px; font-size: 19px; font-weight: 900; text-align: left;
 }
 .rf-dr__cat-btn svg { flex: none; transition: transform .2s var(--rf-ease); }
-.rf-dr__cat-btn[aria-expanded="true"] { color: var(--rf-purple); }
+.rf-dr__cat-btn[aria-expanded="true"],
+.rf-dr__cat-btn:active,
+.rf-dr__all:active,
+.rf-dr__sublinks a:active,
+.rf-dr__more-links a:active { color: var(--rf-purple); }
 .rf-dr__cat-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-.rf-dr__panel { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; }
-.rf-dr__panel[hidden] { display: none; }
+/* Category panels open from their button's aria-expanded. The grid row animates the height (0fr closed, 1fr
+   open), so it fits whatever the panel holds. Visibility waits for the close to finish, so closed links can't be
+   tabbed to. The inner box clips the content; its 6px of padding, pulled back with negative margins, leaves room
+   for focus rings without shifting the layout. */
+.rf-dr__panel {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .3s var(--rf-ease), visibility 0s .3s;
+}
+.rf-dr__cat-btn[aria-expanded="true"] + .rf-dr__panel {
+  grid-template-rows: 1fr; visibility: inherit; /* not visible: that would show it while the drawer is closed */
+  transition: grid-template-rows .3s var(--rf-ease), visibility 0s;
+}
+.rf-dr__panel-in {
+  min-height: 0; overflow: hidden;
+  margin: -6px -6px 0; padding: 6px 6px 0;
+  pointer-events: none;
+}
+.rf-dr__panel-body { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+.rf-dr__panel-body > :last-child { margin-bottom: 10px; }
 .rf-dr__rows { display: flex; flex-direction: column; gap: 6px; }
 .rf-dr__row {
   display: flex; align-items: center; gap: 12px;
@@ -266,7 +324,8 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   background: var(--rf-lav-tint);
   transition: background-color var(--rf-fast);
 }
-.rf-dr__row:hover { background: var(--rf-lav-200); }
+@media (hover: hover) { .rf-dr__row:hover { background: var(--rf-lav-200); } }
+.rf-dr__row:active { background: var(--rf-lav-200); transition: none; }
 .rf-dr__row-img { flex: none; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--rf-white); }
 .rf-dr__row-main { flex: 1; min-width: 0; }
 .rf-dr__row-name { display: block; font-size: 15px; line-height: 1.25; font-weight: 900; color: var(--rf-purple); }
@@ -279,7 +338,7 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   padding: 8px 2px 4px; font-size: 15px; font-weight: 900; color: var(--rf-purple);
 }
 .rf-dr__all svg { transition: transform var(--rf-fast) var(--rf-ease); }
-.rf-dr__all:hover svg { transform: translateX(3px); }
+@media (hover: hover) { .rf-dr__all:hover svg { transform: translateX(3px); } }
 
 .rf-dr__sublinks a,
 .rf-dr__more-links a {
