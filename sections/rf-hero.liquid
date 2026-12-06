@@ -5,8 +5,12 @@
   Layout: photo on top under 1100px (240 / 360px tall). From 1100px a 50/50 split, at least 680px tall: copy on
   the left lined up with the nav, photo bleeding to the right edge.
 
-  Firmness panel: one chip per mattress. Tapping a chip moves the gauge and shows that mattress's name, feel, price
-  and button (rf-hero.js). Without the script, the starting mattress shows.
+  Photos are Photo blocks. Two or more become a slider (rf-hero.js, rf-hero-slides): swipe, dots, and optional
+  auto-slide. The award plate stays put over every photo.
+
+  Firmness panel: one chip per mattress. Tapping a chip, or dragging along the gauge, moves the gauge and shows that
+  mattress's name, feel, price and button (rf-hero.js, rf-hero). Optional auto-advance moves through the
+  mattresses until the visitor interacts. Without the script, the starting mattress shows.
   Mattress data, same fields and bands as snippets/rf-nav-product.liquid:
   - name from custom.short_name, else the title without "REM-Fit"; chips and the button drop " Hybrid"
   - firmness from custom.firmness (1 to 10). Under 4 Soft, under 7 Medium, under 9 Medium-firm, else Firm.
@@ -14,8 +18,9 @@
   - lowest price, "from" when sizes differ in price; monthly price over 3, 6, 9 or 12 months by price band,
     rounded to the pound
 
-  Editable: heading, text, up to 4 mattresses and which starts selected, button text, link, monthly price on or
-  off, Trustpilot line, photo (with focal point), caption, award badges (Award entries). Class prefix: rf-hero.
+  Editable: heading, text, up to 4 mattresses and which starts selected, auto-advance and its speed, button text,
+  link, monthly price on or off, Trustpilot line, photos (blocks, with focal point and caption), auto-slide and its
+  speed, award badges (Award entries). Class prefix: rf-hero.
 {%- endcomment -%}
 {%- liquid
   assign valid = 0
@@ -33,9 +38,14 @@
     assign start = 1
   endif
 
-  assign image = section.settings.image
+  assign photos = 0
+  for block in section.blocks
+    if block.settings.image != blank or request.design_mode
+      assign photos = photos | plus: 1
+    endif
+  endfor
   assign show_pic = false
-  if image != blank or request.design_mode
+  if photos > 0 or request.design_mode
     assign show_pic = true
   endif
 
@@ -131,13 +141,14 @@
     </div>
 
     {%- if valid > 0 -%}
-      <rf-hero class="rf-hero__panel" role="group" aria-label="Choose a mattress by tension" style="--rf-hero-pos: {{ start_pos }}%; --rf-hero-n: {{ valid }}">
-        <div class="rf-hero__gauge" aria-hidden="true">
-          <div class="rf-hero__track"><div class="rf-hero__fill"></div><div class="rf-hero__knob"></div></div>
+      <rf-hero class="rf-hero__panel" role="group" aria-label="Choose a mattress by tension" style="--rf-hero-pos: {{ start_pos }}%; --rf-hero-n: {{ valid }}"
+        {%- if section.settings.autoplay and valid > 1 %} data-autoplay="{{ section.settings.autoplay_speed }}"{% endif %}>
+        <div class="rf-hero__gauge" aria-hidden="true" data-rf-hero-gauge>
+          <div class="rf-hero__track" data-rf-hero-track><div class="rf-hero__fill"></div><div class="rf-hero__knob"></div></div>
           <div class="rf-hero__ends"><span>Softer</span><span>Firmer</span></div>
         </div>
         <div class="rf-hero__chips">{{ chips }}</div>
-        <div class="rf-hero__reads" aria-live="polite">{{ reads }}</div>
+        <div class="rf-hero__reads" aria-live="polite" data-rf-hero-reads>{{ reads }}</div>
       </rf-hero>
     {%- elsif request.design_mode -%}
       <p class="rf-hero__note" role="note">Pick up to four mattresses in the sidebar to show the firmness picker.</p>
@@ -160,12 +171,48 @@
   </div>
 
   {%- if show_pic -%}
-    <figure class="rf-hero__pic">
-      {%- if image != blank -%}
-        {%- assign focal = 'object-position: ' | append: image.presentation.focal_point -%}
-        {{ image | image_url: width: 2400 | image_tag: widths: '600, 800, 1000, 1200, 1500, 1800, 2400', sizes: '(min-width: 1100px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'rf-hero__photo', style: focal, alt: image.alt }}
-      {%- else -%}
-        {{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}
+    <rf-hero-slides class="rf-hero__pic{% if photos > 1 %} rf-hero__pic--multi{% endif %}"
+      {%- if photos > 1 %} role="region" aria-roledescription="carousel" aria-label="Photos"
+        {%- if section.settings.slide_autoplay %} data-autoplay="{{ section.settings.slide_speed }}"{% endif -%}
+      {%- endif %}>
+      <div class="rf-hero__reel" data-rf-hero-reel>
+        {%- assign i = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign image = block.settings.image -%}
+          {%- if image == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          {%- assign i = i | plus: 1 -%}
+          <figure class="rf-hero__slide"
+            {%- if photos > 1 %} role="group" aria-roledescription="slide" aria-label="{{ i }} of {{ photos }}"{% endif %} {{ block.shopify_attributes }}>
+            {%- if image != blank -%}
+              {%- liquid
+                assign focal = 'object-position: ' | append: image.presentation.focal_point
+                if i == 1
+                  assign load = 'eager'
+                  assign priority = 'high'
+                else
+                  assign load = 'lazy'
+                  assign priority = 'auto'
+                endif
+              -%}
+              {{ image | image_url: width: 2400 | image_tag: widths: '600, 800, 1000, 1200, 1500, 1800, 2400', sizes: '(min-width: 1100px) 50vw, 100vw', loading: load, fetchpriority: priority, class: 'rf-hero__photo', style: focal, alt: image.alt }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}
+              <figcaption>{{ block.settings.caption | escape }}</figcaption>
+            {%- endif -%}
+          </figure>
+        {%- else -%}
+          <figure class="rf-hero__slide">{{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}</figure>
+        {%- endfor -%}
+      </div>
+
+      {%- if photos > 1 -%}
+        <div class="rf-hero__pager">
+          {%- for n in (1..photos) -%}
+            <button type="button" class="rf-hero__dot" aria-label="Show photo {{ n }} of {{ photos }}" data-rf-hero-dot{% if forloop.first %} aria-current="true"{% endif %}></button>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
 
       {%- if section.settings.awards != blank -%}
@@ -179,15 +226,11 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
-
-      {%- if section.settings.caption != blank -%}
-        <figcaption>{{ section.settings.caption | escape }}</figcaption>
-      {%- endif -%}
-    </figure>
+    </rf-hero-slides>
   {%- endif -%}
 </section>
 
-{%- if valid > 1 -%}
+{%- if valid > 1 or photos > 1 -%}
   <script src="{{ 'rf-hero.js' | asset_url }}" defer></script>
 {%- endif -%}
 
@@ -231,6 +274,24 @@
       "max": 4,
       "step": 1,
       "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Move through the mattresses automatically",
+      "default": false,
+      "info": "Stops when a visitor picks one."
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Seconds per mattress",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "text",
@@ -299,19 +360,29 @@
     },
     {
       "type": "header",
-      "content": "Photo"
+      "content": "Photos"
     },
     {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Photo",
-      "info": "Set a focal point to keep the mattress in view when the photo is cropped."
+      "type": "paragraph",
+      "content": "Add photos as Photo blocks. Two or more slide."
     },
     {
-      "type": "text",
-      "id": "caption",
-      "label": "Caption",
-      "info": "Shown on the photo, for example which mattress is pictured."
+      "type": "checkbox",
+      "id": "slide_autoplay",
+      "label": "Slide the photos automatically",
+      "default": true,
+      "info": "Stops when a visitor swipes or picks a dot."
+    },
+    {
+      "type": "range",
+      "id": "slide_speed",
+      "label": "Seconds per photo",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 6,
+      "visible_if": "{{ section.settings.slide_autoplay }}"
     },
     {
       "type": "metaobject_list",
@@ -321,9 +392,33 @@
       "limit": 3
     }
   ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Set a focal point to keep the mattress in view when the photo is cropped."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "info": "Shown on the photo, for example which mattress is pictured."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
   "presets": [
     {
-      "name": "Hero"
+      "name": "Hero",
+      "blocks": [
+        { "type": "photo" }
+      ]
     }
   ]
 }

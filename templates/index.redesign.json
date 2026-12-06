@@ -13,6 +13,8 @@
           "rem-fit-4000-ortho-elite-hybrid-mattress"
         ],
         "start": 2,
+        "autoplay": true,
+        "autoplay_speed": 5,
         "button_label": "Shop the",
         "show_monthly": true,
         "link_label": "Compare all",
@@ -22,9 +24,33 @@
         "tp_rating": 4.2,
         "tp_count": "2,914+",
         "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-        "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg",
-        "caption": "Pictured: 4000 Ortho Elite on a padded divan"
-      }
+        "slide_autoplay": true,
+        "slide_speed": 6
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg",
+            "caption": "Pictured: 4000 Ortho Elite on a padded divan"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/RF-Firm-Hybrid-Mattress-UK.jpg",
+            "caption": "Pictured: 4000 Ortho Elite"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Best-Mattress-for-Night-Sweats-in-the-UK_79a1d771-40d5-44e7-a8ac-956ae4b57a12.jpg",
+            "caption": "Pictured: 5000 Lux Elite"
+          }
+        }
+      },
+      "block_order": ["photo_1", "photo_2", "photo_3"]
     }
   },
   "order": ["hero"]

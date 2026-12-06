@@ -1,5 +1,6 @@
 /* Redesign hero (sections/rf-hero.liquid). DESIGN.md 7 "Hero", "Firmness slider", "Award plate", "Trustpilot line"
-   and the approved canvas Homepage board (Main.dc.html, .ha). Needs redesign.tokens.css and rf-base.css first.
+   "Dot pager" and the approved canvas Homepage board (Main.dc.html, .ha). Needs redesign.tokens.css and rf-base.css
+   first; rf-base.css turns transitions off for reduced motion and rf-hero.js skips auto-advance.
    Sizes without a token (5px track radius, 26px knob, 18px panel padding and so on) are the canvas values.
    Class prefix: rf-hero. */
 
@@ -20,13 +21,17 @@
 .rf-hero__sub { font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--rf-lav-hero); }
 
 /* ---------- Firmness panel ----------
-   rf-hero.js moves the gauge by setting --rf-hero-pos on the panel. */
+   rf-hero.js moves the gauge by setting --rf-hero-pos on the panel. The gauge is also a drag strip: its padding
+   gives a taller hit area and the negative margin keeps the layout as drawn. */
 .rf-hero__panel {
   display: flex; flex-direction: column; gap: 18px;
   padding: 18px; border-radius: var(--rf-r-md);
   background: var(--rf-purple-deep); touch-action: manipulation;
 }
-.rf-hero__gauge { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.rf-hero__gauge { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 4px; margin-block: -8px -4px; }
+rf-hero:defined .rf-hero__gauge { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.rf-hero__panel.is-dragging .rf-hero__gauge { cursor: grabbing; }
+.rf-hero__panel.is-dragging :is(.rf-hero__fill, .rf-hero__knob) { transition: none; }
 .rf-hero__track {
   position: relative; height: 10px; margin-inline: 12px;
   border-radius: 5px; background: var(--rf-purple-mid);
@@ -81,16 +86,43 @@
   a.rf-hero__tp:hover .rf-tp-text { text-decoration: underline; text-underline-offset: 3px; }
 }
 
-/* ---------- Photo ---------- */
-.rf-hero__pic { position: relative; order: -1; height: 240px; overflow: hidden; background: var(--rf-purple-deep); }
+/* ---------- Photos ----------
+   One slide per Photo block. Two or more scroll sideways with snap (swipe on touch); rf-hero.js drives the dots
+   and auto-slide. The award plate and dots sit over the reel and stay put. The dots sit bottom-left, under the
+   caption, so the floating chat button (bottom-right) never covers them. */
+.rf-hero__pic { display: block; position: relative; order: -1; height: 240px; overflow: hidden; background: var(--rf-purple-deep); }
+.rf-hero__reel {
+  position: absolute; inset: 0; display: flex;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.rf-hero__reel::-webkit-scrollbar { display: none; }
+.rf-hero__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .rf-hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
 .rf-hero__photo--ph { fill: var(--rf-on-dark-22); }
-.rf-hero__pic figcaption {
-  position: absolute; left: 16px; bottom: 12px;
+.rf-hero__slide figcaption {
+  position: absolute; left: 16px; bottom: 12px; max-width: calc(100% - 32px);
   padding: 5px 10px; border-radius: var(--rf-r-pill);
   background: rgba(18, 19, 23, .6); color: var(--rf-white);
   font-size: 12px; line-height: 16px; font-weight: 700;
 }
+/* With dots, the caption sits on top of them */
+.rf-hero__pic--multi .rf-hero__slide figcaption { bottom: 46px; }
+
+/* Dot pager on a caption-style pill. Each dot is a 24 x 44px button; the visible dot is ::before. */
+.rf-hero__pager {
+  position: absolute; left: 16px; bottom: 12px;
+  display: flex; align-items: center; height: 26px; padding-inline: 4px;
+  border-radius: var(--rf-r-pill); background: rgba(18, 19, 23, .6);
+}
+.rf-hero__dot { display: flex; align-items: center; height: 44px; margin-block: -9px; padding-inline: 8px; }
+.rf-hero__dot::before {
+  content: ''; width: 8px; height: 8px; border-radius: var(--rf-r-pill); background: var(--rf-on-dark-28);
+  transition: width .25s var(--rf-ease), background-color var(--rf-fast);
+}
+@media (hover: hover) { .rf-hero__dot:hover::before { background: var(--rf-lav-soft); } }
+.rf-hero__dot[aria-current="true"]::before { width: 22px; background: var(--rf-orange); }
+
 .rf-hero__awards {
   position: absolute; top: 12px; right: 12px;
   display: flex; align-items: center; gap: 8px;
@@ -109,7 +141,9 @@
   .rf-hero__chip-l { display: block; }
   .rf-hero__read { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
   .rf-hero__pic { height: 360px; }
-  .rf-hero__pic figcaption { left: 32px; bottom: 18px; }
+  .rf-hero__slide figcaption { left: 32px; bottom: 18px; max-width: calc(100% - 64px); }
+  .rf-hero__pic--multi .rf-hero__slide figcaption { bottom: 52px; }
+  .rf-hero__pager { left: 32px; bottom: 18px; }
   .rf-hero__awards { top: 18px; right: 32px; gap: 10px; padding: 8px 12px; }
   .rf-hero__award { height: 42px; }
 }
@@ -132,7 +166,9 @@
   .rf-hero__panel { padding: 24px 26px; }
   .rf-hero__name { font-size: 24px; }
   .rf-hero__pic { grid-column: 3 / 5; grid-row: 1; order: 0; height: auto; }
-  .rf-hero__pic figcaption { left: 24px; bottom: 24px; font-size: 13px; }
+  .rf-hero__slide figcaption { left: 24px; bottom: 24px; max-width: calc(100% - 48px); font-size: 13px; }
+  .rf-hero__pic--multi .rf-hero__slide figcaption { bottom: 58px; }
+  .rf-hero__pager { left: 24px; bottom: 24px; }
   .rf-hero__awards { top: 24px; right: 24px; gap: 12px; padding: 10px 14px; border-radius: 16px; }
   .rf-hero__award { height: 52px; }
 }

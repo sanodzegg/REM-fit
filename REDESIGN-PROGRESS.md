@@ -29,7 +29,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
 | 1a | Header: announcement bar (topbar) | Done, 4 Dec | `rf-announcement-bar`, added through the theme editor (df4f668). Checked at 390 and 1440 |
 | 1b | Header: nav, mega menu, mobile drawer | Built, 5 Dec. Main menu and metafields set up 5 Dec, drawer links menu 6 Dec | `rf-nav`. Checked on the development theme at 390, 768, 1023, 1024, 1100, 1279, 1280, 1400 and 1440, with a 17px Windows scrollbar from 1023 up |
-| 2 | Hero | Built, 6 Dec | `rf-hero`, in `index.redesign.json` with the four hybrids and the canvas photo. Checked at 375, 768, 1440 and 1920. Award badges still to pick in the editor (open item 20) |
+| 2 | Hero | Built, 6 Dec | `rf-hero`, in `index.redesign.json` with the four hybrids and three photos (slider). Drag on the gauge, auto-advance for the mattresses and the photos. Checked at 375, 768, 1440 and 1920. Award badges still to pick in the editor (open item 20) |
 | 3 | Awards and promises | Waiting for prompt | |
 | 4 | Shop the range (shop by sleeper) | Waiting for prompt | |
 | 5 | What's inside | Waiting for prompt | |
@@ -56,7 +56,7 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [snippets/rf-nav-product.liquid](snippets/rf-nav-product.liquid) | One product as a mega menu card or a drawer row: short name, firmness gauge, price and monthly price. |
 | [assets/rf-nav.css](assets/rf-nav.css) / [.js](assets/rf-nav.js) | Nav styles, and the `<rf-nav>` custom element (open and close, scroll lock, Rebuy basket, editor block selection). |
 | [sections/rf-hero.liquid](sections/rf-hero.liquid) | Hero, "Find your tension". Class prefix `rf-hero`. |
-| [assets/rf-hero.css](assets/rf-hero.css) / [.js](assets/rf-hero.js) | Hero styles, and the `<rf-hero>` custom element that runs the firmness chips. |
+| [assets/rf-hero.css](assets/rf-hero.css) / [.js](assets/rf-hero.js) | Hero styles. Two custom elements: `<rf-hero>` runs the firmness chips, gauge drag and auto-advance; `<rf-hero-slides>` runs the photo dots and auto-slide. |
 | [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer and the hero. |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
@@ -101,7 +101,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Announcement bar | Messages, up to 6 blocks, each with text and an optional link. Auto-rotate on or off. Time per message, 3 to 10 seconds (default 5). |
 | Navigation | Logo (falls back to the Theme settings logo). Main menu and drawer links menu (Shopify menus). Sticky on or off. Search, help (with link) and account icons on or off. The account setting also adds a My account link at the end of the drawer's extra links, and both show only while customer accounts are turned on in Settings, Customer accounts. Price from which cards show a monthly price (default £250). Trustpilot line: on or off, score word, rating, review count. |
 | Navigation, Quiz button block (one) | The Find my mattress button in the bar and the drawer card: title, small line, link. Remove the block to hide it. |
-| Hero | Heading and text. Up to 4 mattresses (product picker, softest to firmest) and which starts selected. Button text before the mattress name ("Shop the"). Monthly price on or off. Link text and link ("Compare all"). Trustpilot line: on or off, score word, rating, review count, link. Photo (focal point sets the crop), caption, up to 3 award badges picked from the store's Award entries. |
+| Hero | Heading and text. Up to 4 mattresses (product picker, softest to firmest) and which starts selected. Button text before the mattress name ("Shop the"). Monthly price on or off. Link text and link ("Compare all"). Auto-advance through the mattresses on or off, and seconds per mattress (3 to 10). Trustpilot line: on or off, score word, rating, review count, link. Photos as Photo blocks (up to 6), each with a focal point and caption; two or more slide. Auto-slide on or off, and seconds per photo (3 to 10). Up to 3 award badges picked from the store's Award entries. |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
 ### Section notes
@@ -161,6 +161,7 @@ Deliberate readings of DESIGN.md and the canvas:
 
 Layout:
 - Purple. Under 1100px the photo comes first, 240px tall on phones and 360px from 700px, then the copy.
+- Photos are blocks. With two or more they sit in a sideways scroll-snap reel (swipe on touch) with a dot pager (DESIGN.md 7 "Dot pager") on a caption-style pill. The dots sit bottom-left with the caption above them, because the Gorgias chat button covers the bottom-right corner on desktop. The award plate stays put over every photo.
 - From 1100px a 50/50 split, at least 680px tall. A four-column grid keeps the copy lined up with the nav (each middle column is half the 1440px container) while the photo runs to the right edge on wide screens. Checked at 1920: heading and logo both start at 296px.
 - H1 44 / 60 / 84px. Subcopy weight 400, the only place it's used.
 
@@ -172,12 +173,17 @@ Where the content comes from (the same fields and bands as the nav cards):
 
 Behaviour:
 - Tapping a chip moves the gauge (.4s) and shows that mattress's name, price and button. Every mattress's details are in the page; only the chosen one shows, so it works without waiting on the script, and the start one shows if the script fails.
+- Dragging along the gauge (mouse, touch or pen) moves the knob with the pointer and picks the nearest mattress as it passes; on release the knob settles on that mattress. The drag strip is about 54px tall. The gauge stays hidden from screen readers; the chips are the keyboard and screen reader route.
+- Auto-advance (mattresses and photos, each with its own on/off and speed) follows DESIGN.md 10 and the Tabs rule: no progress animation, pauses while the mouse is over it or it's off screen, stops for good when the visitor taps, drags, swipes, picks a dot or tabs in, and never runs with reduced motion. While the mattresses auto-advance the live region is off, so screen readers aren't read every change.
 - The details area is a polite live region, so screen readers hear the new mattress.
-- The photo loads first with high priority, since it's the largest thing on screen on phones.
+- The first photo loads first with high priority, since it's the largest thing on screen on phones; the others load lazily.
+- Theme editor: selecting a Photo block in the sidebar slides to that photo.
 
 Deliberate readings of DESIGN.md and the canvas:
 - **Award plate has the plate shadow** (`--rf-shadow-plate`, DESIGN.md 5 "White logo plates on photos"). The canvas plate has none.
 - **Trustpilot count is 2,914+**, the figure DESIGN.md and the nav use. The canvas says 2,745+.
+- **Dots are 24 x 44px buttons**, not 44 x 44 (DESIGN.md 6 asks 44px touch targets). Full-width dots would make the pager about twice as wide and crowd the caption on phones; swiping is the main touch route and 24px meets WCAG 2.5.8.
+- **Photo slides two and three** (`RF-Firm-Hybrid-Mattress-UK.jpg`, the 4000 Ortho Elite bedroom, and the 5000 Lux Elite couple photo) were picked from the current homepage's files to show the slider. The client can swap or remove them.
 
 ### Nav data setup
 
@@ -237,7 +243,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 18 | **Customer accounts are off.** The store's sign-in links setting (Settings, Customer accounts) is off, so `shop.customer_accounts_enabled` is false. The current header already hides its account button for this reason, and the redesign nav hides the account icon and the drawer's My account link the same way. Turn it on if the redesign should show them. | Giorgi | Open |
 | 19 | **Remove the dev-only editor link at go-live.** The "Dev only" link at the top of `layout/redesign.liquid` (development themes only). | Giorgi | Open |
 | 20 | **Hero award badges.** Pick them in the theme editor (Hero, Award badges): Good Housekeeping Institute approved 2026, Good Housekeeping Sleep Awards 2026 winner, Expert Reviews best mattress 2026, as on the canvas. Section settings can't be pre-filled with Award entries from code. | Giorgi | Open |
-| 21 | **Hero photo alt text.** The photo (`5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg`) has no alt text, so screen readers skip it. Add one in Content, Files, for example "Two people lifting a REM-Fit 4000 Ortho Elite mattress onto a grey divan base". | Giorgi | Open |
+| 21 | **Hero photo alt text.** The hero photos may have no alt text in Files (`5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg` has none), so screen readers skip them. Add one per photo in Content, Files, for example "Two people lifting a REM-Fit 4000 Ortho Elite mattress onto a grey divan base". | Giorgi | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -278,3 +284,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **6 Dec 2026, night.** Made the phone menu's quiz button a bit slimmer (user's request): 80px down to 65px tall (padding 10px, arrow circle 40px). The whole card stays the tap target.
 - **6 Dec 2026, night.** Tightened the phone menu's product rows (user's request). At 375px the name column was 156px, too narrow for "4000 Ortho Elite Hybrid" (175px) and "7.5/10, Medium-firm" (166px), because "from £399.99" took 91px. Now "from" sits on a small line above the price (column 54px), the image is 48px and the gap 10px, so the name column is 201px. The firmness label never breaks at its hyphen; under about 340px it drops below the gauge. Checked at 320, 360, 375 and 768 (two columns): every mattress row fits on one line from 360 up, nothing overflows. Long product titles without a `custom.short_name` metafield (three divan beds, two pillows, three bedding items) still take two or three lines.
 - **6 Dec 2026, night.** Built the hero ("Find your tension", user's prompt) as `rf-hero` and put it in `index.redesign.json` with the four hybrids (3000 Supreme, Pocket 1000, 5000 Lux Elite, 4000 Ortho Elite; Pocket 1000 selected first, as on the canvas), the canvas photo from the store's files, Compare all to `/pages/compare-mattresses` and the Trustpilot review page. Moved the Trustpilot stars into `snippets/rf-trustpilot.liquid` so the nav drawer and the hero share them (drawer output unchanged). Checked on local theme dev at 375, 768, 1440 and 1920: chips move the gauge and switch the details, the copy lines up with the nav, nothing overflows. Theme check clean. Award badges and the photo's alt text are open items 20 and 21.
+- **6 Dec 2026, late.** Hero, user's follow-up: photos are now Photo blocks and slide when there are two or more (scroll snap, dots, optional auto-slide); the picker can auto-advance through the mattresses; the gauge can be dragged. Each auto mode has its own toggle and seconds setting. Template seeded with three photos and both auto modes on. Checked on local theme dev at 375 and 1440: drag picks the nearest mattress and settles on release, dots and chips stop auto-advance, reduced motion turns both off, no overflow. Moved the dots bottom-left after the Gorgias chat button covered them on desktop. Theme check clean.
