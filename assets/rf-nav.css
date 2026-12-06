@@ -125,7 +125,9 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
    nearest positioned ancestor), so it spans the full width under the bar. */
 .rf-mm {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
-  max-height: var(--rf-nav-room, 80vh); overflow-y: auto; overscroll-behavior: contain;
+  max-height: max(240px, calc(100vh - var(--rf-nav-bottom, 0px)));
+  max-height: max(240px, calc(100dvh - var(--rf-nav-bottom, 0px)));
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--rf-lav-tint); color: var(--rf-ink);
   box-shadow: 0 28px 48px rgba(18, 19, 23, .25);
   clip-path: inset(0 0 -80px 0); /* shadow below only, not over the bar */
@@ -212,17 +214,22 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 .rf-mm__promo-p { max-width: 26em; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--rf-lav-hero); }
 .rf-mm__promo .rf-mm__promo-btn { align-self: flex-start; min-height: 48px; margin-top: 6px; padding: 0 22px; font-size: 16px; }
 
-/* ---------- Drawer (under 1100px) ---------- */
+/* ---------- Drawer (under 1024px) ----------
+   Fills the screen from the bar down (decided 6 Dec) and scrolls inside itself. dvh follows the phone's
+   browser toolbar as it shows and hides; --rf-nav-bottom is set by rf-nav.js. The lavender links and
+   Trustpilot block grows to fill whatever room the categories leave. */
 .rf-dr {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
   display: flex; flex-direction: column;
-  max-height: var(--rf-nav-room, 80vh); overflow-y: auto; overscroll-behavior: contain;
+  height: max(240px, calc(100vh - var(--rf-nav-bottom, 0px)));
+  height: max(240px, calc(100dvh - var(--rf-nav-bottom, 0px)));
+  overflow-y: auto; overscroll-behavior: contain;
   background: var(--rf-white); color: var(--rf-ink);
-  box-shadow: 0 28px 48px rgba(18, 19, 23, .25);
-  clip-path: inset(0 0 -80px 0);
   animation: rf-nav-drop .25s var(--rf-ease);
 }
 .rf-dr[hidden] { display: none; }
+.rf-dr > nav { display: flex; flex: 1 0 auto; flex-direction: column; }
+.rf-dr__more { flex-grow: 1; }
 
 .rf-dr__quiz { padding-block: 14px 6px; }
 .rf-dr__q {
@@ -279,7 +286,7 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   display: flex; align-items: center; justify-content: space-between;
   min-height: 46px; font-size: 16px; font-weight: 700;
 }
-.rf-dr__more { background: var(--rf-lav-tint); padding-block: 16px 24px; }
+.rf-dr__more { background: var(--rf-lav-tint); padding-block: 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .rf-dr__tp {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
   margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--rf-ink-2);

@@ -28,7 +28,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 |---|---|---|---|
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
 | 1a | Header: announcement bar (topbar) | Done, 4 Dec | `rf-announcement-bar`, added through the theme editor (df4f668). Checked at 390 and 1440 |
-| 1b | Header: nav, mega menu, mobile drawer | Built, 5 Dec. Main menu and metafields set up 5 Dec. Still needs the drawer links menu (see "Nav data setup") | `rf-nav`. Checked on the development theme at 390, 768, 1023, 1024, 1100, 1279, 1280, 1400 and 1440, with a 17px Windows scrollbar from 1023 up |
+| 1b | Header: nav, mega menu, mobile drawer | Built, 5 Dec. Main menu and metafields set up 5 Dec, drawer links menu 6 Dec | `rf-nav`. Checked on the development theme at 390, 768, 1023, 1024, 1100, 1279, 1280, 1400 and 1440, with a 17px Windows scrollbar from 1023 up |
 | 2 | Hero | Waiting for prompt | |
 | 3 | Awards and promises | Waiting for prompt | |
 | 4 | Shop the range (shop by sleeper) | Waiting for prompt | |
@@ -91,12 +91,12 @@ The client must be able to run these sections from the theme editor, without bei
   - on/off toggles for optional parts
   - behaviour such as auto-rotate and its timing
 - **Not editable:** colours, fonts, sizes, spacing and radii. These come from DESIGN.md, so the design can't drift.
-- Setting labels and help text are written in plain English for a non-developer. Each section ships with real defaults, in its schema `presets` and in the group or template JSON.
+- Setting labels and help text are written in plain English for a non-developer. Help text (setting info and paragraphs) is one or two short sentences at most (decided 6 Dec); the detail lives in this file and the section's header comment. Each section ships with real defaults, in its schema `presets` and in the group or template JSON.
 
 | Section | What the client can change |
 |---|---|
 | Announcement bar | Messages, up to 6 blocks, each with text and an optional link. Auto-rotate on or off. Time per message, 3 to 10 seconds (default 5). |
-| Navigation | Logo (falls back to the Theme settings logo). Main menu and drawer links menu (Shopify menus). Sticky on or off. Search, help (with link) and account icons on or off. Price from which cards show a monthly price (default £250). Trustpilot line: on or off, score word, rating, review count. |
+| Navigation | Logo (falls back to the Theme settings logo). Main menu and drawer links menu (Shopify menus). Sticky on or off. Search, help (with link) and account icons on or off. The account setting also adds a My account link at the end of the drawer's extra links, and both show only while customer accounts are turned on in Settings, Customer accounts. Price from which cards show a monthly price (default £250). Trustpilot line: on or off, score word, rating, review count. |
 | Navigation, Quiz button block (one) | The Find my mattress button in the bar and the drawer card: title, small line, link. Remove the block to hide it. |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
@@ -134,6 +134,7 @@ Behaviour:
 - Each panel sits in the DOM right after its button, so keyboard users tab straight into it.
 - The drawer sits right after the burger for the same reason. Its categories are an accordion, one open at a time, and the first starts open, as on the canvas.
 - Page scroll is locked while anything is open. The panel can scroll inside itself on short screens.
+- The drawer fills the screen from the bar down (decided 6 Dec), not just its content's height. It follows resizes and the phone's browser toolbar (`dvh`), and the lavender links and Trustpilot block stretches to the bottom when the categories are closed.
 - Sticky is a section setting (decided 4 Dec), on by default. Only the nav sticks; the topbar scrolls away.
 - Search is an icon that goes to the search page. Its design comes later (decided 4 Dec).
 - Basket opens Rebuy Smart Cart when it has loaded, otherwise goes to `/cart`. The count updates on Rebuy's `rebuy:cart.change` event.
@@ -167,7 +168,7 @@ Deliberate readings of DESIGN.md and the canvas:
 | Bedding | Collection: Mattress Protectors | none |
 | Topper | Product: REM-Fit Halo Memory Foam Topper | none |
 
-2. **Redesign drawer links** (`redesign-drawer-links`): Compare mattresses, Reviews, 100-night sleep trial, Support and FAQ, Register my guarantee, My account (`/account`).
+2. **Redesign drawer links** (`redesign-drawer-links`): Compare mattresses, Reviews, 100-night sleep trial, Support and FAQ, Register my guarantee. Not My account: the nav adds it after these links itself (decided 6 Dec), so it follows the store's customer accounts setting.
 
 **Product metafields** (Settings, Custom data, Products, Add definition):
 
@@ -207,6 +208,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 15 | **Elite range link.** The canvas lists "Elite range" under Mattresses. A collection `elite-hybrid-mattresses` exists but shows no products on the storefront. Fill and publish it, or leave the link out. | Laurie | Open |
 | 16 | **Nav departures from DESIGN.md.** Desktop links start at 1024px, not 1100px, with the quiz as an orange icon in place of the account icon from 1024 to 1279px, and the open item is purple as on the canvas (see "Nav" above). Approve or change. | Laurie | Open |
 | 17 | **Sleep Pod and the emoji quiz link.** Today's `main-menu` also has Sleep Pod and "Help Choose My Mattress". The canvas has neither (the quiz button replaces the second). A seventh item won't fit on a 1024px laptop. Decide where Sleep Pod goes (footer, drawer links or a Mattresses side link). | Laurie | Open |
+| 18 | **Customer accounts are off.** The store's sign-in links setting (Settings, Customer accounts) is off, so `shop.customer_accounts_enabled` is false. The current header already hides its account button for this reason, and the redesign nav hides the account icon and the drawer's My account link the same way. Turn it on if the redesign should show them. | Giorgi | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -234,3 +236,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **5 Dec 2026, evening, later.** Added the editor-only setup notes to the nav. Tested on the development theme by forcing them on with a renamed block, a duplicate and a quiz with no link, then restored.
 - **5 Dec 2026, night.** Moved desktop links from 1280px to 1024px. Between 1024 and 1279px the quiz button leaves the bar, and mega menus get four card columns. The old 1280 setup overflowed by 6px on 1280px Windows laptops. Checked at 1023, 1024, 1100, 1279, 1280, 1400 and 1440 with a forced 17px scrollbar: the bar fits everywhere (28, 27 and 9px to spare at 1024, 1280 and 1400), and every mega menu is one row.
 - **5 Dec 2026, night, later.** From 1024 to 1279px the quiz is now an orange icon (clipboard with a tick) in the account icon's place, with a label on hover and focus. It has the same width, so the spare room is unchanged. Checked at 1023, 1024, 1279 and 1280 with the scrollbar: the icon and pill swap at the right widths, and the label shows on focus and stays on screen.
+- **6 Dec 2026.** The drawer now fills the screen below the bar. Before, it took its height from the window when it opened, so it stopped short if the window grew, and with categories closed it ended above the page. Checked at 390×844, 390×1100 (resized while open) and 820×1180: it reaches the bottom every time and scrolls inside itself. Mega menus still stop at the bottom of the screen (checked at 1280×600).
+- **6 Dec 2026, later.** My account in the drawer no longer comes from the drawer links menu. The nav adds it after the menu's links when "Show account" is on and customer accounts are turned on for the store, the same check as the account icon and the current header. Customer accounts are off on the store today, so both are hidden, and the editor shows a note saying why. Checked on the development theme both ways (forcing the check on, then restoring the file). `redesign-drawer-links` was created 6 Dec; its My account item should be removed so it isn't listed twice once accounts are on.
+- **6 Dec 2026, evening.** Cut every help text in the nav and announcement bar to one or two short sentences.
+- **6 Dec 2026, evening, later.** DESIGN.md's hard rules (no italics, uppercase, em dashes, emoji, glowing dots and so on) apply to what we build and write, not to the client's content. Removed the italics reset from `rf-base.css` so client rich text keeps its italics; no redesign markup uses `em` or `i`.

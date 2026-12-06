@@ -1,7 +1,8 @@
 /* Redesign nav (sections/rf-nav.liquid).
    - Desktop (1024px+, see rf-nav.css): each mega menu trigger is a disclosure button. Click opens it, click again or
      Escape closes it, opening another closes the first. Hover does nothing (decided 4 Dec).
-   - Under 1024px: the burger opens the drawer. Its categories are an accordion, one open at a time.
+   - Under 1024px: the burger opens the drawer, which fills the screen below the bar. Its categories are an
+     accordion, one open at a time.
    - While anything is open: page scroll is locked and a scrim covers the page. Clicking the scrim or
      anywhere outside, pressing Escape, tabbing out of the nav or crossing the 1024px breakpoint closes it.
    - Basket: opens Rebuy Smart Cart when it's loaded, otherwise follows the link to /cart. The count
@@ -31,6 +32,7 @@ if (!customElements.get('rf-nav')) {
       this.onDocClick = (e) => {
         if (!this.contains(e.target)) this.closeAll();
       };
+      this.onResize = () => this.measure();
       this.onBreakpoint = () => this.closeAll();
       this.onPageShow = () => this.closeAll();
       this.onCartChange = (e) => this.updateCount(e);
@@ -142,19 +144,26 @@ if (!customElements.get('rf-nav')) {
       if (!keepLock) this.unlock();
     }
 
-    // The open panel can use the viewport height left under the nav, and scrolls inside itself.
-    lock() {
+    // Where the bar ends on screen. The CSS sizes the drawer (and caps a mega panel) to the viewport
+    // height below it, so it's measured again on resize, e.g. when a phone rotates.
+    measure() {
       const bottom = Math.max(0, this.getBoundingClientRect().bottom);
-      this.style.setProperty('--rf-nav-room', Math.max(240, window.innerHeight - bottom) + 'px');
+      this.style.setProperty('--rf-nav-bottom', bottom + 'px');
+    }
+
+    lock() {
+      this.measure();
       if (this.scrim) this.scrim.hidden = false;
       document.documentElement.classList.add('rf-nav-lock');
       document.addEventListener('click', this.onDocClick);
+      window.addEventListener('resize', this.onResize);
     }
 
     unlock() {
       if (this.scrim) this.scrim.hidden = true;
       document.documentElement.classList.remove('rf-nav-lock');
       document.removeEventListener('click', this.onDocClick);
+      window.removeEventListener('resize', this.onResize);
     }
 
     openCart(e) {

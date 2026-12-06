@@ -42,8 +42,10 @@
   if section.settings.show_help and section.settings.help_link != blank
     assign show_help = true
   endif
+  # The account icon and the drawer's "My account" row: the "Show account" setting, and only while customer
+  # accounts are turned on for the store (Settings, Customer accounts), as the current header does.
   assign show_account = false
-  if section.settings.show_account
+  if section.settings.show_account and shop.customer_accounts_enabled
     assign show_account = true
   endif
 
@@ -301,6 +303,10 @@
         assign editor_notes = editor_notes | append: '<li ' | append: b.shopify_attributes | append: '>' | append: note | append: '</li>'
       endif
     endfor
+
+    if section.settings.show_account and shop.customer_accounts_enabled == false
+      assign editor_notes = editor_notes | append: '<li>The account icon and My account link are hidden because customer accounts are off. Turn them on in Settings, Customer accounts, or untick “Show account”.</li>'
+    endif
   endif
 -%}
 
@@ -341,14 +347,18 @@
             <ul class="rf-wrap rf-dr__cats">{{ drawer_items }}</ul>
           {%- endif -%}
 
-          {%- if drawer_menu.links.size > 0 or section.settings.show_trustpilot -%}
+          {%- if drawer_menu.links.size > 0 or show_account or section.settings.show_trustpilot -%}
             <div class="rf-dr__more">
               <div class="rf-wrap">
-                {%- if drawer_menu.links.size > 0 -%}
+                {%- if drawer_menu.links.size > 0 or show_account -%}
                   <ul class="rf-dr__more-links">
                     {%- for link in drawer_menu.links -%}
                       <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}{{ chevron_right_18 }}</a></li>
                     {%- endfor -%}
+                    {%- comment -%} Not from the menu: shown with the account icon, so it follows the store's customer accounts setting. {%- endcomment -%}
+                    {%- if show_account -%}
+                      <li><a href="{{ routes.account_url }}">My account{{ chevron_right_18 }}</a></li>
+                    {%- endif -%}
                   </ul>
                 {%- endif -%}
                 {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
@@ -465,7 +475,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Links come from a Shopify menu. An item that links to a collection, or has links nested under it, opens a mega menu with that collection's first five products. Add a Mega menu block to choose an item's products, or to add an intro line, quick links or a promo tile. Colours and sizes follow the REM-Fit design system and can't be changed here."
+      "content": "Links come from a Shopify menu, and items that link to a collection open a mega menu. Add a Mega menu block to pick its products or add quick links and a promo."
     },
     {
       "type": "header",
@@ -475,20 +485,20 @@
       "type": "image_picker",
       "id": "logo",
       "label": "Logo",
-      "info": "Shown 26px tall on phones and 30px tall from tablets up. Leave empty to use the logo from Theme settings."
+      "info": "Leave empty to use the logo from Theme settings."
     },
     {
       "type": "link_list",
       "id": "menu",
       "label": "Main menu",
       "default": "main-menu",
-      "info": "Top-level items become the nav links. Links nested under an item become its mega menu's side links. A third level isn't used. Keep to about six short items so they fit on one line on laptops."
+      "info": "Nested links become the mega menu's side links. Keep to about six short items so they fit on laptops."
     },
     {
       "type": "link_list",
       "id": "drawer_menu",
       "label": "Extra links on phones and tablets",
-      "info": "Listed at the bottom of the menu drawer, under the product categories. Add help, account and guarantee links here, since those icons only show on desktop."
+      "info": "Listed at the bottom of the phone and tablet menu. Don't add My account, it's added automatically."
     },
     {
       "type": "checkbox",
@@ -512,7 +522,7 @@
       "id": "show_help",
       "label": "Show help",
       "default": true,
-      "info": "Shows on screens 1400px and wider. On smaller screens, put a help link in the extra links menu."
+      "info": "Shows from 1400px wide. Add a help link to the extra links menu for smaller screens."
     },
     {
       "type": "url",
@@ -526,11 +536,11 @@
       "id": "show_account",
       "label": "Show account",
       "default": true,
-      "info": "Shows on screens 1024px and wider, except from 1024 to 1279px when there's a Quiz button block: the quiz icon takes its place there. Goes to the account page, which asks shoppers to log in first."
+      "info": "Shows the account icon and a My account link in the phone menu. Both stay hidden while customer accounts are off in Settings."
     },
     {
       "type": "paragraph",
-      "content": "The basket icon always shows. It opens the Rebuy cart and shows the number of items."
+      "content": "The basket icon always shows and opens the Rebuy cart."
     },
     {
       "type": "header",
@@ -541,7 +551,7 @@
       "id": "finance_from",
       "label": "Show the monthly price on products from (£)",
       "default": 250,
-      "info": "Cards show \"or £X a month over N months\" from this price up, using the same 3, 6, 9 or 12 month bands as the product pages. Leave empty to hide it."
+      "info": "Cards show a monthly price from this amount up. Leave empty to hide it."
     },
     {
       "type": "header",
@@ -587,7 +597,7 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "The Find my mattress button. Shows as a large card at the top of the menu drawer on phones and tablets, in the bar on tablets (700 to 1023px), and in the bar on screens 1280px and wider. From 1024 to 1279px the full button doesn't fit next to the links, so it shows as an orange icon in place of the account icon, with the title and small line on hover."
+          "content": "Shows in the bar and at the top of the phone menu. From 1024 to 1279px wide it shrinks to an orange icon."
         },
         {
           "type": "text",
@@ -617,7 +627,7 @@
           "type": "text",
           "id": "title",
           "label": "Menu item",
-          "info": "The title of the item this block belongs to, as it is in the menu. For example: Mattresses."
+          "info": "The item's title as it is in the menu, for example Mattresses."
         },
         {
           "type": "text",
@@ -630,7 +640,7 @@
           "id": "products",
           "label": "Products",
           "limit": 5,
-          "info": "Up to five. Leave empty to show the first five products of the item's collection."
+          "info": "Up to five. Leave empty to use the collection's first five."
         },
         {
           "type": "text",
@@ -642,7 +652,7 @@
           "type": "text",
           "id": "highlight",
           "label": "Side link to highlight",
-          "info": "Shows one of the item's nested links in orange, for a sale. Type its title as it is in the menu."
+          "info": "Type a nested link's title to show it in orange, for a sale."
         },
         {
           "type": "header",
@@ -727,7 +737,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Fills the empty space after the cards when there are fewer than five products. Hidden when there are five."
+          "content": "Fills the space when there are fewer than five products."
         },
         {
           "type": "image_picker",
