@@ -270,7 +270,7 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 .rf-dr__quiz { padding-block: 14px 6px; }
 .rf-dr__q {
   display: flex; align-items: center; gap: 14px;
-  min-height: 80px; padding: 14px 16px 14px 18px; border-radius: 20px;
+  min-height: 64px; padding: 10px 12px 10px 18px; border-radius: 20px;
   background: var(--rf-orange); color: var(--rf-ink);
   transition: background-color var(--rf-fast);
 }
@@ -281,7 +281,7 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 .rf-dr__q-t span { font-size: 14px; font-weight: 700; }
 .rf-dr__q-go {
   display: grid; place-items: center; flex: none;
-  width: 44px; height: 44px; border-radius: 50%;
+  width: 40px; height: 40px; border-radius: 50%;
   background: var(--rf-ink); color: var(--rf-white);
 }
 
@@ -319,20 +319,23 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
 .rf-dr__panel-body > :last-child { margin-bottom: 10px; }
 .rf-dr__rows { display: flex; flex-direction: column; gap: 6px; }
 .rf-dr__row {
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: center; gap: 10px;
   padding: 8px 12px 8px 8px; border-radius: var(--rf-r-sm);
   background: var(--rf-lav-tint);
   transition: background-color var(--rf-fast);
 }
 @media (hover: hover) { .rf-dr__row:hover { background: var(--rf-lav-200); } }
 .rf-dr__row:active { background: var(--rf-lav-200); transition: none; }
-.rf-dr__row-img { flex: none; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--rf-white); }
+.rf-dr__row-img { flex: none; width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--rf-white); }
 .rf-dr__row-main { flex: 1; min-width: 0; }
 .rf-dr__row-name { display: block; font-size: 15px; line-height: 1.25; font-weight: 900; color: var(--rf-purple); }
-.rf-dr__row-sub { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--rf-ink-2); }
+/* The firmness label never breaks at its hyphen; on very narrow screens it drops under the gauge instead. */
+.rf-dr__row-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--rf-ink-2); }
 .rf-dr__row-sub .rf-mm__gauge { width: 44px; height: 5px; }
-.rf-dr__row-price { flex: none; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rf-dr__row-t { white-space: nowrap; }
+.rf-dr__row-price { display: flex; flex: none; flex-direction: column; align-items: flex-end; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; }
 .rf-dr__row-price * { font: inherit; color: inherit; }
+.rf-dr__row-price .rf-dr__row-from { font-size: 12px; font-weight: 700; color: var(--rf-ink-2); }
 .rf-dr__all {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 2px 4px; font-size: 15px; font-weight: 900; color: var(--rf-purple);

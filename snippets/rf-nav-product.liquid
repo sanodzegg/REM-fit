@@ -62,7 +62,7 @@
 {%- if layout == 'row' -%}
   <a class="rf-dr__row" href="{{ product.url }}">
     {%- if image -%}
-      {{ image | image_url: width: 104, height: 104, crop: 'center' | image_tag: width: 52, height: 52, loading: 'lazy', alt: '', class: 'rf-dr__row-img' }}
+      {{ image | image_url: width: 104, height: 104, crop: 'center' | image_tag: width: 48, height: 48, loading: 'lazy', alt: '', class: 'rf-dr__row-img' }}
     {%- else -%}
       <span class="rf-dr__row-img" aria-hidden="true"></span>
     {%- endif -%}
@@ -71,13 +71,14 @@
       {%- if has_t -%}
         <span class="rf-dr__row-sub">
           <span class="rf-mm__gauge" aria-hidden="true"><span class="rf-mm__fill" style="width: {{ t_fill }}%"></span></span>
-          <span><span class="rf-visually-hidden">Firmness </span>{{ t_text }}/10, {{ t_label | escape }}</span>
+          <span class="rf-dr__row-t"><span class="rf-visually-hidden">Firmness </span>{{ t_text }}/10, {{ t_label | escape }}</span>
         </span>
       {%- elsif has_fin -%}
         <span class="rf-dr__row-sub">{{ monthly }}/month, {{ months }} months</span>
       {%- endif -%}
     </span>
-    <span class="rf-dr__row-price">{{ price_text }}</span>
+    {%- comment -%} "from" sits on its own small line so the price column stays narrow on phones. {%- endcomment -%}
+    <span class="rf-dr__row-price">{% if product.price_varies %}<span class="rf-dr__row-from">from</span>{% endif %}{{ price | money }}</span>
   </a>
 {%- else -%}
   <a class="rf-mm__card" href="{{ product.url }}">
