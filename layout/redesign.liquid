@@ -88,6 +88,16 @@
 
     <a class="rf-skip" href="#MainContent">Skip to content</a>
 
+    {%- comment -%}
+      Dev only: on development and unpublished themes (never the live theme), outside the editor, a link that opens
+      the live theme's editor on this template. The editor's page picker doesn't switch to it. Remove at go-live.
+    {%- endcomment -%}
+    {%- if theme.role != blank and theme.role != 'main' and template.suffix == 'redesign' -%}
+      {%- unless request.design_mode -%}
+        <a href="https://admin.shopify.com/store/rem-fit-uk/themes/187478212988/editor?previewPath=%2F%3Fview%3Dredesign" target="_blank" rel="noopener" style="display:block;padding:8px 16px;background:var(--rf-ink);color:var(--rf-white);font-size:14px;font-weight:700;text-align:center;text-decoration:underline">Dev only: edit the redesign in the theme editor</a>
+      {%- endunless -%}
+    {%- endif -%}
+
     {% sections 'rf-header-group' %}
 
     <main id="MainContent" role="main" tabindex="-1">
