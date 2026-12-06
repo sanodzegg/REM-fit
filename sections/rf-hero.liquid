@@ -1,0 +1,330 @@
+{%- comment -%}
+  Redesign hero, "Find your tension" (DESIGN.md 7 "Hero", "Firmness slider", "Award plate", "Trustpilot line";
+  canvas Homepage board, Main.dc.html .ha). Purple, straight after the header.
+
+  Layout: photo on top under 1100px (240 / 360px tall). From 1100px a 50/50 split, at least 680px tall: copy on
+  the left lined up with the nav, photo bleeding to the right edge.
+
+  Firmness panel: one chip per mattress. Tapping a chip moves the gauge and shows that mattress's name, feel, price
+  and button (rf-hero.js). Without the script, the starting mattress shows.
+  Mattress data, same fields and bands as snippets/rf-nav-product.liquid:
+  - name from custom.short_name, else the title without "REM-Fit"; chips and the button drop " Hybrid"
+  - firmness from custom.firmness (1 to 10). Under 4 Soft, under 7 Medium, under 9 Medium-firm, else Firm.
+    Mattresses without a firmness are left out (the editor lists them).
+  - lowest price, "from" when sizes differ in price; monthly price over 3, 6, 9 or 12 months by price band,
+    rounded to the pound
+
+  Editable: heading, text, up to 4 mattresses and which starts selected, button text, link, monthly price on or
+  off, Trustpilot line, photo (with focal point), caption, award badges (Award entries). Class prefix: rf-hero.
+{%- endcomment -%}
+{%- liquid
+  assign valid = 0
+  assign missing = ''
+  for p in section.settings.products limit: 4
+    if p.metafields.custom.firmness.value != blank
+      assign valid = valid | plus: 1
+    else
+      assign missing = missing | append: p.title | append: '|'
+    endif
+  endfor
+
+  assign start = section.settings.start
+  if start > valid
+    assign start = 1
+  endif
+
+  assign image = section.settings.image
+  assign show_pic = false
+  if image != blank or request.design_mode
+    assign show_pic = true
+  endif
+
+  assign link_label = section.settings.link_label
+  assign link_url = section.settings.link_url
+
+  assign chips = ''
+  assign reads = ''
+  assign start_pos = 0
+  assign n = 0
+-%}
+{%- for p in section.settings.products limit: 4 -%}
+  {%- assign t = p.metafields.custom.firmness.value -%}
+  {%- if t == blank -%}{%- continue -%}{%- endif -%}
+  {%- liquid
+    assign n = n | plus: 1
+    assign on = false
+    if n == start
+      assign on = true
+    endif
+
+    assign name = p.metafields.custom.short_name.value
+    if name == blank
+      assign name = p.title | remove_first: 'REM-Fit® ' | remove_first: 'REM-Fit '
+    endif
+    assign short = name | remove: ' Hybrid'
+
+    assign t_num = t | times: 1.0
+    assign t_text = t_num | round: 1 | append: '' | remove: '.0'
+    assign pos = t_num | minus: 1 | times: 100 | divided_by: 9 | round: 2 | at_least: 0 | at_most: 100
+    if on
+      assign start_pos = pos
+    endif
+    if t_num < 4
+      assign feel = 'Soft'
+    elsif t_num < 7
+      assign feel = 'Medium'
+    elsif t_num < 9
+      assign feel = 'Medium-firm'
+    else
+      assign feel = 'Firm'
+    endif
+
+    assign price = p.price_min
+    if price <= 5000
+      assign months = 3
+    elsif price <= 25000
+      assign months = 6
+    elsif price <= 45000
+      assign months = 9
+    else
+      assign months = 12
+    endif
+    assign monthly = price | times: 1.0 | divided_by: months | divided_by: 100 | round | times: 100 | money_without_trailing_zeros
+    assign cta = section.settings.button_label | append: ' ' | append: short | strip
+  -%}
+  {%- capture chip -%}
+    <button type="button" class="rf-hero__chip" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10" data-rf-hero-chip data-index="{{ n }}" data-pos="{{ pos }}%">
+      <span class="rf-hero__chip-n">{{ t_text }}</span>
+      <span class="rf-hero__chip-l">{{ short | escape }}</span>
+    </button>
+  {%- endcapture -%}
+  {%- capture read -%}
+    <div class="rf-hero__read" data-rf-hero-read data-index="{{ n }}"{% unless on %} hidden{% endunless %}>
+      <div class="rf-hero__id">
+        <p class="rf-hero__name">{{ name | escape }}</p>
+        <p class="rf-hero__meta">
+          {{- feel }}, {% if p.price_varies %}from {% endif %}<strong>{{ price | money }}</strong>
+          {%- if section.settings.show_monthly %} or {{ monthly }} a month{% endif -%}
+        </p>
+      </div>
+      <div class="rf-hero__ctas">
+        <a class="rf-btn rf-btn--light rf-hero__cta" href="{{ p.url }}">{{ cta | escape }}</a>
+        {%- if link_label != blank and link_url != blank -%}
+          <a class="rf-link rf-hero__lnk" href="{{ link_url }}">{{ link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endcapture -%}
+  {%- assign chips = chips | append: chip -%}
+  {%- assign reads = reads | append: read -%}
+{%- endfor -%}
+
+{{ 'rf-hero.css' | asset_url | stylesheet_tag }}
+
+<section class="rf rf-bg-purple rf-hero{% unless show_pic %} rf-hero--no-pic{% endunless %}" aria-labelledby="RfHeroHeading-{{ section.id }}">
+  <div class="rf-hero__copy">
+    <div class="rf-hero__head">
+      <h1 class="rf-hero__h" id="RfHeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="rf-hero__sub">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if valid > 0 -%}
+      <rf-hero class="rf-hero__panel" role="group" aria-label="Choose a mattress by tension" style="--rf-hero-pos: {{ start_pos }}%; --rf-hero-n: {{ valid }}">
+        <div class="rf-hero__gauge" aria-hidden="true">
+          <div class="rf-hero__track"><div class="rf-hero__fill"></div><div class="rf-hero__knob"></div></div>
+          <div class="rf-hero__ends"><span>Softer</span><span>Firmer</span></div>
+        </div>
+        <div class="rf-hero__chips">{{ chips }}</div>
+        <div class="rf-hero__reads" aria-live="polite">{{ reads }}</div>
+      </rf-hero>
+    {%- elsif request.design_mode -%}
+      <p class="rf-hero__note" role="note">Pick up to four mattresses in the sidebar to show the firmness picker.</p>
+    {%- endif -%}
+
+    {%- if request.design_mode and missing != blank -%}
+      <p class="rf-hero__note" role="note">Left out because they have no firmness set: {{ missing | split: '|' | join: ', ' | escape }}.</p>
+    {%- endif -%}
+
+    {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
+      {%- capture tp -%}
+        {%- render 'rf-trustpilot', label: section.settings.tp_label, rating: section.settings.tp_rating, count: section.settings.tp_count, suffix: 'Trustpilot reviews', width: 104, height: 18 -%}
+      {%- endcapture -%}
+      {%- if section.settings.tp_link != blank -%}
+        <a class="rf-hero__tp" href="{{ section.settings.tp_link }}">{{ tp }}</a>
+      {%- else -%}
+        <p class="rf-hero__tp">{{ tp }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- if show_pic -%}
+    <figure class="rf-hero__pic">
+      {%- if image != blank -%}
+        {%- assign focal = 'object-position: ' | append: image.presentation.focal_point -%}
+        {{ image | image_url: width: 2400 | image_tag: widths: '600, 800, 1000, 1200, 1500, 1800, 2400', sizes: '(min-width: 1100px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'rf-hero__photo', style: focal, alt: image.alt }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}
+      {%- endif -%}
+
+      {%- if section.settings.awards != blank -%}
+        <div class="rf-hero__awards">
+          {%- for award in section.settings.awards limit: 3 -%}
+            {%- assign badge = award.badge.value -%}
+            {%- if badge != blank -%}
+              {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+              {{ badge | image_url: height: 156 | image_tag: height: 52, loading: 'eager', alt: award_alt, class: 'rf-hero__award' }}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.caption != blank -%}
+        <figcaption>{{ section.settings.caption | escape }}</figcaption>
+      {%- endif -%}
+    </figure>
+  {%- endif -%}
+</section>
+
+{%- if valid > 1 -%}
+  <script src="{{ 'rf-hero.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "class": "rf-hero-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find your tension."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Every REM-Fit hybrid is rated for firmness out of 10. Pick yours."
+    },
+    {
+      "type": "header",
+      "content": "Firmness picker"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Mattresses",
+      "limit": 4,
+      "info": "Pick them softest to firmest. Each needs a firmness in its product fields."
+    },
+    {
+      "type": "range",
+      "id": "start",
+      "label": "Selected at first",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Shop the",
+      "info": "The mattress name follows it."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_monthly",
+      "label": "Show the monthly price",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "Compare all"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Trustpilot line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trustpilot",
+      "label": "Show the Trustpilot line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tp_label",
+      "label": "Score word",
+      "default": "Excellent",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "range",
+      "id": "tp_rating",
+      "label": "Rating",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 4.2,
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "text",
+      "id": "tp_count",
+      "label": "Number of reviews",
+      "default": "2,914+",
+      "info": "Copy the current score and count from Trustpilot.",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "url",
+      "id": "tp_link",
+      "label": "Trustpilot link",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Set a focal point to keep the mattress in view when the photo is cropped."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "info": "Shown on the photo, for example which mattress is pictured."
+    },
+    {
+      "type": "metaobject_list",
+      "id": "awards",
+      "label": "Award badges",
+      "metaobject_type": "award",
+      "limit": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,31 @@
 {
   "layout": "redesign",
-  "sections": {},
-  "order": []
+  "sections": {
+    "hero": {
+      "type": "rf-hero",
+      "settings": {
+        "heading": "Find your tension.",
+        "text": "Every REM-Fit hybrid is rated for firmness out of 10. Pick yours.",
+        "products": [
+          "rem-fit-3000-supreme-hybrid-mattress",
+          "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+          "rem-fit-5000-lux-elite-hybrid-mattress",
+          "rem-fit-4000-ortho-elite-hybrid-mattress"
+        ],
+        "start": 2,
+        "button_label": "Shop the",
+        "show_monthly": true,
+        "link_label": "Compare all",
+        "link_url": "/pages/compare-mattresses",
+        "show_trustpilot": true,
+        "tp_label": "Excellent",
+        "tp_rating": 4.2,
+        "tp_count": "2,914+",
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
+        "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg",
+        "caption": "Pictured: 4000 Ortho Elite on a padded divan"
+      }
+    }
+  },
+  "order": ["hero"]
 }

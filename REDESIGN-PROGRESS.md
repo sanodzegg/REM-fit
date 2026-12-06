@@ -29,7 +29,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
 | 1a | Header: announcement bar (topbar) | Done, 4 Dec | `rf-announcement-bar`, added through the theme editor (df4f668). Checked at 390 and 1440 |
 | 1b | Header: nav, mega menu, mobile drawer | Built, 5 Dec. Main menu and metafields set up 5 Dec, drawer links menu 6 Dec | `rf-nav`. Checked on the development theme at 390, 768, 1023, 1024, 1100, 1279, 1280, 1400 and 1440, with a 17px Windows scrollbar from 1023 up |
-| 2 | Hero | Waiting for prompt | |
+| 2 | Hero | Built, 6 Dec | `rf-hero`, in `index.redesign.json` with the four hybrids and the canvas photo. Checked at 375, 768, 1440 and 1920. Award badges still to pick in the editor (open item 20) |
 | 3 | Awards and promises | Waiting for prompt | |
 | 4 | Shop the range (shop by sleeper) | Waiting for prompt | |
 | 5 | What's inside | Waiting for prompt | |
@@ -48,13 +48,16 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | File | What it does |
 |---|---|
 | [layout/redesign.liquid](layout/redesign.liquid) | Clean layout: Nunito, tokens, `rf-base.css`, tracking copied from `theme.liquid`, then the header group, `content_for_layout` and the footer group. No Booster CSS, `booster.js` or jQuery. |
-| [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. No sections yet. |
+| [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. Holds the hero. |
 | [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Holds the announcement bar (four default messages) and the nav (five Mega menu blocks seeded from the canvas). |
 | [sections/rf-announcement-bar.liquid](sections/rf-announcement-bar.liquid) | Announcement bar (topbar). Class prefix `rf-ab`. Loads its own CSS and JS. |
 | [assets/rf-announcement-bar.css](assets/rf-announcement-bar.css) / [.js](assets/rf-announcement-bar.js) | Topbar styles, and the `<rf-announcement-bar>` custom element that runs the rotation. |
 | [sections/rf-nav.liquid](sections/rf-nav.liquid) | Nav bar, desktop mega menus and the phone and tablet drawer. Class prefixes `rf-nav`, `rf-mm`, `rf-dr`. |
 | [snippets/rf-nav-product.liquid](snippets/rf-nav-product.liquid) | One product as a mega menu card or a drawer row: short name, firmness gauge, price and monthly price. |
 | [assets/rf-nav.css](assets/rf-nav.css) / [.js](assets/rf-nav.js) | Nav styles, and the `<rf-nav>` custom element (open and close, scroll lock, Rebuy basket, editor block selection). |
+| [sections/rf-hero.liquid](sections/rf-hero.liquid) | Hero, "Find your tension". Class prefix `rf-hero`. |
+| [assets/rf-hero.css](assets/rf-hero.css) / [.js](assets/rf-hero.js) | Hero styles, and the `<rf-hero>` custom element that runs the firmness chips. |
+| [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer and the hero. |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
 
@@ -98,6 +101,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Announcement bar | Messages, up to 6 blocks, each with text and an optional link. Auto-rotate on or off. Time per message, 3 to 10 seconds (default 5). |
 | Navigation | Logo (falls back to the Theme settings logo). Main menu and drawer links menu (Shopify menus). Sticky on or off. Search, help (with link) and account icons on or off. The account setting also adds a My account link at the end of the drawer's extra links, and both show only while customer accounts are turned on in Settings, Customer accounts. Price from which cards show a monthly price (default £250). Trustpilot line: on or off, score word, rating, review count. |
 | Navigation, Quiz button block (one) | The Find my mattress button in the bar and the drawer card: title, small line, link. Remove the block to hide it. |
+| Hero | Heading and text. Up to 4 mattresses (product picker, softest to firmest) and which starts selected. Button text before the mattress name ("Shop the"). Monthly price on or off. Link text and link ("Compare all"). Trustpilot line: on or off, score word, rating, review count, link. Photo (focal point sets the crop), caption, up to 3 award badges picked from the store's Award entries. |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
 ### Section notes
@@ -149,9 +153,31 @@ Deliberate readings of DESIGN.md and the canvas:
   - The old 1280 breakpoint overflowed by 6px on 1280px Windows laptops. Fixed by the tighter spacing.
   - The bar is 72px tall from 700px and 80px from 1100px, as in DESIGN.md.
 - **Open nav item is purple with white text**, as on the canvas `menu.css`. DESIGN.md 7 says "hovered or open link gets lav-tint". Hover is lav-tint.
-- **Account icon ignores the store's customer accounts setting.** That setting is off (`shop.customer_accounts_enabled` is false), yet the store links to My account from its top bar. The icon follows the section toggle and goes to `/account`.
+- **Account icon follows the store's customer accounts setting** (decided 6 Dec). It and the drawer's My account link show only while the section toggle is on and customer accounts are turned on. They're off today (open item 18).
 - **Drawer shows products, not the nested links**, as on the canvas. Links like Kids mattress go in the drawer links menu if they're needed on phones. An item that has nested links but no products lists its nested links in the drawer instead.
 - **Panel shadows are clipped above** so they don't cast a grey band onto the white bar.
+
+**Hero.** Built from DESIGN.md 7 ("Hero", "Firmness slider", "Award plate", "Trustpilot line") and the canvas Homepage board (`Main.dc.html`, `.ha`), on the 6 Dec prompt.
+
+Layout:
+- Purple. Under 1100px the photo comes first, 240px tall on phones and 360px from 700px, then the copy.
+- From 1100px a 50/50 split, at least 680px tall. A four-column grid keeps the copy lined up with the nav (each middle column is half the 1440px container) while the photo runs to the right edge on wide screens. Checked at 1920: heading and logo both start at 296px.
+- H1 44 / 60 / 84px. Subcopy weight 400, the only place it's used.
+
+Where the content comes from (the same fields and bands as the nav cards):
+- Chips and gauge: `custom.firmness`. The gauge position is (firmness - 1) / 9. Mattresses without a firmness are left out, and the editor lists them.
+- Name: `custom.short_name`. Chips and the button drop " Hybrid" ("Shop the Pocket 1000").
+- Feel label from the number. Lowest price, "from" when sizes differ in price. Monthly price with the product card bands. The four hybrids come out exactly as the canvas: £44, £39, £52 and £42 a month.
+- Award badges: the store's Award entries (the same ones as the product page awards strip). Alt text is the award's title and awarding body.
+
+Behaviour:
+- Tapping a chip moves the gauge (.4s) and shows that mattress's name, price and button. Every mattress's details are in the page; only the chosen one shows, so it works without waiting on the script, and the start one shows if the script fails.
+- The details area is a polite live region, so screen readers hear the new mattress.
+- The photo loads first with high priority, since it's the largest thing on screen on phones.
+
+Deliberate readings of DESIGN.md and the canvas:
+- **Award plate has the plate shadow** (`--rf-shadow-plate`, DESIGN.md 5 "White logo plates on photos"). The canvas plate has none.
+- **Trustpilot count is 2,914+**, the figure DESIGN.md and the nav use. The canvas says 2,745+.
 
 ### Nav data setup
 
@@ -210,6 +236,8 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 17 | **Sleep Pod and the emoji quiz link.** Today's `main-menu` also has Sleep Pod and "Help Choose My Mattress". The canvas has neither (the quiz button replaces the second). A seventh item won't fit on a 1024px laptop. Decide where Sleep Pod goes (footer, drawer links or a Mattresses side link). | Laurie | Open |
 | 18 | **Customer accounts are off.** The store's sign-in links setting (Settings, Customer accounts) is off, so `shop.customer_accounts_enabled` is false. The current header already hides its account button for this reason, and the redesign nav hides the account icon and the drawer's My account link the same way. Turn it on if the redesign should show them. | Giorgi | Open |
 | 19 | **Remove the dev-only editor link at go-live.** The "Dev only" link at the top of `layout/redesign.liquid` (development themes only). | Giorgi | Open |
+| 20 | **Hero award badges.** Pick them in the theme editor (Hero, Award badges): Good Housekeeping Institute approved 2026, Good Housekeeping Sleep Awards 2026 winner, Expert Reviews best mattress 2026, as on the canvas. Section settings can't be pre-filled with Award entries from code. | Giorgi | Open |
+| 21 | **Hero photo alt text.** The photo (`5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg`) has no alt text, so screen readers skip it. Add one in Content, Files, for example "Two people lifting a REM-Fit 4000 Ortho Elite mattress onto a grey divan base". | Giorgi | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -249,3 +277,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **6 Dec 2026, night.** The editor's page picker still wouldn't open the redesign template. Added a dev-only link at the top of the redesign page (`layout/redesign.liquid`) that opens the live theme's editor straight on it. It shows only when the theme's role isn't main (local theme dev, development theme preview), never inside the editor, and only on the redesign template. Checked: shows on local dev, the live theme reports role main so it stays hidden there. Remove at go-live.
 - **6 Dec 2026, night.** Made the phone menu's quiz button a bit slimmer (user's request): 80px down to 65px tall (padding 10px, arrow circle 40px). The whole card stays the tap target.
 - **6 Dec 2026, night.** Tightened the phone menu's product rows (user's request). At 375px the name column was 156px, too narrow for "4000 Ortho Elite Hybrid" (175px) and "7.5/10, Medium-firm" (166px), because "from £399.99" took 91px. Now "from" sits on a small line above the price (column 54px), the image is 48px and the gap 10px, so the name column is 201px. The firmness label never breaks at its hyphen; under about 340px it drops below the gauge. Checked at 320, 360, 375 and 768 (two columns): every mattress row fits on one line from 360 up, nothing overflows. Long product titles without a `custom.short_name` metafield (three divan beds, two pillows, three bedding items) still take two or three lines.
+- **6 Dec 2026, night.** Built the hero ("Find your tension", user's prompt) as `rf-hero` and put it in `index.redesign.json` with the four hybrids (3000 Supreme, Pocket 1000, 5000 Lux Elite, 4000 Ortho Elite; Pocket 1000 selected first, as on the canvas), the canvas photo from the store's files, Compare all to `/pages/compare-mattresses` and the Trustpilot review page. Moved the Trustpilot stars into `snippets/rf-trustpilot.liquid` so the nav drawer and the hero share them (drawer output unchanged). Checked on local theme dev at 375, 768, 1440 and 1920: chips move the gauge and switch the details, the copy lines up with the nav, nothing overflows. Theme check clean. Award badges and the photo's alt text are open items 20 and 21.

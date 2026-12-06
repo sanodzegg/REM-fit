@@ -1,0 +1,138 @@
+/* Redesign hero (sections/rf-hero.liquid). DESIGN.md 7 "Hero", "Firmness slider", "Award plate", "Trustpilot line"
+   and the approved canvas Homepage board (Main.dc.html, .ha). Needs redesign.tokens.css and rf-base.css first.
+   Sizes without a token (5px track radius, 26px knob, 18px panel padding and so on) are the canvas values.
+   Class prefix: rf-hero. */
+
+.rf-hero { display: flex; flex-direction: column; }
+.rf-hero, .rf-hero__panel { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Copy ---------- */
+.rf-hero__copy {
+  display: flex; flex-direction: column; gap: 22px;
+  width: 100%; max-width: var(--rf-max); margin-inline: auto;
+  padding: 28px var(--rf-gutter) 32px;
+}
+.rf-hero__head { display: flex; flex-direction: column; gap: 10px; }
+.rf-hero__h {
+  font-size: 44px; line-height: 1; font-weight: 900;
+  letter-spacing: var(--rf-track-display); color: var(--rf-white);
+}
+.rf-hero__sub { font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--rf-lav-hero); }
+
+/* ---------- Firmness panel ----------
+   rf-hero.js moves the gauge by setting --rf-hero-pos on the panel. */
+.rf-hero__panel {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 18px; border-radius: var(--rf-r-md);
+  background: var(--rf-purple-deep); touch-action: manipulation;
+}
+.rf-hero__gauge { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.rf-hero__track {
+  position: relative; height: 10px; margin-inline: 12px;
+  border-radius: 5px; background: var(--rf-purple-mid);
+}
+.rf-hero__fill {
+  position: absolute; top: 0; bottom: 0; left: 0; width: var(--rf-hero-pos);
+  border-radius: 5px; background: var(--rf-orange);
+  transition: width .4s var(--rf-ease);
+}
+.rf-hero__knob {
+  position: absolute; top: 50%; left: var(--rf-hero-pos);
+  width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  background: var(--rf-white); border: 6px solid var(--rf-orange);
+  transition: left .4s var(--rf-ease);
+}
+.rf-hero__ends { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--rf-lav-soft); }
+
+.rf-hero__chips { display: grid; grid-template-columns: repeat(var(--rf-hero-n, 4), minmax(0, 1fr)); gap: 6px; }
+.rf-hero__chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 52px; padding: 6px 8px; border-radius: var(--rf-r-xs);
+  background: var(--rf-purple); color: var(--rf-white); text-align: left;
+  transition: background-color var(--rf-fast), color var(--rf-fast), transform var(--rf-fast);
+}
+@media (hover: hover) { .rf-hero__chip:hover { background: var(--rf-purple-mid); } }
+.rf-hero__chip:active { transform: translateY(1px); }
+.rf-hero__chip[aria-pressed="true"] { background: var(--rf-white); color: var(--rf-purple); }
+.rf-hero__chip-n { font-size: 21px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rf-hero__chip-l { display: none; font-size: 13px; line-height: 1.2; font-weight: 800; }
+
+.rf-hero__read { display: flex; flex-direction: column; gap: 14px; }
+.rf-hero__read[hidden] { display: none; }
+.rf-hero__id { display: flex; flex-direction: column; gap: 4px; }
+.rf-hero__name { font-size: 22px; line-height: 1.15; font-weight: 900; letter-spacing: var(--rf-track-title); }
+.rf-hero__meta { font-size: 15px; font-weight: 600; color: var(--rf-lav-soft); }
+.rf-hero__meta strong { font-size: 17px; font-weight: 900; color: var(--rf-white); font-variant-numeric: tabular-nums; }
+.rf-hero__meta strong * { font: inherit; color: inherit; }
+.rf-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.rf-hero__cta { min-height: 52px; }
+.rf-hero__lnk { font-size: 15px; color: var(--rf-white); }
+
+/* Theme editor only: why the picker is empty or a mattress is missing */
+.rf-hero__note { font-size: 14px; font-weight: 700; color: var(--rf-peach); }
+
+/* ---------- Trustpilot line ---------- */
+.rf-hero__tp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  font-size: 14px; font-weight: 600; color: var(--rf-lav-hero);
+}
+.rf-hero__tp b { font-weight: 900; color: var(--rf-white); }
+@media (hover: hover) {
+  a.rf-hero__tp:hover .rf-tp-text { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ---------- Photo ---------- */
+.rf-hero__pic { position: relative; order: -1; height: 240px; overflow: hidden; background: var(--rf-purple-deep); }
+.rf-hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
+.rf-hero__photo--ph { fill: var(--rf-on-dark-22); }
+.rf-hero__pic figcaption {
+  position: absolute; left: 16px; bottom: 12px;
+  padding: 5px 10px; border-radius: var(--rf-r-pill);
+  background: rgba(18, 19, 23, .6); color: var(--rf-white);
+  font-size: 12px; line-height: 16px; font-weight: 700;
+}
+.rf-hero__awards {
+  position: absolute; top: 12px; right: 12px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 9px; border-radius: var(--rf-r-xs);
+  background: rgba(255, 255, 255, .94); box-shadow: var(--rf-shadow-plate);
+}
+.rf-hero__award { height: 32px; width: auto; }
+
+/* ---------- Tablet 700px+ ---------- */
+@media (min-width: 700px) {
+  .rf-hero__copy { gap: 26px; padding-block: 40px 44px; }
+  .rf-hero__h { font-size: 60px; }
+  .rf-hero__sub { font-size: 18px; }
+  .rf-hero__panel { gap: 20px; padding: 24px; }
+  .rf-hero__chip { align-items: flex-start; min-height: 64px; padding: 10px 14px; }
+  .rf-hero__chip-l { display: block; }
+  .rf-hero__read { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+  .rf-hero__pic { height: 360px; }
+  .rf-hero__pic figcaption { left: 32px; bottom: 18px; }
+  .rf-hero__awards { top: 18px; right: 32px; gap: 10px; padding: 8px 12px; }
+  .rf-hero__award { height: 42px; }
+}
+
+/* ---------- Desktop 1100px+ ----------
+   Four columns: the middle two are half the 1440px container each, so the copy lines up with the nav while the
+   photo runs to the right edge on wide screens. */
+@media (min-width: 1100px) {
+  .rf-hero {
+    display: grid; min-height: 680px;
+    grid-template-columns: 1fr minmax(0, calc(var(--rf-max) / 2)) minmax(0, calc(var(--rf-max) / 2)) 1fr;
+  }
+  .rf-hero__copy {
+    grid-column: 2; grid-row: 1; justify-content: center; gap: 28px;
+    max-width: none; margin: 0; padding: 56px 56px 56px var(--rf-gutter);
+  }
+  .rf-hero--no-pic .rf-hero__copy { grid-column: 2 / 4; }
+  .rf-hero__h { font-size: 84px; line-height: .95; }
+  .rf-hero__sub { font-size: 19px; }
+  .rf-hero__panel { padding: 24px 26px; }
+  .rf-hero__name { font-size: 24px; }
+  .rf-hero__pic { grid-column: 3 / 5; grid-row: 1; order: 0; height: auto; }
+  .rf-hero__pic figcaption { left: 24px; bottom: 24px; font-size: 13px; }
+  .rf-hero__awards { top: 24px; right: 24px; gap: 12px; padding: 10px 14px; border-radius: 16px; }
+  .rf-hero__award { height: 52px; }
+}

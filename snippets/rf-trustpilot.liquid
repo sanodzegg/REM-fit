@@ -1,0 +1,37 @@
+{%- comment -%}
+  Trustpilot stars and score (DESIGN.md 7, "Trustpilot line"). Used by rf-nav (drawer) and rf-hero.
+  Outputs the star strip and the text; the caller wraps them in its own element and styles them.
+
+  Accepts:
+  - label: score word, for example "Excellent" (bold)
+  - rating: 1 to 5; the star after the whole ones fills in part
+  - count: review count text, for example "2,914+"
+  - suffix: words after the count. Default "reviews". Screen readers hear "Trustpilot:" first unless it says Trustpilot.
+  - width, height: star strip size in px. Default 94 x 16
+{%- endcomment -%}
+{%- liquid
+  assign tp_rating = rating | times: 1.0
+  assign tp_full = tp_rating | floor
+  assign tp_part = tp_rating | minus: tp_full | times: 20 | round: 1
+  assign tp_suffix = suffix | default: 'reviews'
+-%}
+<svg width="{{ width | default: 94 }}" height="{{ height | default: 16 }}" viewBox="0 0 116 20" aria-hidden="true" focusable="false">
+  {%- for i in (0..4) -%}
+    {%- assign x = i | times: 24 -%}
+    {%- if i < tp_full -%}
+      <rect x="{{ x }}" width="20" height="20" fill="#00B67A"/>
+    {%- else -%}
+      <rect x="{{ x }}" width="20" height="20" fill="#DCDCE6"/>
+      {%- if i == tp_full and tp_part > 0 -%}<rect x="{{ x }}" width="{{ tp_part }}" height="20" fill="#00B67A"/>{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  <g fill="#fff">
+    {%- for i in (0..4) -%}
+      <path transform="translate({{ i | times: 24 }} 0)" d="M10 3.6l1.9 4 4.4.5-3.3 3 .9 4.4L10 13.3l-3.9 2.2.9-4.4-3.3-3 4.4-.5z"/>
+    {%- endfor -%}
+  </g>
+</svg>
+<span>
+  {%- unless tp_suffix contains 'Trustpilot' -%}<span class="rf-visually-hidden">Trustpilot: </span>{%- endunless -%}
+  <b>{{ label | escape }}</b> <span class="rf-tp-text">{{ tp_rating }} out of 5 from {{ count | escape }} {{ tp_suffix | escape }}</span>
+</span>

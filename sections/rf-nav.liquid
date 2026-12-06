@@ -369,29 +369,8 @@
                   </ul>
                 {%- endif -%}
                 {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
-                  {%- liquid
-                    assign tp_rating = section.settings.tp_rating | times: 1.0
-                    assign tp_full = tp_rating | floor
-                    assign tp_part = tp_rating | minus: tp_full | times: 20 | round: 1
-                  -%}
                   <p class="rf-dr__tp">
-                    <svg width="94" height="16" viewBox="0 0 116 20" aria-hidden="true" focusable="false">
-                      {%- for i in (0..4) -%}
-                        {%- assign x = i | times: 24 -%}
-                        {%- if i < tp_full -%}
-                          <rect x="{{ x }}" width="20" height="20" fill="#00B67A"/>
-                        {%- else -%}
-                          <rect x="{{ x }}" width="20" height="20" fill="#DCDCE6"/>
-                          {%- if i == tp_full and tp_part > 0 -%}<rect x="{{ x }}" width="{{ tp_part }}" height="20" fill="#00B67A"/>{%- endif -%}
-                        {%- endif -%}
-                      {%- endfor -%}
-                      <g fill="#fff">
-                        {%- for i in (0..4) -%}
-                          <path transform="translate({{ i | times: 24 }} 0)" d="M10 3.6l1.9 4 4.4.5-3.3 3 .9 4.4L10 13.3l-3.9 2.2.9-4.4-3.3-3 4.4-.5z"/>
-                        {%- endfor -%}
-                      </g>
-                    </svg>
-                    <span><span class="rf-visually-hidden">Trustpilot: </span><b>{{ section.settings.tp_label | escape }}</b> {{ tp_rating }} out of 5 from {{ section.settings.tp_count | escape }} reviews</span>
+                    {%- render 'rf-trustpilot', label: section.settings.tp_label, rating: section.settings.tp_rating, count: section.settings.tp_count -%}
                   </p>
                 {%- endif -%}
               </div>
