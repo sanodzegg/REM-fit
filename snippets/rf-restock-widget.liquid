@@ -140,6 +140,7 @@
 .product__delivery-note .rf-xmas-line{margin:0 0 6px;}
 .product__delivery-note .rf-xmas-line strong{display:block;font-size:16px !important;line-height:1.3;font-weight:800;color:#14532d !important;}
 .product__delivery-note .rf-xmas-line span{display:block;margin-top:2px;font-size:13px !important;line-height:1.4;font-weight:600;color:#14532d !important;}
+.product__delivery-note .rf-xmas-line span b{font-weight:800;color:#14532d !important;}
 #my-button.rf-bf-btn{background:#131315 !important;border:1px solid #d4a95a !important;color:#fff !important;}
 #my-button.rf-bf-btn [data-button-text]{color:#fff !important;}
 .rf-alts{border:1px solid #e2e2e5;border-radius:10px;overflow:hidden;margin:0 0 12px;background:#fff;box-sizing:border-box;width:100%;text-align:left;}
@@ -505,6 +506,18 @@
   // never on a pre-order size, and only up to data-xmas-until.
   var xmasUntil = root.getAttribute('data-xmas-until') || '';
   var xmasOn = isMattress && !!xmasUntil && todayStr() <= xmasUntil;
+  // 7 Dec 2026: order deadline (data-xmas-until) and a days-left countdown shown in the headline's second line.
+  function xmasMsg() {
+    var p = xmasUntil.split('-'), t = todayStr().split('-');
+    var u = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    var left = Math.round((u.getTime() - Date.UTC(+t[0], +t[1] - 1, +t[2])) / 86400000);
+    var D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var by = D[u.getUTCDay()] + ' ' + u.getUTCDate() + ' ' + M[u.getUTCMonth()];
+    if (left <= 0) return '<b>Final day: order today, ' + by + '</b>, for guaranteed delivery before Christmas.';
+    if (left === 1) return 'Order by <b>tomorrow, ' + by + '</b>. Last chance for guaranteed delivery before Christmas.';
+    return 'Order by <b>' + by + '</b>. Only ' + left + ' days left - order today to secure your delivery.';
+  }
   function syncXmas(on) {
     Array.prototype.forEach.call(document.querySelectorAll('.product__delivery-note'), function (el) {
       var cur = el.querySelector('.rf-xmas-line');
@@ -512,7 +525,7 @@
         el.classList.add('rf-xmas');
         if (!cur) {
           var d = document.createElement('div'); d.className = 'rf-xmas-line';
-          d.innerHTML = '<strong>🎄 Pre-Christmas delivery guaranteed</strong><span>Order today and your mattress arrives before Christmas.</span>';
+          d.innerHTML = '<strong>🎄 Pre-Christmas delivery guaranteed</strong><span>' + xmasMsg() + '</span>';
           el.insertBefore(d, el.firstChild);
         }
       } else {

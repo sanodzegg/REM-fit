@@ -249,7 +249,7 @@
         "product_page_delivery_note_rfxmas": {
           "type": "productPageDeliveryNote",
           "settings": {
-            "text": "<p>🎄 <strong>Guaranteed delivery before Christmas</strong> on orders placed by 1pm on 7 December. Free delivery to your room of choice - old mattress removal available at the checkout. Excludes Small Single and EU Single.</p>"
+            "text": "<p>Orders placed now will be delivered <strong>week commencing 11 January</strong>. Free delivery to your room of choice - old mattress removal available at the checkout.</p>"
           }
         },
         "ppATC": {
