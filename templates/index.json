@@ -184,6 +184,13 @@
             "color": "#ffffff"
           }
         },
+        "text_mKntVh": {
+          "type": "text",
+          "settings": {
+            "text": "🎄Order by 16 December for guaranteed delivery before Christmas&nbsp;",
+            "color": "#ffffff"
+          }
+        },
         "text_kXgVJ4": {
           "type": "text",
           "disabled": true,
@@ -311,7 +318,14 @@
         "text_gwbUJ9": {
           "type": "text",
           "settings": {
-            "text": "Rest assured with our mattress sleep trial in your home, in partnership with The British Heart Foundation. Free returns on all mattress orders&nbsp;",
+            "text": "<strong>Rest assured with our mattress sleep trial in your home, in partnership with The British Heart Foundation. Free returns on all mattress orders&nbsp;</strong>",
+            "color": "#ffffff"
+          }
+        },
+        "text_hi8fD8": {
+          "type": "text",
+          "settings": {
+            "text": "<strong>&nbsp;🎄Order by 16 December for guaranteed delivery before Christmas </strong>&nbsp;",
             "color": "#ffffff"
           }
         },
@@ -526,6 +540,7 @@
         "slide_Hq4Vnd",
         "heading_Kq7Tzp",
         "text_Vn3Rbx",
+        "text_mKntVh",
         "text_kXgVJ4",
         "button_tHamKi",
         "button_Hd2Qsj",
@@ -539,6 +554,7 @@
         "slide_bAh9XV",
         "heading_LYwECn",
         "text_gwbUJ9",
+        "text_hi8fD8",
         "badge_37khbb",
         "button_qGCUTY",
         "rating_BPWLQX",
