@@ -249,7 +249,7 @@
         "product_page_delivery_note_rfxmas": {
           "type": "productPageDeliveryNote",
           "settings": {
-            "text": "<p>Orders placed now will be delivered <strong>week commencing 11 January</strong>. Free delivery to your room of choice - old mattress removal available at the checkout. Small Single and EU Single take longer - see the size list.</p>"
+            "text": "<p><strong>Natural Lux</strong> orders placed now will be delivered <strong>week commencing 11 January</strong>. Free delivery to your room of choice - old mattress removal available at the checkout. Small Single and EU Single take longer - see the size list.</p>"
           }
         },
         "ppATC": {
@@ -356,7 +356,7 @@
             "metafieldNS": "global",
             "metafieldKey": "",
             "page": "",
-            "customContent": "<p>Orders placed now will be delivered week commencing 11 January, with *free delivery to UK addresses. Our dedicated 2-person team ensures your new mattress is delivered right to your room of choice. </p><p>Please note that some further reaching postcodes in Scotland, Northern Ireland and islands are on longer lead times - input your address at the checkout for information on your area. </p>\n\n<p>Express next working day delivery is available on the Pocket 1000 mattress in single, double &amp; uk king size. Delivery is to the front door of the property only for this service. </p>\n\n<p>Enhance your convenience further by opting for old mattress removal at checkout for a nominal fee.\n </p>\n\n\n<p>Enjoy complete flexibility with delivery dates: Our courier will contact you via email and WhatsApp, providing a selection of dates to choose from. The day before delivery, you'll receive an advisory 3-hour time window. The drivers will call when they're just 30 minutes away - Your comfort is our priority!</p>"
+            "customContent": "<p>Natural Lux orders placed now will be delivered week commencing 11 January, with *free delivery to UK addresses. Our dedicated 2-person team ensures your new mattress is delivered right to your room of choice. </p><p>Please note that some further reaching postcodes in Scotland, Northern Ireland and islands are on longer lead times - input your address at the checkout for information on your area. </p>\n\n<p>Express next working day delivery is available on the Pocket 1000 mattress in single, double &amp; uk king size. Delivery is to the front door of the property only for this service. </p>\n\n<p>Enhance your convenience further by opting for old mattress removal at checkout for a nominal fee.\n </p>\n\n\n<p>Enjoy complete flexibility with delivery dates: Our courier will contact you via email and WhatsApp, providing a selection of dates to choose from. The day before delivery, you'll receive an advisory 3-hour time window. The drivers will call when they're just 30 minutes away - Your comfort is our priority!</p>"
           }
         },
         "product_page_accordion_KQUpnN": {
@@ -1544,7 +1544,7 @@
             "iconSize": 50,
             "iconColor": "#3f2155",
             "heading": "<p><strong>Free Delivery</strong></p>",
-            "content": "<p><br/>*Free delivery to your bedroom, 3-hour slot. Orders placed now will be delivered week commencing 11 January. Optional old mattress disposal.</p>",
+            "content": "<p><br/>*Free delivery to your bedroom, 3-hour slot. Natural Lux orders placed now will be delivered week commencing 11 January. Optional old mattress disposal.</p>",
             "buttonText": "",
             "buttonURL": "",
             "openTab": false,
@@ -2125,7 +2125,7 @@
           "type": "accordion",
           "settings": {
             "question": "<p>Delivery information</p>",
-            "answer": "<p>• *Free delivery to UK addresses - orders placed now will be delivered week commencing 11 January <br/><br/><strong>•</strong> 2-Person delivery service | Room of choice<br/><br/><strong>•</strong> Old mattress removal - additional extra<br/><br/><strong>•</strong> Delivered rolled & bagged for your convenience</p>"
+            "answer": "<p>• *Free delivery to UK addresses - Natural Lux orders placed now will be delivered week commencing 11 January <br/><br/><strong>•</strong> 2-Person delivery service | Room of choice<br/><br/><strong>•</strong> Old mattress removal - additional extra<br/><br/><strong>•</strong> Delivered rolled & bagged for your convenience</p>"
           }
         }
       },
@@ -2187,7 +2187,7 @@
           "type": "accordion",
           "settings": {
             "question": "<p>How long does delivery take?</p>",
-            "answer": "<p>• *Free delivery to UK addresses - orders placed now will be delivered week commencing 11 January <br/><br/><strong>•</strong> 2-Person delivery service | Room of choice<br/><br/><strong>•</strong> Old mattress removal - additional extra<br/><br/><strong>•</strong> Delivered rolled & bagged for your convenience</p>"
+            "answer": "<p>• *Free delivery to UK addresses - Natural Lux orders placed now will be delivered week commencing 11 January <br/><br/><strong>•</strong> 2-Person delivery service | Room of choice<br/><br/><strong>•</strong> Old mattress removal - additional extra<br/><br/><strong>•</strong> Delivered rolled & bagged for your convenience</p>"
           }
         },
         "1b3add3b-1d0c-496e-8b7c-012119c467c5": {
