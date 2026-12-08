@@ -24,13 +24,15 @@ A week is Monday to Sunday. Folder name = the Monday, e.g. `social-media/2026-12
 - Facebook channel `6ace3da1778b240e2ff7e5b4`. Instagram channel `6ace3d78778b240e2ff7e3b4`.
 - NEVER post to any other channel in the account (Blackbridge and Beadle Crome are other businesses).
 - `create_post`: `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt` with the offset.
+  - Stagger the two channels: Facebook at the slot time, Instagram 5 minutes later (08:05, 13:05, 18:05, 19:05). Never two Instagram posts in the same minute.
   - Facebook: `metadata {"facebook":{"type":"story"|"post"|"reel"}}`.
   - Instagram story: `{"instagram":{"type":"story","shouldShareToFeed":false,"link":"https://www.rem-fit.co.uk"}}`.
   - Instagram feed: `{"instagram":{"type":"post"|"reel","shouldShareToFeed":true}}`.
-  - Images: `[{"image":{"url":<Shopify CDN url>,"metadata":{"altText":...}}}]`. Video: `[{"video":{"url":...,"metadata":{"title":...}}}]`.
+  - Images: `[{"image":{"url":<raw GitHub url>,"metadata":{"altText":...}}}]`. Video: `[{"video":{"url":<Shopify CDN url>,"metadata":{"title":...}}}]`. See section 5 for which host to use: images come from raw GitHub, video from the Shopify CDN.
   - Stories carry no caption. Feed captions end "rem-fit.co.uk" on Facebook and "Link in bio." on Instagram.
 - BEFORE scheduling, `list_posts` (status draft + scheduled, both channels) for the week. Laurie also queues posts by hand. Plan around what is already there: never delete, move or edit a post this runbook did not create in the same run.
 - Facebook refuses the same image twice within about a day ("already got this one scheduled"). If a create is refused for that reason, do not retry and do not work round it: the slot is already covered or use a different design.
+- Instagram "There is an issue with the media included": the fetch of the image failed on Meta's side. With raw GitHub hosting this should be rare. The daily check retries it once with the same raw GitHub URL; a second failure is reported, not retried again.
 - Do not put the same promo design in a story and a feed post on the same day.
 
 ## 4. Making the images
@@ -42,9 +44,13 @@ A week is Monday to Sunday. Folder name = the Monday, e.g. `social-media/2026-12
 - File names: `YYYY-MM-DD-HHMM-<story|grid|reel>-<slug>.jpg`.
 
 ## 5. Hosting
-1. Commit the week folder (and `log.md`) to `claude/social-assets`, push, note the commit SHA.
-2. Shopify `fileCreate` with `originalSource` = `https://raw.githubusercontent.com/sanodzegg/REM-fit/<commit SHA>/social-media/<week>/<file>`, `filename` = `rem-fit-social-<file>`, `alt` set, `contentType: IMAGE` for images and `FILE` for mp4 (VIDEO fails from an external URL).
-3. Query `nodes(ids)` until every file is `READY`; use the `cdn.shopify.com` URL in Buffer. Never give Buffer the GitHub URL.
+WHY THIS IS THE WAY IT IS (8 Dec 2026): the Shopify CDN negotiates image format on the `Accept` header (`Vary: Accept`) and serves AVIF or WebP to any fetcher that advertises them, whatever the file extension says. Buffer hands Instagram the URL rather than the bytes, and Instagram's publishing API accepts JPEG only, so Instagram posts fed from the Shopify CDN failed at random with "There is an issue with the media included". Facebook's fetcher copes, which is why only Instagram broke. Raw GitHub serves the committed bytes with `image/jpeg` whatever the Accept header, so it is the image host for BOTH channels. Do not move images back to the Shopify CDN.
+
+1. Every image is a baseline JPEG (`build.py` already writes JPEG at quality 92), sRGB, under 8 MB, 1080x1920 for stories and 1080x1350 for grids. Never a PNG. If a design arrives as PNG (Claude Design exports are PNG), convert it to JPEG with Pillow (`Image.open(p).convert("RGB").save(out, "JPEG", quality=92)`) and commit the JPEG.
+2. Commit the week folder (and `log.md`) to `claude/social-assets`, push, note the full commit SHA.
+3. Image URL for Buffer, both channels: `https://raw.githubusercontent.com/sanodzegg/REM-fit/<commit SHA>/social-media/<week>/<file>.jpg` (pin to the SHA, never to the branch name, so a later commit cannot change a scheduled post). Promo images are at `social-media/promo/<name>.jpg`; `promo.json` gives the names.
+4. Video (mp4) only: Shopify `fileCreate` with `originalSource` = the raw GitHub URL, `filename` = `rem-fit-social-<file>`, `contentType: FILE` (VIDEO fails from an external URL); query `nodes(ids)` until `READY` and give Buffer the `cdn.shopify.com` URL. Shopify does not transcode a FILE upload, so video is unaffected by the Accept problem. If a reel fails on Instagram with a media error, retry it once; if it fails again, report it rather than re-encoding.
+5. Before scheduling, open one of the raw GitHub image URLs and check it returns HTTP 200 with `Content-Type: image/jpeg`. If GitHub is refusing (403, 429, 404 on a fresh commit), wait two minutes and check again; if it still fails, send the ALERT and stop rather than falling back to the Shopify CDN for Instagram.
 
 ## 6. Content rules
 - Brand: purple #3F2155, gold #F3DFAE, Nunito. Sentence case. No emoji on images. No bows or ribbons. No "first 140 orders" line.
@@ -58,7 +64,7 @@ A week is Monday to Sunday. Folder name = the Monday, e.g. `social-media/2026-12
 - Do not repeat a line already in `log.md` within eight weeks.
 
 ## 7. Promotion
-- `promo.json` lists the current promotion, its approved images and captions. Use only those for promo slots.
+- `promo.json` lists the current promotion, its approved images and captions. Use only those for promo slots. The images are JPEGs committed under `social-media/promo/` and are referenced by raw GitHub URL pinned to the commit in `promo.json` (`commit`), exactly like the weekly images.
 - Before using it, check the offer is still live on the store (Shopify: the products, discounts or the home page). If it has ended, or `promo.json` has an `ends` date that has passed, post NO promo: fill those slots with non-promo content and say so in the push.
 - New promotional artwork is made with Laurie in chat and then added to `promo.json`. A scheduled run does not invent offer artwork, prices or end dates.
 

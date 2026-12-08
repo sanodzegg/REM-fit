@@ -8,7 +8,7 @@ this folder lives only on the `claude/social-assets` branch.
 - `kit/a/` holds the brand font, logo, product cut-outs, award logos and lifestyle photos.
 - One dated folder per week (the Sunday it starts) holds that week's plan and rendered files.
 
-Flow: render -> commit here -> Shopify `fileCreate` from the raw GitHub URL (pinned to the commit) -> schedule in Buffer with the Shopify CDN URL.
+Flow: render JPEGs -> commit here -> schedule in Buffer with the raw GitHub URL pinned to the commit (images). Video only: Shopify `fileCreate` from the raw GitHub URL -> Shopify CDN URL in Buffer. See RUNBOOK section 5 for why.
 
 Rules: purple #3F2155, gold #F3DFAE, Nunito. British English, sentence case. Every stat carries its source.
 No bows or ribbons. Never describe the 5000 Lux Elite as firm.
