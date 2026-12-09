@@ -297,6 +297,7 @@
         },
         "slide_bAh9XV": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "title": "100 Night Trial",
             "image": "shopify://shop_images/ORTHO-JUMPING-BLUE-ROOM.jpg",
@@ -305,6 +306,7 @@
         },
         "heading_LYwECn": {
           "type": "heading",
+          "disabled": true,
           "settings": {
             "heading": "100-Night",
             "accent": "Sleep Trial",
@@ -317,6 +319,7 @@
         },
         "text_gwbUJ9": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<strong>Rest assured with our mattress sleep trial in your home, in partnership with The British Heart Foundation. Free returns on all mattress orders&nbsp;</strong>",
             "color": "#ffffff"
@@ -324,6 +327,7 @@
         },
         "text_hi8fD8": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<strong>&nbsp;🎄Order by 16 December for guaranteed delivery before Christmas </strong>&nbsp;",
             "color": "#ffffff"
@@ -331,6 +335,7 @@
         },
         "badge_37khbb": {
           "type": "badge",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/British_Heart_Foundation.png",
             "alt": "",
@@ -340,6 +345,7 @@
         },
         "button_qGCUTY": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "label": "Shop mattresses",
             "link": "shopify://collections/rem-fit-hybrid-mattresses",
@@ -352,6 +358,7 @@
         },
         "rating_BPWLQX": {
           "type": "rating",
+          "disabled": true,
           "settings": {
             "label": "Excellent",
             "score": 4.2,
@@ -375,6 +382,7 @@
         },
         "slide_BMy8ht": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "title": "Bed bundle",
             "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg",
@@ -383,6 +391,7 @@
         },
         "heading_pwBdkj": {
           "type": "heading",
+          "disabled": true,
           "settings": {
             "heading": "Bed Bundles",
             "accent": "Save £200.",
@@ -395,6 +404,7 @@
         },
         "text_nWzzVH": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<strong>£200 off divan sets or £150 off bed frames, when ordered with any mattress.</strong>&nbsp;",
             "color": "#ffffff"
@@ -402,6 +412,7 @@
         },
         "button_Pw8Lmc": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "label": "Shop divan bases",
             "link": "shopify://collections/divan-beds",
@@ -414,6 +425,7 @@
         },
         "rating_3J6hDf": {
           "type": "rating",
+          "disabled": true,
           "settings": {
             "label": "Excellent",
             "score": 4.2,
@@ -429,6 +441,7 @@
         },
         "small_print_CXznBz": {
           "type": "small_print",
+          "disabled": true,
           "settings": {
             "text": "<strong>Savings applied automatically at checkout&nbsp;</strong>",
             "color": "#ffffff"
@@ -449,6 +462,7 @@
         },
         "pictured_Ls5Nde": {
           "type": "pictured",
+          "disabled": true,
           "settings": {
             "label": "Pictured",
             "product": "padded-luxury-divan-bed-modern-headboard",
