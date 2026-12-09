@@ -180,14 +180,14 @@
         "text_Vn3Rbx": {
           "type": "text",
           "settings": {
-            "text": "<strong>Our Christmas gift to you. Order any mattress and we'll add two luxury memory foam pillows, free.&nbsp;(worth 99.98)</strong>",
+            "text": "<strong>Our Christmas gift to you. Order any mattress and we'll add two luxury memory foam pillows, free.&nbsp;(worth 99.98).</strong>",
             "color": "#ffffff"
           }
         },
         "text_mKntVh": {
           "type": "text",
           "settings": {
-            "text": "🎄Order by 16 December for guaranteed delivery before Christmas&nbsp;",
+            "text": "🎄Order by 16 December for guaranteed delivery before Christmas.&nbsp;",
             "color": "#ffffff"
           }
         },
