@@ -1,16 +1,3 @@
-{%- comment -%}
-  One product in the redesign nav (sections/rf-nav.liquid).
-
-  Accepts:
-  - product: the product
-  - layout: 'card' (desktop mega menu) or 'row' (mobile and tablet drawer)
-  - finance_min: lowest price, in pence, that shows a monthly price. false hides it.
-
-  Name: custom.short_name metafield, else the title without the "REM-Fit" prefix.
-  Firmness: custom.firmness metafield (1 to 10). The label comes from the number, with the same bands as
-  sections/custom--collection-rem-fit-range.liquid (under 4 Soft, under 7 Medium, under 9 Medium-firm, else Firm).
-  Monthly price: same bands as the product cards (3, 6, 9 or 12 months by price), rounded to the pound.
-{%- endcomment -%}
 {%- liquid
   assign name = product.metafields.custom.short_name.value
   if name == blank

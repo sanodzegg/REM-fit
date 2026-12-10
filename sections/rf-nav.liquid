@@ -1,22 +1,3 @@
-{%- comment -%}
-  Redesign nav (DESIGN.md 7 "Nav", canvas "Menus" page). Class prefixes: rf-nav (bar), rf-mm (mega menu), rf-dr (drawer).
-
-  Links come from a Shopify menu (section setting "Main menu"). Two levels are used:
-  - Top-level items are the nav links. An item opens a mega menu when it links to a collection, has links
-    nested under it, or has a matching "Mega menu" block. Other items are plain links.
-  - Links nested under an item are its mega menu's side links.
-  - Product cards: the block's product list if set, else the first five products of the item's collection.
-  - A "Mega menu" block (matched to an item by title) adds an intro line, quick links, a highlighted side link
-    and a promo tile that fills the space when there are fewer than five cards. Its "Menu item" setting has the id
-    "title" so the editor sidebar lists each block by its item name.
-  - A "Quiz button" block (one at most) adds the Find my mattress button to the bar and the drawer.
-
-  Desktop (1024px+, see rf-nav.css): mega menus open on click. Under 1024px: the burger opens a drawer with the quiz card,
-  the same items as an accordion, an extra links menu and a Trustpilot line.
-
-  Editable: logo, menus, which icons show, sticky, monthly price threshold, Trustpilot line, blocks (mega menus, quiz button).
-  Fixed by DESIGN.md and the canvas: colours, type, sizes.
-{%- endcomment -%}
 {%- liquid
   assign menu = section.settings.menu
   assign drawer_menu = section.settings.drawer_menu
@@ -42,8 +23,6 @@
   if section.settings.show_help and section.settings.help_link != blank
     assign show_help = true
   endif
-  # The account icon and the drawer's "My account" row: the "Show account" setting, and only while customer
-  # accounts are turned on for the store (Settings, Customer accounts), as the current header does.
   assign show_account = false
   if section.settings.show_account and shop.customer_accounts_enabled
     assign show_account = true
@@ -97,9 +76,6 @@
       assign shop_all = mm.settings.shop_all
     endif
 
-    # Cards and promo share five columns from 1280px, four from 1024 to 1279px (see rf-nav.css). In four
-    # columns the cards come first and the promo takes what's left, at least one column, so with four
-    # cards and a promo the fourth card hides. Cards past compact_cards get rf-mm__cell--wide.
     assign has_promo = false
     assign compact_cards = 4
     if mm and mm.settings.promo_heading != blank and card_count < 5
@@ -221,11 +197,7 @@
   {%- endcapture -%}
   {%- assign desktop_items = desktop_items | append: item -%}
 
-  {%- comment -%}
-    Drawer item (phones and tablets). It starts open when its Mega menu block has "Start open in the phone menu"
-    ticked. The accordion opens one at a time, so only the first ticked item does. The panel must come straight
-    after its button: rf-nav.css opens it from the button's aria-expanded.
-  {%- endcomment -%}
+  {%- comment -%} Drawer item. The panel must come straight after its button (rf-nav.css). {%- endcomment -%}
   {%- capture item -%}
     <li class="rf-dr__cat">
       {%- if has_mega -%}
@@ -268,11 +240,7 @@
   {%- assign drawer_items = drawer_items | append: item -%}
 {%- endfor -%}
 
-{%- comment -%}
-  Theme editor only: say why a block isn't showing. Each line carries its block's editor attributes, so
-  selecting that block in the sidebar highlights the line. Matching works like the loop above (by handle, so
-  capitals and punctuation don't matter, and the first block for an item wins).
-{%- endcomment -%}
+{%- comment -%} Theme editor only: why a block isn't showing {%- endcomment -%}
 {%- liquid
   assign editor_notes = ''
   if request.design_mode
@@ -362,7 +330,6 @@
                     {%- for link in drawer_menu.links -%}
                       <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}{{ chevron_right_18 }}</a></li>
                     {%- endfor -%}
-                    {%- comment -%} Not from the menu: shown with the account icon, so it follows the store's customer accounts setting. {%- endcomment -%}
                     {%- if show_account -%}
                       <li><a href="{{ routes.account_url }}">My account{{ chevron_right_18 }}</a></li>
                     {%- endif -%}
@@ -394,7 +361,6 @@
       {%- endif -%}
 
       {%- if quiz -%}
-        {%- comment -%} The editor marker sits on this button only. Under 700px it's hidden, so rf-nav.js opens the drawer when the block is selected. {%- endcomment -%}
         <a class="rf-nav__quiz" href="{{ quiz.settings.link }}" data-rf-nav-quiz {{ quiz.shopify_attributes }}>
           <span class="rf-nav__quiz-t">
             <b>{{ quiz.settings.title | escape }}</b>
@@ -402,7 +368,7 @@
           </span>
           <span class="rf-nav__quiz-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        {%- comment -%} 1024 to 1279px only: the full button doesn't fit next to the links, so this orange icon takes the account icon's place. Its label shows on hover and keyboard focus. {%- endcomment -%}
+        {%- comment -%} 1024 to 1279px: icon version of the quiz button {%- endcomment -%}
         {%- liquid
           assign quiz_name = quiz.settings.title
           if quiz.settings.text != blank

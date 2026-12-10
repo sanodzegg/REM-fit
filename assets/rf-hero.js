@@ -91,7 +91,9 @@
         this.style.setProperty('--rf-hero-pos', `${pos}%`);
         const gap = (chip) => Math.abs(parseFloat(chip.dataset.pos) - pos);
         const nearest = this.chips.reduce((a, b) => (gap(b) < gap(a) ? b : a));
-        if (nearest !== this.current) this.select(nearest, false);
+        // Switch only once the pointer is clearly past the halfway point (2.5% of the track), so a pointer resting
+        // there doesn't flick between two mattresses.
+        if (nearest !== this.current && gap(this.current) - gap(nearest) > 5) this.select(nearest, false);
       }
 
       select(chip, moveGauge = true) {

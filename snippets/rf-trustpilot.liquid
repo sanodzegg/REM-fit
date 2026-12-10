@@ -1,14 +1,3 @@
-{%- comment -%}
-  Trustpilot stars and score (DESIGN.md 7, "Trustpilot line"). Used by rf-nav (drawer) and rf-hero.
-  Outputs the star strip and the text; the caller wraps them in its own element and styles them.
-
-  Accepts:
-  - label: score word, for example "Excellent" (bold)
-  - rating: 1 to 5; the star after the whole ones fills in part
-  - count: review count text, for example "2,914+"
-  - suffix: words after the count. Default "reviews". Screen readers hear "Trustpilot:" first unless it says Trustpilot.
-  - width, height: star strip size in px. Default 94 x 16
-{%- endcomment -%}
 {%- liquid
   assign tp_rating = rating | times: 1.0
   assign tp_full = tp_rating | floor

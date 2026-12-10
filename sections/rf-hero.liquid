@@ -1,33 +1,18 @@
-{%- comment -%}
-  Redesign hero, "Find your tension" (DESIGN.md 7 "Hero", "Firmness slider", "Award plate", "Trustpilot line";
-  canvas Homepage board, Main.dc.html .ha). Purple, straight after the header.
-
-  Layout: photo on top under 1100px (240 / 360px tall). From 1100px a 50/50 split, at least 680px tall: copy on
-  the left lined up with the nav, photo bleeding to the right edge.
-
-  Photos are Photo blocks. Two or more become a slider (rf-hero.js, rf-hero-slides): swipe, dots, and optional
-  auto-slide. The award plate stays put over every photo.
-
-  Firmness panel: one chip per mattress. Tapping a chip, or dragging along the gauge, moves the gauge and shows that
-  mattress's name, feel, price and button (rf-hero.js, rf-hero). Optional auto-advance moves through the
-  mattresses until the visitor interacts. Without the script, the starting mattress shows.
-  Mattress data, same fields and bands as snippets/rf-nav-product.liquid:
-  - name from custom.short_name, else the title without "REM-Fit"; chips and the button drop " Hybrid"
-  - firmness from custom.firmness (1 to 10). Under 4 Soft, under 7 Medium, under 9 Medium-firm, else Firm.
-    Mattresses without a firmness are left out (the editor lists them).
-  - lowest price, "from" when sizes differ in price; monthly price over 3, 6, 9 or 12 months by price band,
-    rounded to the pound
-
-  Editable: heading, text, up to 4 mattresses and which starts selected, auto-advance and its speed, button text,
-  link, monthly price on or off, Trustpilot line, photos (blocks, with focal point and caption), auto-slide and its
-  speed, award badges (Award entries). Class prefix: rf-hero.
-{%- endcomment -%}
 {%- liquid
   assign valid = 0
   assign missing = ''
+  assign t_min = 100.0
+  assign t_max = -1.0
   for p in section.settings.products limit: 4
     if p.metafields.custom.firmness.value != blank
       assign valid = valid | plus: 1
+      assign t_num = p.metafields.custom.firmness.value | times: 1.0
+      if t_num < t_min
+        assign t_min = t_num
+      endif
+      if t_num > t_max
+        assign t_max = t_num
+      endif
     else
       assign missing = missing | append: p.title | append: '|'
     endif
@@ -75,7 +60,12 @@
 
     assign t_num = t | times: 1.0
     assign t_text = t_num | round: 1 | append: '' | remove: '.0'
-    assign pos = t_num | minus: 1 | times: 100 | divided_by: 9 | round: 2 | at_least: 0 | at_most: 100
+    assign t_span = t_max | minus: t_min
+    if t_span > 0
+      assign pos = t_num | minus: t_min | times: 100 | divided_by: t_span | round: 2
+    else
+      assign pos = 50
+    endif
     if on
       assign start_pos = pos
     endif
