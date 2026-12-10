@@ -1,5 +1,5 @@
 /* Shop the range (sections/rf-range.liquid). DESIGN.md 7 "Tabs", "Spotlight card", "Firmness slider" and the
-   approved canvas board "Shop the range, By sleeper" (RangeSleeper.dc.html, sleeper.css). Needs
+   approved canvas boards "Shop the range, By sleeper" and "Rest of the range, D. Photo tiles" (sleeper.css). Needs
    redesign.tokens.css and rf-base.css first. Class prefix: rf-range. */
 
 .rf-range__ui { display: flex; flex-direction: column; gap: 24px; -webkit-tap-highlight-color: transparent; }
@@ -43,9 +43,8 @@
 @keyframes rf-range-in { from { opacity: 0; transform: scale(1.03); } }
 
 .rf-range__body { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 22px 20px 24px; }
-.rf-range__for { font-size: 14px; font-weight: 900; color: var(--rf-orange-text); }
 .rf-range__name {
-  margin-top: -8px; font-size: 28px; line-height: 1.05; font-weight: 900;
+  font-size: 28px; line-height: 1.05; font-weight: 900;
   letter-spacing: -.02em; color: var(--rf-purple);
 }
 .rf-range__award {
@@ -90,27 +89,45 @@
 .rf-range__cta svg { width: 18px; height: 18px; flex: none; }
 
 /* ---------- The rest of the range ----------
-   The picked mattress's card is hidden. Scrolls sideways under 1100px, one row of equal cards from 1100px. */
-.rf-range__others { display: flex; flex-direction: column; gap: 12px; }
-.rf-range__oh { font-size: 15px; font-weight: 800; color: var(--rf-lav-soft); }
-.rf-range__row {
-  display: flex; gap: 10px;
-  margin: -6px calc(var(--rf-gutter) * -1) -2px; padding: 6px var(--rf-gutter);
-  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+   Photo tiles. The picked mattress's tile is hidden. Two columns under 1100px, one row from 1100px. The photo and
+   its scrim sit behind the text (z-index -1 inside the tile's own stacking context). */
+.rf-range__others { display: flex; flex-direction: column; gap: 14px; }
+.rf-range__ohead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.rf-range__oh { font-size: 20px; line-height: 1.2; font-weight: 900; letter-spacing: -.01em; color: var(--rf-white); }
+.rf-range__all {
+  flex: none; margin-left: auto; font-size: 14px; font-weight: 900; color: var(--rf-peach);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  transition: color var(--rf-fast);
 }
-.rf-range__row::-webkit-scrollbar { display: none; }
+@media (hover: hover) { .rf-range__all:hover { color: var(--rf-white); } }
+
+.rf-range__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .rf-range__card {
-  flex: none; display: flex; align-items: center; gap: 12px;
-  min-width: 236px; padding: 8px 16px 8px 8px; border-radius: 18px;
-  background: var(--rf-on-dark-08); color: var(--rf-white); text-align: left;
-  transition: background-color var(--rf-fast);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  aspect-ratio: 4 / 5; padding: 14px; border-radius: 20px; overflow: hidden;
+  background: var(--rf-purple-deep); color: var(--rf-white); text-align: left;
 }
 .rf-range__card[hidden] { display: none; }
-@media (hover: hover) { .rf-range__card:hover { background: var(--rf-on-dark-16); } }
-.rf-range__thumb { flex: none; width: 56px; height: 56px; border-radius: var(--rf-r-thumb); object-fit: cover; background: var(--rf-white); }
-.rf-range__card-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.rf-range__card-t b { font-size: 15px; font-weight: 900; }
-.rf-range__card-t > span { font-size: 13px; font-weight: 700; color: var(--rf-lav-soft); }
+.rf-range__card::after {
+  content: ''; position: absolute; inset: 35% 0 0; z-index: -1;
+  background: linear-gradient(to top, rgba(43, 22, 64, .92), rgba(43, 22, 64, 0));
+}
+.rf-range__tile-img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  transition: transform .8s var(--rf-ease);
+}
+@media (hover: hover) { .rf-range__card:hover .rf-range__tile-img { transform: scale(1.05); } }
+.rf-range__tile-t {
+  position: absolute; left: 12px; top: 12px;
+  padding: 5px 10px; border-radius: var(--rf-r-pill); background: var(--rf-white); color: var(--rf-purple);
+  font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums;
+}
+.rf-range__tile-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rf-range__tile-tag { font-size: 12px; font-weight: 900; color: var(--rf-peach); }
+.rf-range__tile-n { font-size: 17px; line-height: 1.15; font-weight: 900; letter-spacing: -.01em; }
+.rf-range__tile-p { font-size: 13px; font-weight: 800; color: var(--rf-lav-text); }
+.rf-range__tile-p b { font-weight: 900; color: var(--rf-white); font-variant-numeric: tabular-nums; }
+.rf-range__tile-go { display: none; }
 
 /* Theme editor only: why the tabs are empty or a block is missing */
 .rf-range__note { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--rf-peach); }
@@ -123,6 +140,15 @@
   .rf-range__media { aspect-ratio: auto; }
   .rf-range__body { padding: 28px 26px; }
   .rf-range__name { font-size: 30px; }
+  .rf-range__others { gap: 18px; }
+  .rf-range__oh { font-size: 22px; }
+  .rf-range__all { font-size: 15px; }
+  .rf-range__row { gap: 12px; }
+  .rf-range__card { aspect-ratio: 4 / 3; padding: 20px; border-radius: var(--rf-r-md); }
+  .rf-range__tile-t { left: 16px; top: 16px; font-size: 13px; }
+  .rf-range__tile-tag { font-size: 13px; }
+  .rf-range__tile-n { font-size: 22px; }
+  .rf-range__tile-p { font-size: 14px; }
 }
 
 /* ---------- Desktop 1100px+ ---------- */
@@ -133,9 +159,18 @@
   .rf-range__body { gap: 20px; padding: 44px 44px 40px; }
   .rf-range__name { font-size: 42px; }
   .rf-range__why li { font-size: 16px; }
-  .rf-range__row {
-    display: grid; grid-template-columns: repeat(var(--rf-range-cols, 4), minmax(0, 1fr));
-    overflow: visible; margin-inline: 0; padding-inline: 0;
+  .rf-range__oh { font-size: 24px; }
+  .rf-range__row { grid-template-columns: repeat(var(--rf-range-cols, 4), minmax(0, 1fr)); gap: 14px; }
+  .rf-range__card { aspect-ratio: auto; height: 360px; padding: 22px; }
+  .rf-range__tile-n { font-size: 23px; }
+  .rf-range__tile-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .rf-range__tile-go {
+    display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--rf-white); color: var(--rf-purple);
+    transition: background-color var(--rf-fast), color var(--rf-fast);
   }
-  .rf-range__card { min-width: 0; }
+  .rf-range__tile-go svg { width: 18px; height: 18px; }
+}
+@media (min-width: 1100px) and (hover: hover) {
+  .rf-range__card:hover .rf-range__tile-go { background: var(--rf-orange); color: var(--rf-ink); }
 }

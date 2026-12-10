@@ -115,10 +115,11 @@
       "settings": {
         "heading": "Tell us how you sleep.",
         "text": "Five hybrids, each tuned for a different sleeper. Pick yours and we'll show you the match.",
-        "pick_label": "Our pick for:",
         "button_label": "Shop this mattress",
         "show_monthly": true,
         "others_heading": "The rest of the range",
+        "compare_label": "Compare all five",
+        "compare_url": "/pages/compare-mattresses",
         "autoplay": true,
         "autoplay_speed": 6
       },
@@ -132,7 +133,7 @@
             "point_1": "A medium 6/10 feel lets shoulders and hips sink in, so your spine stays straight on your side.",
             "point_2": "3000 dual-layer pocket springs follow every curve instead of pushing back.",
             "point_3": "5cm open-cell memory foam takes pressure off, without that stuck-in feeling.",
-            "card_text": "Side sleepers"
+            "card_text": "For side sleepers"
           }
         },
         "back": {
@@ -144,7 +145,7 @@
             "point_1": "Our firmest, at 9/10, keeps your lower back level instead of letting it dip.",
             "point_2": "4000 dual-layer pocket springs, zoned for more support under your hips.",
             "point_3": "A high-density edge wall, so you can sit on the side without rolling off.",
-            "card_text": "Firm support"
+            "card_text": "For back pain"
           }
         },
         "hot": {
@@ -156,7 +157,7 @@
             "point_1": "Three layers of Hampshire wool breathe and draw moisture away while you sleep.",
             "point_2": "1000 English-steel pocket springs, hand side-stitched for a firm, even edge.",
             "point_3": "No foam comfort layer, so less heat gets trapped under you.",
-            "card_text": "Natural wool"
+            "card_text": "For hot sleepers"
           }
         },
         "value": {
@@ -168,7 +169,7 @@
             "point_1": "Rated the best mattress of 2026 by Good Housekeeping, at our lowest price.",
             "point_2": "1000 zoned pocket springs give firmer support where your body is heaviest.",
             "point_3": "A 7/10 medium-firm feel that suits most people who share a bed.",
-            "card_text": "Everyday support"
+            "card_text": "Best value"
           }
         },
         "luxe": {
@@ -181,7 +182,7 @@
             "point_1": "5000 dual-layer pocket springs, our most, for a deep and even cushion.",
             "point_2": "Open-cell memory foam lets air move through, so it sleeps cooler.",
             "point_3": "Medium-firm 7.5/10, plush on top with plenty of support underneath.",
-            "card_text": "Cushioned and cool"
+            "card_text": "Luxe and cooling"
           }
         }
       },

@@ -74,11 +74,10 @@
     endif
 
     assign price = p.price_min
-    assign price_text = price | money
-    assign card_line = price_text
+    assign price_money = price | money
+    assign price_text = price_money
     if p.price_varies
-      assign card_line = 'From ' | append: price_text
-      assign price_text = 'from ' | append: price_text
+      assign price_text = 'from ' | append: price_money
     endif
     if price <= 5000
       assign months = 3
@@ -90,10 +89,6 @@
       assign months = 12
     endif
     assign monthly = price | times: 1.0 | divided_by: months | divided_by: 100 | round | times: 100 | money_without_trailing_zeros
-
-    if b.card_text != blank
-      assign card_line = b.card_text | escape | append: ', ' | append: price_text
-    endif
 
     assign image = b.image
     if image == blank
@@ -121,9 +116,6 @@
         {%- endif -%}
       </div>
       <div class="rf-range__body">
-        {% if section.settings.pick_label != blank and b.title != blank -%}
-          <p class="rf-range__for">{{ section.settings.pick_label | escape }} {{ b.title | downcase | escape }}</p>
-        {% endif -%}
         <h3 class="rf-range__name">{{ name | escape }}</h3>
         {% if b.award != blank -%}
           <p class="rf-range__award">{{ medal }}{{ b.award | escape }}</p>
@@ -154,12 +146,20 @@
   {%- endcapture -%}
   {%- capture card -%}
     <button type="button" class="rf-range__card" data-rf-range-card{% if on %} hidden{% endif %}>
-      {%- if p.featured_media != blank -%}
-        {{ p.featured_media | image_url: width: 168, height: 168, crop: 'center' | image_tag: width: 56, height: 56, widths: '56, 112, 168', sizes: '56px', loading: 'lazy', alt: '', class: 'rf-range__thumb' }}
+      {%- if image != blank -%}
+        {{ image | image_url: width: 900 | image_tag: widths: '200, 300, 400, 550, 700, 900', sizes: '(min-width: 1440px) 322px, (min-width: 1100px) calc((100vw - 154px) / 4), (min-width: 700px) calc(50vw - 38px), calc(50vw - 21px)', loading: 'lazy', class: 'rf-range__tile-img', style: focal, alt: '' }}
       {%- else -%}
-        {{ 'product-1' | placeholder_svg_tag: 'rf-range__thumb' }}
-      {%- endif %}
-      <span class="rf-range__card-t"><b>{{ short | escape }}</b> <span>{{ card_line }}</span></span>
+        {{ 'product-1' | placeholder_svg_tag: 'rf-range__tile-img rf-range__photo--ph' }}
+      {%- endif -%}
+      {%- if t != blank %}<span class="rf-range__tile-t"><span class="rf-visually-hidden">Tension </span>{{ t_text }}/10</span>{% endif %}
+      <span class="rf-range__tile-row">
+        <span class="rf-range__tile-id">
+          {%- if b.card_text != blank %}<span class="rf-range__tile-tag">{{ b.card_text | escape }}</span>{% endif %}
+          <span class="rf-range__tile-n">{{ short | escape }}</span>
+          <span class="rf-range__tile-p">{% if p.price_varies %}from {% endif %}<b>{{ price_money }}</b></span>
+        </span>
+        <span class="rf-range__tile-go">{{ arrow }}</span>
+      </span>
     </button>
   {%- endcapture -%}
   {%- assign tabs = tabs | append: tab -%}
@@ -186,8 +186,15 @@
         <div class="rf-range__spot">{{ panels }}</div>
         {%- if tabbed -%}
           <div class="rf-range__others">
-            {%- if section.settings.others_heading != blank -%}
-              <p class="rf-range__oh">{{ section.settings.others_heading | escape }}</p>
+            {%- if section.settings.others_heading != blank or section.settings.compare_url != blank -%}
+              <div class="rf-range__ohead">
+                {%- if section.settings.others_heading != blank -%}
+                  <h3 class="rf-range__oh">{{ section.settings.others_heading | escape }}</h3>
+                {%- endif -%}
+                {%- if section.settings.compare_url != blank -%}
+                  <a class="rf-range__all" href="{{ section.settings.compare_url }}">{{ section.settings.compare_label | default: 'Compare all' | escape }}</a>
+                {%- endif -%}
+              </div>
             {%- endif -%}
             <div class="rf-range__row">{{ cards }}</div>
           </div>
@@ -238,13 +245,6 @@
     },
     {
       "type": "text",
-      "id": "pick_label",
-      "label": "Line above the name",
-      "default": "Our pick for:",
-      "info": "The tab name follows it."
-    },
-    {
-      "type": "text",
       "id": "button_label",
       "label": "Button text",
       "default": "Shop this mattress"
@@ -260,6 +260,18 @@
       "id": "others_heading",
       "label": "Heading over the other mattresses",
       "default": "The rest of the range"
+    },
+    {
+      "type": "text",
+      "id": "compare_label",
+      "label": "Link text",
+      "default": "Compare all five"
+    },
+    {
+      "type": "url",
+      "id": "compare_url",
+      "label": "Link",
+      "info": "Sits next to the heading. Leave empty to hide it."
     },
     {
       "type": "checkbox",
@@ -327,8 +339,8 @@
         {
           "type": "text",
           "id": "card_text",
-          "label": "Card text",
-          "info": "Shown before the price on this mattress's card in the rest of the range, like Side sleepers."
+          "label": "Tile tag",
+          "info": "Shown above the name on this mattress's photo tile, like For side sleepers."
         }
       ]
     }
@@ -345,7 +357,7 @@
             "point_1": "A medium 6/10 feel lets shoulders and hips sink in, so your spine stays straight on your side.",
             "point_2": "3000 dual-layer pocket springs follow every curve instead of pushing back.",
             "point_3": "5cm open-cell memory foam takes pressure off, without that stuck-in feeling.",
-            "card_text": "Side sleepers"
+            "card_text": "For side sleepers"
           }
         },
         {
@@ -355,7 +367,7 @@
             "point_1": "Our firmest, at 9/10, keeps your lower back level instead of letting it dip.",
             "point_2": "4000 dual-layer pocket springs, zoned for more support under your hips.",
             "point_3": "A high-density edge wall, so you can sit on the side without rolling off.",
-            "card_text": "Firm support"
+            "card_text": "For back pain"
           }
         },
         {
@@ -365,7 +377,7 @@
             "point_1": "Three layers of Hampshire wool breathe and draw moisture away while you sleep.",
             "point_2": "1000 English-steel pocket springs, hand side-stitched for a firm, even edge.",
             "point_3": "No foam comfort layer, so less heat gets trapped under you.",
-            "card_text": "Natural wool"
+            "card_text": "For hot sleepers"
           }
         },
         {
@@ -376,7 +388,7 @@
             "point_1": "Rated the best mattress of 2026 by Good Housekeeping, at our lowest price.",
             "point_2": "1000 zoned pocket springs give firmer support where your body is heaviest.",
             "point_3": "A 7/10 medium-firm feel that suits most people who share a bed.",
-            "card_text": "Everyday support"
+            "card_text": "Best value"
           }
         },
         {
@@ -387,7 +399,7 @@
             "point_1": "5000 dual-layer pocket springs, our most, for a deep and even cushion.",
             "point_2": "Open-cell memory foam lets air move through, so it sleeps cooler.",
             "point_3": "Medium-firm 7.5/10, plush on top with plenty of support underneath.",
-            "card_text": "Cushioned and cool"
+            "card_text": "Luxe and cooling"
           }
         }
       ]
