@@ -51,7 +51,65 @@
         }
       },
       "block_order": ["photo_1", "photo_2", "photo_3"]
+    },
+    "awards": {
+      "type": "rf-awards",
+      "settings": {
+        "heading": "Award-winning sleep, risk-free.",
+        "text": "Approved by Good Housekeeping for 8 years running, and backed by four promises on every mattress we sell.",
+        "big_image": "shopify://shop_images/ORTHO-JUMPING-BLUE-ROOM.jpg",
+        "big_figure": "100",
+        "big_unit": "nights",
+        "big_title": "To decide, at home, with nothing to lose",
+        "big_text": "Sleep on it for 100 nights. If it isn't right, return it free and we donate it to the British Heart Foundation.",
+        "big_link_label": "How the trial works",
+        "big_link": "/pages/100-night-sleep-trial"
+      },
+      "blocks": {
+        "guarantee": {
+          "type": "promise",
+          "settings": {
+            "figure": "15",
+            "unit": "years",
+            "title": "Guarantee on every mattress",
+            "text": "That's how long we stand behind what's inside.",
+            "link_label": "Register yours",
+            "link": "/pages/guarantee-registration"
+          }
+        },
+        "delivery": {
+          "type": "promise",
+          "settings": {
+            "figure": "£0",
+            "unit": "delivery",
+            "title": "Two-person, room of choice",
+            "text": "Carried to the room you want, old mattress removal available.",
+            "link_label": "Delivery details",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "finance": {
+          "type": "promise",
+          "settings": {
+            "figure": "0%",
+            "unit": "APR",
+            "title": "Finance up to 12 months",
+            "text": "Klarna, Zopa or Clearpay. 9.9% APR up to 36 months.",
+            "link_label": "Finance options",
+            "link": "/pages/klarna"
+          }
+        },
+        "awards": {
+          "type": "awards",
+          "settings": {
+            "title": "Triple winner, Good Housekeeping Sleep Awards 2026",
+            "link_label": "See all awards",
+            "link": "/pages/rem-fit-awards-page"
+          }
+        }
+      },
+      "block_order": ["guarantee", "delivery", "finance", "awards"]
     }
   },
-  "order": ["hero"]
+  "order": ["hero", "awards"]
 }
