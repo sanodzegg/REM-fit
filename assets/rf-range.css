@@ -1,0 +1,141 @@
+/* Shop the range (sections/rf-range.liquid). DESIGN.md 7 "Tabs", "Spotlight card", "Firmness slider" and the
+   approved canvas board "Shop the range, By sleeper" (RangeSleeper.dc.html, sleeper.css). Needs
+   redesign.tokens.css and rf-base.css first. Class prefix: rf-range. */
+
+.rf-range__ui { display: flex; flex-direction: column; gap: 24px; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Tabs ----------
+   Scroll sideways on phones and wrap from 700px. The extra block padding keeps focus rings inside the scroller;
+   the negative margin keeps the canvas spacing. */
+.rf-range__tabs {
+  position: relative; display: flex; gap: 8px;
+  margin: -4px calc(var(--rf-gutter) * -1) -2px; padding: 6px var(--rf-gutter);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  scroll-margin-top: 96px;
+}
+.rf-range__tabs::-webkit-scrollbar { display: none; }
+.rf-range__tab {
+  flex: none; display: inline-flex; align-items: center;
+  min-height: 46px; padding: 0 18px; border-radius: var(--rf-r-pill);
+  border: 2px solid var(--rf-on-dark-22); color: var(--rf-white);
+  font-size: 15px; font-weight: 800; white-space: nowrap;
+  transition: background-color var(--rf-fast), border-color var(--rf-fast), color var(--rf-fast);
+}
+@media (hover: hover) { .rf-range__tab:hover { border-color: var(--rf-white); } }
+.rf-range__tab[aria-selected="true"] { background: var(--rf-orange); border-color: var(--rf-orange); color: var(--rf-ink); }
+
+/* ---------- Spotlight card ----------
+   Every panel sits in the same grid cell, so the card takes the tallest panel's height and keeps it on every tab.
+   Inside a panel the body fills that height: the copy down to the tension slider stays at the top and the price
+   row sits at the bottom. */
+.rf-range__spot {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--rf-r-lg); overflow: hidden;
+  background: var(--rf-white); color: var(--rf-ink);
+}
+.rf-range__panel { grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.rf-range__panel[hidden] { visibility: hidden; }
+
+.rf-range__media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--rf-white); }
+.rf-range__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rf-range__photo--ph { fill: var(--rf-lav-300); background: var(--rf-lav-tint); }
+.rf-range__panel:not([hidden]) .rf-range__photo { animation: rf-range-in .45s var(--rf-ease); }
+@keyframes rf-range-in { from { opacity: 0; transform: scale(1.03); } }
+
+.rf-range__body { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 22px 20px 24px; }
+.rf-range__for { font-size: 14px; font-weight: 900; color: var(--rf-orange-text); }
+.rf-range__name {
+  margin-top: -8px; font-size: 28px; line-height: 1.05; font-weight: 900;
+  letter-spacing: -.02em; color: var(--rf-purple);
+}
+.rf-range__award {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--rf-r-pill);
+  background: var(--rf-peach-tint); color: var(--rf-rust);
+  font-size: 13px; font-weight: 800;
+}
+.rf-range__award svg { width: 14px; height: 14px; flex: none; }
+
+.rf-range__why { display: flex; flex-direction: column; gap: 10px; }
+.rf-range__why li {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px;
+  font-size: 15px; line-height: 1.45; font-weight: 700; color: var(--rf-ink-strong);
+}
+.rf-range__why svg { width: 22px; height: 22px; margin-top: 1px; color: var(--rf-orange); }
+
+/* Tension: 1 to 10 along the bar. rf-range.js sets --rf-range-from to the last mattress's spot, so the knob
+   slides across when the tab changes. */
+.rf-range__t { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--rf-r-sm); background: var(--rf-lav-tint); }
+.rf-range__tl { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 800; color: var(--rf-ink-2); }
+.rf-range__tl b { font-weight: 900; color: var(--rf-purple); font-variant-numeric: tabular-nums; }
+.rf-range__bar { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--rf-lav-200), var(--rf-lav-300)); }
+.rf-range__knob {
+  position: absolute; top: 50%; left: var(--rf-range-pos);
+  width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  background: var(--rf-orange); border: 4px solid var(--rf-white); box-shadow: var(--rf-shadow-knob);
+}
+.rf-range__panel:not([hidden]) .rf-range__knob { animation: rf-range-knob .45s var(--rf-ease); }
+@keyframes rf-range-knob { from { left: var(--rf-range-from, var(--rf-range-pos)); } }
+.rf-range__ends { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--rf-ink-muted); }
+
+.rf-range__buy {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  margin-top: auto; padding-top: 4px;
+}
+.rf-range__price { display: flex; flex-direction: column; gap: 2px; }
+.rf-range__price strong { font-size: 26px; line-height: 1.2; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rf-range__price strong * { font: inherit; }
+.rf-range__price > span { font-size: 13px; font-weight: 700; color: var(--rf-ink-2); }
+.rf-range__cta { gap: 8px; }
+.rf-range__cta svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- The rest of the range ----------
+   The picked mattress's card is hidden. Scrolls sideways under 1100px, one row of equal cards from 1100px. */
+.rf-range__others { display: flex; flex-direction: column; gap: 12px; }
+.rf-range__oh { font-size: 15px; font-weight: 800; color: var(--rf-lav-soft); }
+.rf-range__row {
+  display: flex; gap: 10px;
+  margin: -6px calc(var(--rf-gutter) * -1) -2px; padding: 6px var(--rf-gutter);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.rf-range__row::-webkit-scrollbar { display: none; }
+.rf-range__card {
+  flex: none; display: flex; align-items: center; gap: 12px;
+  min-width: 236px; padding: 8px 16px 8px 8px; border-radius: 18px;
+  background: var(--rf-on-dark-08); color: var(--rf-white); text-align: left;
+  transition: background-color var(--rf-fast);
+}
+.rf-range__card[hidden] { display: none; }
+@media (hover: hover) { .rf-range__card:hover { background: var(--rf-on-dark-16); } }
+.rf-range__thumb { flex: none; width: 56px; height: 56px; border-radius: var(--rf-r-thumb); object-fit: cover; background: var(--rf-white); }
+.rf-range__card-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rf-range__card-t b { font-size: 15px; font-weight: 900; }
+.rf-range__card-t > span { font-size: 13px; font-weight: 700; color: var(--rf-lav-soft); }
+
+/* Theme editor only: why the tabs are empty or a block is missing */
+.rf-range__note { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--rf-peach); }
+
+/* ---------- Tablet 700px+ ---------- */
+@media (min-width: 700px) {
+  .rf-range__ui { gap: 32px; }
+  .rf-range__tabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .rf-range__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; }
+  .rf-range__media { aspect-ratio: auto; }
+  .rf-range__body { padding: 28px 26px; }
+  .rf-range__name { font-size: 30px; }
+}
+
+/* ---------- Desktop 1100px+ ---------- */
+@media (min-width: 1100px) {
+  .rf-range__ui { gap: 40px; }
+  .rf-range__spot { min-height: 620px; }
+  .rf-range__panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .rf-range__body { gap: 20px; padding: 44px 44px 40px; }
+  .rf-range__name { font-size: 42px; }
+  .rf-range__why li { font-size: 16px; }
+  .rf-range__row {
+    display: grid; grid-template-columns: repeat(var(--rf-range-cols, 4), minmax(0, 1fr));
+    overflow: visible; margin-inline: 0; padding-inline: 0;
+  }
+  .rf-range__card { min-width: 0; }
+}
