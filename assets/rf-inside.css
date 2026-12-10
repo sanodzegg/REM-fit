@@ -1,0 +1,133 @@
+/* What's inside (sections/rf-inside.liquid). DESIGN.md 7 "Hotspot pin", "Dot pager", "Fact strip" and the approved
+   canvas board "What's inside, Cutaway" (inside.css). Needs redesign.tokens.css and rf-base.css first. Class prefix:
+   rf-inside. Sizes without a token (the photo's grey, the label's white at .9) are the canvas values. */
+
+.rf-inside__body { display: flex; flex-direction: column; gap: 16px; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Photo and pins ----------
+   The frame always has the photo's own shape (--rf-inside-ar), so pins placed in % of the photo stay on their
+   part at every width. */
+.rf-inside__shot { position: relative; overflow: hidden; border-radius: var(--rf-r-lg); background: #DCDCDC; }
+.rf-inside__frame { position: relative; width: 100%; aspect-ratio: var(--rf-inside-ar); }
+.rf-inside__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.rf-inside__photo--empty { fill: var(--rf-lav-line); }
+.rf-inside__tag {
+  position: absolute; right: 12px; top: 12px; z-index: 1;
+  padding: 5px 10px; border-radius: var(--rf-r-pill); background: rgba(255, 255, 255, .9);
+  font-size: 12px; font-weight: 800; color: var(--rf-purple);
+}
+
+.rf-inside__pin {
+  position: absolute; display: grid; place-items: center;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  background: var(--rf-white); color: var(--rf-purple); box-shadow: var(--rf-shadow-pin);
+  font-size: 14px; font-weight: 900;
+  transition: background-color .25s var(--rf-ease), color .25s var(--rf-ease), transform .2s var(--rf-ease-spring);
+}
+@media (hover: hover) { .rf-inside__pin:hover { transform: scale(1.1); } }
+.rf-inside__pin[aria-pressed="true"] { background: var(--rf-orange); color: var(--rf-ink); transform: scale(1.15); }
+.rf-inside__pin::after {
+  content: ''; position: absolute; inset: -7px; border-radius: 50%;
+  border: 2px solid var(--rf-orange); opacity: 0; transform: scale(.8);
+  transition: opacity .25s var(--rf-ease), transform .25s var(--rf-ease);
+}
+.rf-inside__pin[aria-pressed="true"]::after { opacity: .55; transform: none; }
+
+/* ---------- Side: part list (desktop) and card ----------
+   Every part's text sits in the same grid cell, so the card keeps the longest part's height and the arrows don't
+   move. */
+.rf-inside__side { display: flex; flex-direction: column; gap: 16px; }
+.rf-inside__keys { display: none; }
+.rf-inside__key {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 14px;
+  border-radius: var(--rf-r-sm); text-align: left; color: var(--rf-purple); font-size: 16px; font-weight: 800;
+  transition: background-color .25s var(--rf-ease);
+}
+.rf-inside__key[aria-pressed="true"] { background: var(--rf-lav-tint); }
+@media (hover: hover) { .rf-inside__key:hover { background: var(--rf-lav-tint); } }
+.rf-inside__key-n {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--rf-lav-tint); font-size: 13px; font-weight: 900;
+  transition: background-color .25s var(--rf-ease), color .25s var(--rf-ease);
+}
+.rf-inside__key[aria-pressed="true"] .rf-inside__key-n { background: var(--rf-orange); color: var(--rf-ink); }
+
+.rf-inside__card {
+  display: flex; flex-direction: column; gap: 10px; padding: 20px;
+  border-radius: var(--rf-r-card); background: var(--rf-purple); color: var(--rf-white);
+}
+.rf-inside__panels { display: grid; }
+.rf-inside__panel {
+  grid-area: 1 / 1; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  transition: opacity .3s var(--rf-ease);
+}
+.rf-inside__panel[hidden] { visibility: hidden; opacity: 0; transition: none; }
+.rf-inside__ctop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rf-inside__count { font-size: 14px; font-weight: 800; color: var(--rf-peach); font-variant-numeric: tabular-nums; }
+.rf-inside__chip {
+  padding: 4px 10px; border-radius: var(--rf-r-pill); background: var(--rf-on-dark-14);
+  font-size: 12px; font-weight: 800;
+}
+.rf-inside__name { font-size: 24px; line-height: 1.1; font-weight: 900; letter-spacing: -.01em; }
+.rf-inside__text { font-size: 15px; line-height: 1.55; font-weight: 600; color: var(--rf-lav-text); }
+
+.rf-inside__nav { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+.rf-inside__step {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rf-on-dark-12); color: var(--rf-white);
+  transition: background-color var(--rf-fast);
+}
+.rf-inside__step svg { width: 18px; height: 18px; }
+@media (hover: hover) { .rf-inside__step:hover { background: var(--rf-on-dark-22); } }
+.rf-inside__dots { display: flex; gap: 6px; margin-left: auto; }
+.rf-inside__dots i {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--rf-on-dark-28);
+  transition: background-color .25s var(--rf-ease), width .25s var(--rf-ease);
+}
+.rf-inside__dots i.is-on { width: 22px; border-radius: 4px; background: var(--rf-orange); }
+
+/* ---------- Fact strip ---------- */
+.rf-inside__facts { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 24px; border-top: 1px solid var(--rf-lav-line); }
+.rf-inside__fact {
+  display: flex; align-items: baseline; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rf-lav-line);
+  font-size: 14px; font-weight: 700; color: var(--rf-ink-2);
+}
+.rf-inside__fact b { font-size: 16px; font-weight: 900; color: var(--rf-purple); }
+
+/* Theme editor only: why there are no pins */
+.rf-inside__note { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
+
+/* ---------- Tablet 700px+ ---------- */
+@media (min-width: 700px) {
+  .rf-inside__pin { width: 38px; height: 38px; margin: -19px 0 0 -19px; font-size: 15px; }
+  .rf-inside__card { padding: 26px; }
+  .rf-inside__name { font-size: 28px; }
+  .rf-inside__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-bottom: 1px solid var(--rf-lav-line); }
+  .rf-inside__fact { flex-direction: column; gap: 2px; padding: 16px 20px 16px 0; border-bottom: 0; }
+  .rf-inside__fact + .rf-inside__fact { padding-left: 20px; border-left: 1px solid var(--rf-lav-line); }
+}
+
+/* ---------- Desktop 1100px+ ----------
+   Photo 8fr, side 4fr. The photo box is a sixth shorter than the photo's own shape and the photo covers it, cropping
+   a little off each side; the outer pins stay in view. The part list needs more height than the photo has until
+   1440px, so below that the pins and arrows do the job, as on tablet, and the card stretches to the photo's height. */
+@media (min-width: 1100px) {
+  .rf-inside .rf-head { margin-bottom: 44px; }
+  .rf-inside__body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 20px; align-items: stretch; }
+  .rf-inside__shot { aspect-ratio: calc(var(--rf-inside-ar) / 1.2); container-type: size; }
+  .rf-inside__frame {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: auto; height: min(100cqh, 100cqw / var(--rf-inside-ar) * 1.2);
+  }
+  .rf-inside__pin { width: 42px; height: 42px; margin: -21px 0 0 -21px; font-size: 16px; }
+  .rf-inside__card { flex: 1; padding: 30px; }
+  .rf-inside__name { font-size: 30px; }
+  .rf-inside__text { font-size: 16px; }
+  .rf-inside__facts { margin-top: 44px; }
+  .rf-inside__fact { padding-block: 20px; }
+  .rf-inside__fact b { font-size: 18px; }
+  .rf-inside__fact span { font-size: 15px; }
+}
+@media (min-width: 1440px) {
+  .rf-inside__keys { display: flex; flex-direction: column; gap: 2px; }
+}

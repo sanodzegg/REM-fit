@@ -32,7 +32,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 2 | Hero | Built, 6 Dec | `rf-hero`, in `index.redesign.json` with the four hybrids and three photos (slider). Drag on the gauge, auto-advance for the mattresses and the photos. Checked at 375, 768, 1440 and 1920. Award badges still to pick in the editor (open item 20) |
 | 3 | Awards and promises | Built, 10 Dec | `rf-awards`, in `index.redesign.json` after the hero. Checked at 390, 768 and 1440. Award badges and the BHF logo still to pick in the editor (open items 22 and 23) |
 | 4 | Shop the range (shop by sleeper) | Built, 10 Dec | `rf-range`, in `index.redesign.json` after the awards with the five hybrids. Checked at 390, 768 and 1440. Best value photo still to pick (open item 25) |
-| 5 | What's inside | Waiting for prompt | |
+| 5 | What's inside | Built, 11 Dec | `rf-inside`, in `index.redesign.json` after shop the range with the canvas parts and facts. Checked at 390, 768, 1100, 1280 and 1440. Sharper cutaway photo still to upload (open item 28) |
 | 6 | Reviews | Waiting for prompt | |
 | 7 | Complete the bed | Waiting for prompt | |
 | 8 | Sleep, researched | Waiting for prompt | |
@@ -61,6 +61,8 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [assets/rf-awards.css](assets/rf-awards.css) | Awards and promises styles. No JavaScript. |
 | [sections/rf-range.liquid](sections/rf-range.liquid) | Shop the range, "Tell us how you sleep": sleeper tabs, spotlight card and the rest of the range. Class prefix `rf-range`. |
 | [assets/rf-range.css](assets/rf-range.css) / [.js](assets/rf-range.js) | Shop the range styles, and the `<rf-range>` custom element (tabs, arrow keys, cards, auto-advance, editor block selection). |
+| [sections/rf-inside.liquid](sections/rf-inside.liquid) | What's inside, "Look inside": cutaway photo with numbered pins, part card and fact strip. Class prefix `rf-inside`. |
+| [assets/rf-inside.css](assets/rf-inside.css) / [.js](assets/rf-inside.js) | What's inside styles, and the `<rf-inside>` custom element (pins, part list, arrows, editor block selection). |
 | [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer and the hero. |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
@@ -107,6 +109,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Navigation, Quiz button block (one) | The Find my mattress button in the bar and the drawer card: title, small line, link. Remove the block to hide it. |
 | Hero | Heading and text. Up to 4 mattresses (product picker, softest to firmest) and which starts selected. Button text before the mattress name ("Shop the"). Monthly price on or off. Link text and link ("Compare all"). Auto-advance through the mattresses on or off, and seconds per mattress (3 to 10). Trustpilot line: on or off, score word, rating, review count, link. Photos as Photo blocks (up to 6), each with a focal point and caption; two or more slide. Auto-slide on or off, and seconds per photo (3 to 10). Up to 3 award badges picked from the store's Award entries. |
 | Awards and promises | Heading and text. Big tile: photo (with focal point), partner logo, big number and the word after it, title, text, link text and link. Up to 4 tiles as blocks: Promise (big number, word after it, title, text, link text, link) and one Award badges block (up to 4 badges picked from the store's Award entries, title, link text, link). Promise colours follow their order (orange, lavender, purple); the badges tile is always lavender. |
+| What's inside | Heading and text, cutaway photo (else the built-in one) and its label. Part blocks: name, label, text, and the pin's place on the photo (across and down, in %). Fact blocks: bold text and text. |
 | Shop the range | Heading and text. Button text, monthly price on or off, heading over the other mattresses, compare link text and URL. Auto-advance through the tabs on or off, and seconds per tab (3 to 10). Up to 6 Sleeper blocks, one per tab: tab name, mattress (product picker), photo (else the product's main image), award line, three reasons, tile tag. Name, price, monthly price and firmness come from the product. |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
@@ -228,6 +231,20 @@ Deliberate readings of DESIGN.md and the canvas:
 - **Best value has no photo of its own.** The canvas photo (Pocket 1000 with the Good Housekeeping badges) isn't in the product's media any more, so it falls back to the main image, the Christmas one (open item 25).
 - **"from" prices only when variants differ in price**, like the hero.
 
+**What's inside.** Built from DESIGN.md 7 ("Hotspot pin", "Dot pager", "Fact strip") and the canvas board "What's inside, Cutaway" (`InsidePhoto.dc.html`, `inside.css`; the Homepage board has the same markup and data), on the 11 Dec prompt. Structure and styling follow the hero and shop the range.
+
+Layout:
+- White, after the purple shop the range. Section header from `rf-base.css` (36 / 52 / 64px).
+- Phones and tablets: photo, then the part card, then the fact strip (one column on phones, three from 700px). Desktop: photo 8fr, side 4fr.
+- **Pins stay on their part at every width.** The photo's frame always has the photo's own shape (`--rf-inside-ar`, from the image), and pins are placed in % of it. On desktop the photo box is a sixth shorter than the photo and the photo covers it, cropping a little off each side (as the canvas does at 1440); the outer pin (15% across) stays at least 31px inside at 1100. Swapping the photo means moving the pins in each Part block.
+- **Part list from 1440px only.** The list plus the card is taller than the photo below 1440, which left grey bands above and below it at 1100 (106px each). Below 1440 the pins and arrows do the job, as on tablet, and the card stretches to the photo's height. At 1440 the list shows, as on the canvas.
+- **One card height.** Every part's text sits in the same grid cell, so the card keeps the longest part's height and the arrows don't move (242px on phones, 235px at 768, 263px at 1440).
+- A pin, a part in the list or the arrows (which wrap round) pick a part; its pin turns orange with a ring, the dots follow and the card text changes (announced politely to screen readers). Picking a Part block in the editor shows it. No auto-advance; the canvas has none.
+
+Where the content comes from:
+- **Photo:** the canvas cutaway is a retouched crop of the 3000 Supreme's `3000SupremePocketSpringscopy` product image (the "3000 Pocket Springs" callout painted out). It comes from Files only, picked in the section; until one is picked the frame shows a grey placeholder at the canvas photo's shape (1070 x 570), so the pins still sit where they will (open item 28).
+- Copy, pin places and facts are the canvas's, in the template and the editor preset.
+
 ### Nav data setup
 
 **Menus** (Online Store, Navigation, Add menu). The menu name sets the handle the section uses, so use these names exactly.
@@ -294,6 +311,8 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 25 | **Shop the range, Best value photo.** Pick a photo in Shop the range, Best value block. The canvas uses the Pocket 1000 on a wooden frame with the Good Housekeeping badges, which isn't in the product's media any more, so it shows the product's main image (the Christmas one at the moment). | Giorgi | Open |
 | 26 | **Shop the range copy.** The tab names, reasons, award lines and tile tags are the canvas's. Confirm the claims (three layers of Hampshire wool, English-steel springs, hand side-stitched edge, "best mattress of 2026" and "our lowest price" for the Pocket 1000, and the others). Natural Lux is 7/10 in its product fields but 7.5 on the canvas: check which is right. | Laurie | Open |
 | 27 | **Photo alt text in Files.** `4000OrthoEliteLifestyle.jpg` says "tension badge, firm orthopaedic tension 9 out of 10" and `5000LuxEliteLifestyle.jpg` says "Good Housekeeping Approved 2026"; neither describes the photo. Shop the range reads them to screen readers. Fix them in Content, Files, for example "A couple laughing on a REM-Fit 4000 Ortho Elite". | Giorgi | Open |
+| 28 | **What's inside photo.** Upload a sharper retouched cutaway (about 2000px wide, same crop as the canvas cutaway, 1070 x 570, no callout) to Files, pick it in What's inside, and check the pins still sit on their parts. Give it alt text in Files. | Giorgi | Open |
+| 29 | **What's inside copy.** The parts, labels and facts are the canvas's. Confirm the claims: "every hybrid is built from the same five parts" (the Natural Lux uses wool instead of foam), the zoned comfort layer, "up to 5000" springs, CertiPUR foams throughout and 25cm deep across the whole range. | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -340,3 +359,5 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **10 Dec 2026, later.** Built Awards and promises (`rf-awards`, user's prompt: the canvas bento, structured and styled like the hero) and put it in `index.redesign.json` after the hero, with the canvas copy, the jumping couple photo (`ORTHO-JUMPING-BLUE-ROOM.jpg`, from the store's files) and links to the trial, guarantee registration, shipping policy, Klarna and awards pages. Checked on local theme dev at 390, 768 and 1440: canvas sizes, no sideways scroll, four stand-in badges fit (one row on phones, two by two in a 300px tile on desktop), and a lone last tile spans its row. Theme check clean. BHF logo, badges and copy checks are open items 22 to 24.
 - **10 Dec 2026, evening.** Built Shop the range (`rf-range`, user's prompt: the canvas "By sleeper" board, structured and styled like the hero, with one height for every tab) and put it in `index.redesign.json` after the awards, with the five hybrids, the canvas copy and the lifestyle photos from the store's files. Every tab keeps the tallest tab's height, with the price row at the bottom. Checked at 390, 768 and 1440: tabs, cards, arrow keys, auto-advance and reduced motion. Theme check is clean for the new files. New open items 25 to 27.
 - **11 Dec 2026.** Shop the range, user's follow-up: the rest of the range is now the canvas photo tiles (option D, as on the Homepage board) with a "Compare all five" link to `/pages/compare-mattresses`, and the "Our pick for:" line and its setting are gone. The block's card text is now the tile tag ("For side sleepers" and so on). Checked at 390, 768 and 1440: tiles at canvas sizes, every tab still one height, tile clicks pick the mattress, no overflow. Theme check clean. Not changed: the Homepage board now shows a three-stat spec row instead of the tension slider; that waits for a prompt.
+- **11 Dec 2026, later.** Built What's inside (`rf-inside`, user's prompt) from the canvas cutaway board and put it in `index.redesign.json` after shop the range, with the canvas parts, pin places and facts. The canvas photo ships as a theme asset until a sharper one is in Files. Pins sit in % of the photo, so they stay on their parts; on desktop the photo crops at most a sixth, and the part list shows from 1440 so the photo never letterboxes. Checked at 390, 768, 1100, 1280 and 1440: pins, list, arrows (wrap), dots, one card height, reduced motion, no overflow. Theme check clean for the new files. New open items 28 and 29.
+- **11 Dec 2026, evening.** What's inside: the cutaway photo is no longer a theme asset; it's picked from Files in the section, with a placeholder until then. Switching parts now fades every part of the change together (tab, its number, pin ring, card text, dots) over .25s, where before the number and text switched instantly next to a .15s background fade, which read as a snap or flicker.

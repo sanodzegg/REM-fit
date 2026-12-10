@@ -1,0 +1,303 @@
+{%- liquid
+  assign parts = section.blocks | where: 'type', 'part'
+  assign facts = section.blocks | where: 'type', 'fact'
+  assign total = parts.size
+  assign image = section.settings.image
+  if image != blank
+    assign ar = image.aspect_ratio
+  else
+    assign ar = 1.8772
+  endif
+
+  assign pins = ''
+  assign keys = ''
+  assign panels = ''
+  assign dots = ''
+-%}
+{%- capture arrow_left -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+{%- endcapture -%}
+{%- capture arrow_right -%}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+{%- endcapture -%}
+
+{%- for block in parts -%}
+  {%- liquid
+    assign b = block.settings
+    assign i = forloop.index0
+    assign on = false
+    if forloop.first
+      assign on = true
+    endif
+    assign name = b.title | default: 'Part' | escape
+  -%}
+  {%- capture pin -%}
+    <button type="button" class="rf-inside__pin" style="left: {{ b.x }}%; top: {{ b.y }}%" aria-label="{{ name }}" aria-pressed="{{ on }}" data-rf-inside-pick="{{ i }}">{{ forloop.index }}</button>
+  {%- endcapture -%}
+  {%- capture key -%}
+    <button type="button" class="rf-inside__key" aria-pressed="{{ on }}" data-rf-inside-pick="{{ i }}"><span class="rf-inside__key-n" aria-hidden="true">{{ forloop.index }}</span>{{ name }}</button>
+  {%- endcapture -%}
+  {%- capture panel -%}
+    <div class="rf-inside__panel"{% unless on %} hidden{% endunless %} {{ block.shopify_attributes }}>
+      <p class="rf-inside__ctop">
+        <span class="rf-inside__count">{{ forloop.index }} of {{ total }}</span>
+        {%- if b.label != blank %} <span class="rf-inside__chip">{{ b.label | escape }}</span>{% endif %}
+      </p>
+      <h3 class="rf-inside__name">{{ name }}</h3>
+      {%- if b.text != blank %}
+        <p class="rf-inside__text">{{ b.text | escape }}</p>
+      {%- endif %}
+    </div>
+  {%- endcapture -%}
+  {%- capture dot -%}<i{% if on %} class="is-on"{% endif %}></i>{%- endcapture -%}
+  {%- assign pins = pins | append: pin -%}
+  {%- assign keys = keys | append: key -%}
+  {%- assign panels = panels | append: panel -%}
+  {%- assign dots = dots | append: dot -%}
+{%- endfor -%}
+
+{{ 'rf-inside.css' | asset_url | stylesheet_tag }}
+
+<section class="rf rf-bg-white rf-section rf-inside" aria-labelledby="RfInsideHeading-{{ section.id }}">
+  <div class="rf-wrap">
+    <div class="rf-head">
+      <h2 class="rf-h2" id="RfInsideHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="rf-lead">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <rf-inside class="rf-inside__body">
+      <div class="rf-inside__shot" style="--rf-inside-ar: {{ ar }}">
+        {%- if section.settings.tag != blank -%}
+          <p class="rf-inside__tag">{{ section.settings.tag | escape }}</p>
+        {%- endif -%}
+        <div class="rf-inside__frame">
+          {%- if image != blank -%}
+            {%- assign photo_alt = image.alt | default: section.settings.tag -%}
+            {{ image | image_url: width: 1800 | image_tag: widths: '500, 700, 900, 1100, 1400, 1800', sizes: '(min-width: 1440px) 1000px, (min-width: 1100px) calc((100vw - 132px) * .75), (min-width: 700px) calc(100vw - 64px), calc(100vw - 32px)', loading: 'lazy', class: 'rf-inside__photo', alt: photo_alt }}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'rf-inside__photo rf-inside__photo--empty' }}
+          {%- endif -%}
+          {{ pins }}
+        </div>
+      </div>
+
+      {%- if total > 0 -%}
+        <div class="rf-inside__side">
+          <div class="rf-inside__keys">{{ keys }}</div>
+          <div class="rf-inside__card">
+            <div class="rf-inside__panels" aria-live="polite">{{ panels }}</div>
+            {%- if total > 1 -%}
+              <div class="rf-inside__nav">
+                <button type="button" class="rf-inside__step" data-rf-inside-step="-1" aria-label="Previous part">{{ arrow_left }}</button>
+                <button type="button" class="rf-inside__step" data-rf-inside-step="1" aria-label="Next part">{{ arrow_right }}</button>
+                <span class="rf-inside__dots" aria-hidden="true">{{ dots }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </rf-inside>
+
+    {%- if facts.size > 0 -%}
+      <ul class="rf-inside__facts">
+        {%- for block in facts -%}
+          <li class="rf-inside__fact" {{ block.shopify_attributes }}>
+            {%- if block.settings.figure != blank %}<b>{{ block.settings.figure | escape }}</b>{% endif %}
+            {% if block.settings.text != blank %}<span>{{ block.settings.text | escape }}</span>{% endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if request.design_mode and total == 0 -%}
+      <p class="rf-inside__note" role="note">Add Part blocks to put numbered pins on the photo.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if total > 1 -%}
+  <script src="{{ 'rf-inside.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "What's inside",
+  "tag": "div",
+  "class": "rf-inside-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Look inside."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every REM-Fit hybrid is built from the same five parts. Tap a number to see what each one does."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Cutaway photo",
+      "info": "Upload in Files. Move the pins in each Part block to match the photo."
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Photo label",
+      "default": "3000 Supreme cutaway"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "part",
+      "name": "Part",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Pocket springs"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "A short tag next to the count, like 5cm."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Pin across",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50,
+          "info": "From the left edge of the photo."
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Pin down",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50,
+          "info": "From the top edge of the photo."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "figure",
+          "label": "Bold text",
+          "default": "25cm"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "deep, across the whole range"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "What's inside",
+      "blocks": [
+        {
+          "type": "part",
+          "settings": {
+            "title": "Breathable cover",
+            "label": "Removable",
+            "text": "A soft knitted cover that lets air through and comes off for cleaning.",
+            "x": 30,
+            "y": 27
+          }
+        },
+        {
+          "type": "part",
+          "settings": {
+            "title": "Open-cell memory foam",
+            "label": "5cm",
+            "text": "Open cells let air flow through, wicking moisture and carrying heat away so you don't wake up hot.",
+            "x": 66,
+            "y": 44
+          }
+        },
+        {
+          "type": "part",
+          "settings": {
+            "title": "Zoned comfort layer",
+            "label": "Pressure relief",
+            "text": "Gives a little more under your shoulders and holds firm under your hips, so your spine stays in line.",
+            "x": 44,
+            "y": 53
+          }
+        },
+        {
+          "type": "part",
+          "settings": {
+            "title": "Pocket springs",
+            "label": "Up to 5000",
+            "text": "Every spring is wrapped and moves on its own, so you barely feel your partner turn over.",
+            "x": 62,
+            "y": 76
+          }
+        },
+        {
+          "type": "part",
+          "settings": {
+            "title": "Support walls",
+            "label": "Full width",
+            "text": "High-density walls around the springs let you sleep, or sit, right up to the edge.",
+            "x": 15,
+            "y": 63
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "figure": "CertiPUR",
+            "text": "certified foams throughout"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "figure": "25cm",
+            "text": "deep, across the whole range"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "figure": "Natural Lux",
+            "text": "uses Hampshire wool instead of foam"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

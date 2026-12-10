@@ -187,7 +187,89 @@
         }
       },
       "block_order": ["side", "back", "hot", "value", "luxe"]
+    },
+    "inside": {
+      "type": "rf-inside",
+      "settings": {
+        "heading": "Look inside.",
+        "text": "Every REM-Fit hybrid is built from the same five parts. Tap a number to see what each one does.",
+        "tag": "3000 Supreme cutaway"
+      },
+      "blocks": {
+        "cover": {
+          "type": "part",
+          "settings": {
+            "title": "Breathable cover",
+            "label": "Removable",
+            "text": "A soft knitted cover that lets air through and comes off for cleaning.",
+            "x": 30,
+            "y": 27
+          }
+        },
+        "foam": {
+          "type": "part",
+          "settings": {
+            "title": "Open-cell memory foam",
+            "label": "5cm",
+            "text": "Open cells let air flow through, wicking moisture and carrying heat away so you don't wake up hot.",
+            "x": 66,
+            "y": 44
+          }
+        },
+        "zoned": {
+          "type": "part",
+          "settings": {
+            "title": "Zoned comfort layer",
+            "label": "Pressure relief",
+            "text": "Gives a little more under your shoulders and holds firm under your hips, so your spine stays in line.",
+            "x": 44,
+            "y": 53
+          }
+        },
+        "springs": {
+          "type": "part",
+          "settings": {
+            "title": "Pocket springs",
+            "label": "Up to 5000",
+            "text": "Every spring is wrapped and moves on its own, so you barely feel your partner turn over.",
+            "x": 62,
+            "y": 76
+          }
+        },
+        "walls": {
+          "type": "part",
+          "settings": {
+            "title": "Support walls",
+            "label": "Full width",
+            "text": "High-density walls around the springs let you sleep, or sit, right up to the edge.",
+            "x": 15,
+            "y": 63
+          }
+        },
+        "certipur": {
+          "type": "fact",
+          "settings": {
+            "figure": "CertiPUR",
+            "text": "certified foams throughout"
+          }
+        },
+        "depth": {
+          "type": "fact",
+          "settings": {
+            "figure": "25cm",
+            "text": "deep, across the whole range"
+          }
+        },
+        "wool": {
+          "type": "fact",
+          "settings": {
+            "figure": "Natural Lux",
+            "text": "uses Hampshire wool instead of foam"
+          }
+        }
+      },
+      "block_order": ["cover", "foam", "zoned", "springs", "walls", "certipur", "depth", "wool"]
     }
   },
-  "order": ["hero", "awards", "range"]
+  "order": ["hero", "awards", "range", "inside"]
 }
