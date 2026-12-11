@@ -15,9 +15,12 @@
 
 .rf-awards__tile {
   position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  padding: 20px; border-radius: var(--rf-r-md); overflow: hidden;
+  padding: 20px; border-radius: var(--rf-r-md);
   transition: transform .25s var(--rf-ease);
 }
+/* Keeps the hover area still while a linked tile lifts 3px, so its edge doesn't flicker (rf-base.css, Buttons).
+   That's why the tile doesn't clip its content: the big tile's photo layer clips itself. */
+a.rf-awards__tile::after { content: ''; position: absolute; inset: -4px; border-radius: inherit; }
 .rf-awards__fig { display: flex; align-items: baseline; gap: 6px; line-height: .85; white-space: nowrap; }
 .rf-awards__fig b { font-size: 48px; font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .rf-awards__fig span { font-size: 14px; line-height: 1.1; font-weight: 900; }
@@ -47,7 +50,7 @@
   isolation: isolate; justify-content: flex-end; min-height: 420px;
   background: var(--rf-purple-deep); color: var(--rf-white);
 }
-.rf-awards__media { position: absolute; inset: 0; z-index: -1; }
+.rf-awards__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
 .rf-awards__media::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 70%;
   background: linear-gradient(to top, rgba(43, 22, 64, .92), rgba(43, 22, 64, 0));

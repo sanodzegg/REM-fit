@@ -50,6 +50,9 @@
   transition: transform var(--rf-fast), text-decoration-color var(--rf-fast);
 }
 .rf-ab__link:hover { transform: translateY(-1px); text-decoration-color: currentColor; }
+/* Keeps the hover area still while the link and arrows lift, so their edges don't flicker (rf-base.css, Buttons) */
+.rf-ab__link { position: relative; }
+.rf-ab__link::after, .rf-ab__arrow::after { content: ""; position: absolute; inset: -2px; }
 .rf-ab__link:active { transform: translateY(1px); }
 
 /* Arrows: 36px circle as in the canvas. The hit area is 44px wide and the full 40px bar tall

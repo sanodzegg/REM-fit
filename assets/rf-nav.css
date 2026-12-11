@@ -68,6 +68,9 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   transition: background-color var(--rf-fast), transform var(--rf-fast);
 }
 .rf-nav__quiz:hover { background: var(--rf-orange-hover); transform: translateY(-1px); }
+/* Keeps the hover area still while the pill lifts, so its edge doesn't flicker (rf-base.css, Buttons) */
+.rf-nav__quiz { position: relative; }
+.rf-nav__quiz::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; }
 .rf-nav__quiz:active { transform: translateY(1px); }
 .rf-nav__quiz-t { display: flex; flex-direction: column; line-height: 1.1; }
 .rf-nav__quiz-t b { font-size: 15px; font-weight: 900; }
@@ -211,11 +214,12 @@ html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
   border-radius: 20px; background: var(--rf-white);
   transition: transform .2s var(--rf-ease), box-shadow .2s;
 }
-/* Soft lift on hover (decided 6 Dec: the earlier 16/32px shadow at 16% read too big and dark). */
-.rf-mm__card:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(63, 33, 85, .08); }
+/* Soft lift on hover (decided 6 Dec: the earlier 16/32px shadow at 16% read too big and dark). The hover is on the
+   cell, which doesn't move, so a pointer near the card's bottom edge doesn't flicker as the card lifts away. */
+.rf-mm__cell:hover > .rf-mm__card { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(63, 33, 85, .08); }
 .rf-mm__card-img { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--rf-white); }
 .rf-mm__card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--rf-ease); }
-.rf-mm__card:hover .rf-mm__card-img img { transform: scale(1.05); }
+.rf-mm__cell:hover > .rf-mm__card .rf-mm__card-img img { transform: scale(1.05); }
 .rf-mm__card-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 14px 16px 16px; }
 .rf-mm__name { font-size: 16px; line-height: 1.25; font-weight: 900; color: var(--rf-purple); }
 .rf-mm__t { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: var(--rf-ink-2); }
