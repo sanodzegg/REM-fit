@@ -1,18 +1,9 @@
 {%- liquid
   assign valid = 0
   assign missing = ''
-  assign t_min = 100.0
-  assign t_max = -1.0
   for p in section.settings.products limit: 4
     if p.metafields.custom.firmness.value != blank
       assign valid = valid | plus: 1
-      assign t_num = p.metafields.custom.firmness.value | times: 1.0
-      if t_num < t_min
-        assign t_min = t_num
-      endif
-      if t_num > t_max
-        assign t_max = t_num
-      endif
     else
       assign missing = missing | append: p.title | append: '|'
     endif
@@ -34,12 +25,25 @@
     assign show_pic = true
   endif
 
+  assign show_quiz = false
+  if section.settings.show_quiz and section.settings.quiz_heading != blank and section.settings.quiz_link != blank
+    assign show_quiz = true
+  endif
+
+  assign hero_class = ''
+  if show_quiz == false and show_pic == false
+    assign hero_class = ' rf-hero--solo'
+  elsif show_quiz == false
+    assign hero_class = ' rf-hero--no-quiz'
+  elsif show_pic == false
+    assign hero_class = ' rf-hero--no-pic'
+  endif
+
   assign link_label = section.settings.link_label
   assign link_url = section.settings.link_url
 
   assign chips = ''
   assign reads = ''
-  assign start_pos = 0
   assign n = 0
 -%}
 {%- for p in section.settings.products limit: 4 -%}
@@ -60,15 +64,6 @@
 
     assign t_num = t | times: 1.0
     assign t_text = t_num | round: 1 | append: '' | remove: '.0'
-    assign t_span = t_max | minus: t_min
-    if t_span > 0
-      assign pos = t_num | minus: t_min | times: 100 | divided_by: t_span | round: 2
-    else
-      assign pos = 50
-    endif
-    if on
-      assign start_pos = pos
-    endif
     if t_num < 4
       assign feel = 'Soft'
     elsif t_num < 7
@@ -93,7 +88,7 @@
     assign cta = section.settings.button_label | append: ' ' | append: short | strip
   -%}
   {%- capture chip -%}
-    <button type="button" class="rf-hero__chip" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10" data-rf-hero-chip data-index="{{ n }}" data-pos="{{ pos }}%">
+    <button type="button" class="rf-hero__chip" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10" data-rf-hero-chip data-index="{{ n }}">
       <span class="rf-hero__chip-n">{{ t_text }}</span>
       <span class="rf-hero__chip-l">{{ short | escape }}</span>
     </button>
@@ -121,103 +116,155 @@
 
 {{ 'rf-hero.css' | asset_url | stylesheet_tag }}
 
-<section class="rf rf-bg-purple rf-hero{% unless show_pic %} rf-hero--no-pic{% endunless %}" aria-labelledby="RfHeroHeading-{{ section.id }}">
-  <div class="rf-hero__copy">
-    <div class="rf-hero__head">
-      <h1 class="rf-hero__h" id="RfHeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
-      {%- if section.settings.text != blank -%}
-        <p class="rf-hero__sub">{{ section.settings.text | escape }}</p>
+<section class="rf rf-bg-purple rf-hero{{ hero_class }}" aria-labelledby="RfHeroHeading-{{ section.id }}">
+  <div class="rf-hero__bg" aria-hidden="true">
+    <span class="rf-hero__blob"></span>
+    <span class="rf-hero__shine"></span>
+    <i class="rf-hero__bit rf-hero__b1 rf-hero__bit--ring"></i>
+    <i class="rf-hero__bit rf-hero__b2 rf-hero__bit--dot"></i>
+    <i class="rf-hero__bit rf-hero__b3 rf-hero__bit--dot rf-hero__bit--wide"></i>
+    <i class="rf-hero__bit rf-hero__b4 rf-hero__bit--ring rf-hero__bit--wide"></i>
+    <i class="rf-hero__bit rf-hero__b5 rf-hero__bit--dot"></i>
+    <i class="rf-hero__bit rf-hero__b6 rf-hero__bit--ring"></i>
+    <i class="rf-hero__bit rf-hero__b7 rf-hero__bit--orange"></i>
+    <i class="rf-hero__bit rf-hero__b8 rf-hero__bit--dot rf-hero__bit--wide"></i>
+  </div>
+
+  <div class="rf-wrap rf-hero__in">
+    <div class="rf-hero__copy rf-hero__rise">
+      <div class="rf-hero__head">
+        {%- if section.settings.kicker_badge != blank or section.settings.kicker_text != blank -%}
+          <p class="rf-hero__k{% if section.settings.kicker_badge == blank %} rf-hero__k--plain{% endif %}">
+            {%- if section.settings.kicker_badge != blank %}<b>{{ section.settings.kicker_badge | escape }}</b> {% endif -%}
+            {{- section.settings.kicker_text | escape -}}
+          </p>
+        {%- endif -%}
+        <h1 class="rf-hero__h" id="RfHeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+        {%- if section.settings.text != blank -%}
+          <p class="rf-hero__sub">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if valid > 0 -%}
+        <rf-hero class="rf-hero__picker" role="group" aria-label="Choose a mattress by tension" style="--rf-hero-n: {{ valid }}"
+          {%- if section.settings.autoplay and valid > 1 %} data-autoplay="{{ section.settings.autoplay_speed }}"{% endif %}>
+          <div class="rf-hero__chips">{{ chips }}</div>
+          <div class="rf-hero__reads" aria-live="polite" data-rf-hero-reads>{{ reads }}</div>
+        </rf-hero>
+      {%- elsif request.design_mode -%}
+        <p class="rf-hero__note" role="note">Pick up to four mattresses in the sidebar to show the firmness picker.</p>
+      {%- endif -%}
+
+      {%- if request.design_mode and missing != blank -%}
+        <p class="rf-hero__note" role="note">Left out because they have no firmness set: {{ missing | split: '|' | join: ', ' | escape }}.</p>
+      {%- endif -%}
+
+      {%- if request.design_mode and section.settings.show_quiz and show_quiz == false -%}
+        <p class="rf-hero__note" role="note">The quiz card isn’t shown until it has a heading and a button link.</p>
+      {%- endif -%}
+
+      {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
+        {%- capture tp -%}
+          {%- render 'rf-trustpilot', label: section.settings.tp_label, rating: section.settings.tp_rating, count: section.settings.tp_count, suffix: 'Trustpilot reviews', width: 104, height: 18 -%}
+        {%- endcapture -%}
+        {%- if section.settings.tp_link != blank -%}
+          <a class="rf-hero__tp" href="{{ section.settings.tp_link }}">{{ tp }}</a>
+        {%- else -%}
+          <p class="rf-hero__tp">{{ tp }}</p>
+        {%- endif -%}
       {%- endif -%}
     </div>
 
-    {%- if valid > 0 -%}
-      <rf-hero class="rf-hero__panel" role="group" aria-label="Choose a mattress by tension" style="--rf-hero-pos: {{ start_pos }}%; --rf-hero-n: {{ valid }}"
-        {%- if section.settings.autoplay and valid > 1 %} data-autoplay="{{ section.settings.autoplay_speed }}"{% endif %}>
-        <div class="rf-hero__gauge" aria-hidden="true" data-rf-hero-gauge>
-          <div class="rf-hero__track" data-rf-hero-track><div class="rf-hero__fill"></div><div class="rf-hero__knob"></div></div>
-          <div class="rf-hero__ends"><span>Softer</span><span>Firmer</span></div>
-        </div>
-        <div class="rf-hero__chips">{{ chips }}</div>
-        <div class="rf-hero__reads" aria-live="polite" data-rf-hero-reads>{{ reads }}</div>
-      </rf-hero>
-    {%- elsif request.design_mode -%}
-      <p class="rf-hero__note" role="note">Pick up to four mattresses in the sidebar to show the firmness picker.</p>
-    {%- endif -%}
+    {%- if show_quiz or show_pic -%}
+      <div class="rf-hero__side">
+        {%- if show_quiz -%}
+          {%- assign quiz_tags = section.settings.quiz_tags | split: ',' -%}
+          <div class="rf-hero__quiz rf-hero__rise rf-hero__rise--2">
+            {%- if section.settings.quiz_kicker != blank or section.settings.quiz_badge != blank -%}
+              <p class="rf-hero__qk">
+                {{- section.settings.quiz_kicker | escape -}}
+                {%- if section.settings.quiz_badge != blank %} <span>{{ section.settings.quiz_badge | escape }}</span>{% endif -%}
+              </p>
+            {%- endif -%}
+            <h2 class="rf-hero__qh">{{ section.settings.quiz_heading | escape }}</h2>
+            {%- if section.settings.quiz_text != blank -%}
+              <p class="rf-hero__qp">{{ section.settings.quiz_text | escape }}</p>
+            {%- endif -%}
+            <a class="rf-btn rf-hero__qbtn" href="{{ section.settings.quiz_link }}">
+              {{- section.settings.quiz_button | default: 'Find my mattress' | escape -}}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            {%- if section.settings.quiz_tags != blank -%}
+              <div class="rf-hero__tags" aria-hidden="true">
+                {%- for tag in quiz_tags limit: 3 -%}
+                  {%- assign tag = tag | strip -%}
+                  {%- if tag == blank -%}{%- continue -%}{%- endif -%}
+                  <span class="rf-hero__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ tag | escape }}</span>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
 
-    {%- if request.design_mode and missing != blank -%}
-      <p class="rf-hero__note" role="note">Left out because they have no firmness set: {{ missing | split: '|' | join: ', ' | escape }}.</p>
-    {%- endif -%}
+        {%- if show_pic -%}
+          <rf-hero-slides class="rf-hero__pic rf-hero__rise rf-hero__rise--3{% if photos > 1 %} rf-hero__pic--multi{% endif %}"
+            {%- if photos > 1 %} role="region" aria-roledescription="carousel" aria-label="Photos"
+              {%- if section.settings.slide_autoplay %} data-autoplay="{{ section.settings.slide_speed }}"{% endif -%}
+            {%- endif %}>
+            <div class="rf-hero__reel" data-rf-hero-reel>
+              {%- assign i = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- assign image = block.settings.image -%}
+                {%- if image == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+                {%- assign i = i | plus: 1 -%}
+                <figure class="rf-hero__slide"
+                  {%- if photos > 1 %} role="group" aria-roledescription="slide" aria-label="{{ i }} of {{ photos }}"{% endif %} {{ block.shopify_attributes }}>
+                  {%- if image != blank -%}
+                    {%- liquid
+                      assign focal = 'object-position: ' | append: image.presentation.focal_point
+                      if i == 1
+                        assign load = 'eager'
+                      else
+                        assign load = 'lazy'
+                      endif
+                    -%}
+                    {{ image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1000, 1200, 1500', sizes: '(min-width: 1440px) 580px, (min-width: 1100px) 40vw, (min-width: 700px) 42vw, calc(100vw - 32px)', loading: load, class: 'rf-hero__photo', style: focal, alt: image.alt }}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}
+                  {%- endif -%}
+                  {%- if block.settings.caption != blank -%}
+                    <figcaption>{{ block.settings.caption | escape }}</figcaption>
+                  {%- endif -%}
+                </figure>
+              {%- else -%}
+                <figure class="rf-hero__slide">{{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}</figure>
+              {%- endfor -%}
+            </div>
 
-    {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
-      {%- capture tp -%}
-        {%- render 'rf-trustpilot', label: section.settings.tp_label, rating: section.settings.tp_rating, count: section.settings.tp_count, suffix: 'Trustpilot reviews', width: 104, height: 18 -%}
-      {%- endcapture -%}
-      {%- if section.settings.tp_link != blank -%}
-        <a class="rf-hero__tp" href="{{ section.settings.tp_link }}">{{ tp }}</a>
-      {%- else -%}
-        <p class="rf-hero__tp">{{ tp }}</p>
-      {%- endif -%}
+            {%- if photos > 1 -%}
+              <div class="rf-hero__pager">
+                {%- for n in (1..photos) -%}
+                  <button type="button" class="rf-hero__dot" aria-label="Show photo {{ n }} of {{ photos }}" data-rf-hero-dot{% if forloop.first %} aria-current="true"{% endif %}></button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.awards != blank -%}
+              <div class="rf-hero__awards">
+                {%- for award in section.settings.awards limit: 3 -%}
+                  {%- assign badge = award.badge.value -%}
+                  {%- if badge != blank -%}
+                    {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+                    {{ badge | image_url: height: 150 | image_tag: height: 50, loading: 'eager', alt: award_alt, class: 'rf-hero__award' }}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </rf-hero-slides>
+        {%- endif -%}
+      </div>
     {%- endif -%}
   </div>
-
-  {%- if show_pic -%}
-    <rf-hero-slides class="rf-hero__pic{% if photos > 1 %} rf-hero__pic--multi{% endif %}"
-      {%- if photos > 1 %} role="region" aria-roledescription="carousel" aria-label="Photos"
-        {%- if section.settings.slide_autoplay %} data-autoplay="{{ section.settings.slide_speed }}"{% endif -%}
-      {%- endif %}>
-      <div class="rf-hero__reel" data-rf-hero-reel>
-        {%- assign i = 0 -%}
-        {%- for block in section.blocks -%}
-          {%- assign image = block.settings.image -%}
-          {%- if image == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
-          {%- assign i = i | plus: 1 -%}
-          <figure class="rf-hero__slide"
-            {%- if photos > 1 %} role="group" aria-roledescription="slide" aria-label="{{ i }} of {{ photos }}"{% endif %} {{ block.shopify_attributes }}>
-            {%- if image != blank -%}
-              {%- liquid
-                assign focal = 'object-position: ' | append: image.presentation.focal_point
-                if i == 1
-                  assign load = 'eager'
-                  assign priority = 'high'
-                else
-                  assign load = 'lazy'
-                  assign priority = 'auto'
-                endif
-              -%}
-              {{ image | image_url: width: 2400 | image_tag: widths: '600, 800, 1000, 1200, 1500, 1800, 2400', sizes: '(min-width: 1100px) 50vw, 100vw', loading: load, fetchpriority: priority, class: 'rf-hero__photo', style: focal, alt: image.alt }}
-            {%- else -%}
-              {{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}
-            {%- endif -%}
-            {%- if block.settings.caption != blank -%}
-              <figcaption>{{ block.settings.caption | escape }}</figcaption>
-            {%- endif -%}
-          </figure>
-        {%- else -%}
-          <figure class="rf-hero__slide">{{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}</figure>
-        {%- endfor -%}
-      </div>
-
-      {%- if photos > 1 -%}
-        <div class="rf-hero__pager">
-          {%- for n in (1..photos) -%}
-            <button type="button" class="rf-hero__dot" aria-label="Show photo {{ n }} of {{ photos }}" data-rf-hero-dot{% if forloop.first %} aria-current="true"{% endif %}></button>
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-
-      {%- if section.settings.awards != blank -%}
-        <div class="rf-hero__awards">
-          {%- for award in section.settings.awards limit: 3 -%}
-            {%- assign badge = award.badge.value -%}
-            {%- if badge != blank -%}
-              {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
-              {{ badge | image_url: height: 156 | image_tag: height: 52, loading: 'eager', alt: award_alt, class: 'rf-hero__award' }}
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-    </rf-hero-slides>
-  {%- endif -%}
 </section>
 
 {%- if valid > 1 or photos > 1 -%}
@@ -233,6 +280,19 @@
     "templates": ["index"]
   },
   "settings": [
+    {
+      "type": "text",
+      "id": "kicker_badge",
+      "label": "Highlight badge",
+      "default": "8 years",
+      "info": "Shown above the heading, before the highlight text."
+    },
+    {
+      "type": "text",
+      "id": "kicker_text",
+      "label": "Highlight text",
+      "default": "Good Housekeeping approved"
+    },
     {
       "type": "text",
       "id": "heading",
@@ -347,6 +407,65 @@
       "id": "tp_link",
       "label": "Trustpilot link",
       "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "header",
+      "content": "Quiz card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quiz",
+      "label": "Show the quiz card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quiz_kicker",
+      "label": "Small heading",
+      "default": "Not sure which one?",
+      "visible_if": "{{ section.settings.show_quiz }}"
+    },
+    {
+      "type": "text",
+      "id": "quiz_badge",
+      "label": "Offer",
+      "default": "10% off",
+      "visible_if": "{{ section.settings.show_quiz }}"
+    },
+    {
+      "type": "text",
+      "id": "quiz_heading",
+      "label": "Heading",
+      "default": "Get matched in about a minute.",
+      "visible_if": "{{ section.settings.show_quiz }}"
+    },
+    {
+      "type": "text",
+      "id": "quiz_text",
+      "label": "Text",
+      "default": "7 quick questions about how you sleep. Your match comes with 10% off.",
+      "visible_if": "{{ section.settings.show_quiz }}"
+    },
+    {
+      "type": "text",
+      "id": "quiz_button",
+      "label": "Button text",
+      "default": "Find my mattress",
+      "visible_if": "{{ section.settings.show_quiz }}"
+    },
+    {
+      "type": "url",
+      "id": "quiz_link",
+      "label": "Button link",
+      "visible_if": "{{ section.settings.show_quiz }}"
+    },
+    {
+      "type": "text",
+      "id": "quiz_tags",
+      "label": "Example answers",
+      "default": "Side sleeper, Medium-firm, King size",
+      "info": "Up to 3, separated by commas.",
+      "visible_if": "{{ section.settings.show_quiz }}"
     },
     {
       "type": "header",

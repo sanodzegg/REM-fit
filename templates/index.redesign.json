@@ -24,6 +24,8 @@
         "tp_rating": 4.2,
         "tp_count": "2,914+",
         "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
+        "show_quiz": true,
+        "quiz_link": "https://form.typeform.com/to/ABP9gLq0",
         "slide_autoplay": true,
         "slide_speed": 6
       },

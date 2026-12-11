@@ -1,7 +1,6 @@
 /* Redesign hero (sections/rf-hero.liquid).
-   rf-hero, the firmness picker: tapping a chip or dragging along the gauge picks a mattress. Its chip is marked
-   pressed, its details show and the gauge moves (rf-hero.css animates it from --rf-hero-pos). With data-autoplay
-   it moves to the next mattress every few seconds until the visitor interacts.
+   rf-hero, the firmness picker: tapping a chip picks a mattress, marks its chip pressed and shows its details.
+   With data-autoplay it moves to the next mattress every few seconds until the visitor interacts.
    rf-hero-slides, the photo slider: swiping scrolls the photos (CSS scroll snap). The dots and data-autoplay
    scroll to a photo.
    Auto-advance (DESIGN.md 10) pauses while hovered or off screen, stops for good on interaction and never starts
@@ -35,9 +34,7 @@
       connectedCallback() {
         this.chips = [...this.querySelectorAll('[data-rf-hero-chip]')];
         this.reads = this.querySelector('[data-rf-hero-reads]');
-        this.track = this.querySelector('[data-rf-hero-track]');
         this.current = this.chips.find((c) => c.getAttribute('aria-pressed') === 'true') || this.chips[0];
-        const gauge = this.querySelector('[data-rf-hero-gauge]');
 
         this.addEventListener('click', (e) => {
           const chip = e.target.closest('[data-rf-hero-chip]');
@@ -47,27 +44,6 @@
         this.addEventListener('focusin', () => this.stop());
         // iOS only shows :active (the chip's pressed state) when a touchstart listener exists.
         this.addEventListener('touchstart', () => {}, { passive: true });
-
-        // Drag: the knob follows the pointer and the nearest mattress is picked as it passes. On release the
-        // knob settles on that mattress.
-        gauge.addEventListener('pointerdown', (e) => {
-          if (!e.isPrimary || e.button > 0) return;
-          this.stop();
-          this.dragging = true;
-          gauge.setPointerCapture(e.pointerId); // keeps the moves coming when the pointer leaves the gauge
-          this.classList.add('is-dragging');
-          this.drag(e);
-        });
-        gauge.addEventListener('pointermove', (e) => { if (this.dragging) this.drag(e); });
-        const end = () => {
-          if (!this.dragging) return;
-          this.dragging = false;
-          this.classList.remove('is-dragging');
-          this.select(this.current);
-        };
-        gauge.addEventListener('pointerup', end);
-        gauge.addEventListener('pointercancel', end);
-        gauge.addEventListener('lostpointercapture', end);
 
         this.stopAuto = autoAdvance(this, Number(this.dataset.autoplay), () => {
           this.select(this.chips[(this.chips.indexOf(this.current) + 1) % this.chips.length]);
@@ -85,23 +61,11 @@
         this.reads.setAttribute('aria-live', 'polite');
       }
 
-      drag(e) {
-        const box = this.track.getBoundingClientRect();
-        const pos = Math.min(100, Math.max(0, ((e.clientX - box.left) / box.width) * 100));
-        this.style.setProperty('--rf-hero-pos', `${pos}%`);
-        const gap = (chip) => Math.abs(parseFloat(chip.dataset.pos) - pos);
-        const nearest = this.chips.reduce((a, b) => (gap(b) < gap(a) ? b : a));
-        // Switch only once the pointer is clearly past the halfway point (2.5% of the track), so a pointer resting
-        // there doesn't flick between two mattresses.
-        if (nearest !== this.current && gap(this.current) - gap(nearest) > 5) this.select(nearest, false);
-      }
-
-      select(chip, moveGauge = true) {
+      select(chip) {
         this.current = chip;
         const index = chip.dataset.index;
         this.chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
         this.querySelectorAll('[data-rf-hero-read]').forEach((r) => { r.hidden = r.dataset.index !== index; });
-        if (moveGauge) this.style.setProperty('--rf-hero-pos', chip.dataset.pos);
       }
     });
   }
