@@ -1,0 +1,220 @@
+{%- liquid
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign total = reviews.size
+-%}
+
+{{ 'rf-reviews.css' | asset_url | stylesheet_tag }}
+
+<section class="rf rf-bg-lav rf-section rf-reviews" aria-labelledby="RfReviewsHeading-{{ section.id }}">
+  <rf-reviews class="rf-wrap rf-reviews__in">
+    <div class="rf-reviews__copy">
+      <h2 class="rf-h2 rf-reviews__h" id="RfReviewsHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="rf-lead">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
+        {%- capture tp -%}
+          {%- render 'rf-trustpilot', label: section.settings.tp_label, rating: section.settings.tp_rating, count: section.settings.tp_count, suffix: 'Trustpilot reviews', width: 104, height: 18 -%}
+        {%- endcapture -%}
+        {%- if section.settings.tp_link != blank -%}
+          <a class="rf-reviews__tp" href="{{ section.settings.tp_link }}">{{ tp }}</a>
+        {%- else -%}
+          <p class="rf-reviews__tp">{{ tp }}</p>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if total > 1 -%}
+        <div class="rf-reviews__nav">
+          <button type="button" class="rf-icon-btn rf-icon-btn--lg" data-rf-reviews-step="-1" aria-label="Previous review">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="rf-icon-btn rf-icon-btn--lg" data-rf-reviews-step="1" aria-label="Next review">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="rf-reviews__count"><b data-rf-reviews-n>1</b> of {{ total }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if total > 0 -%}
+      <div class="rf-reviews__deck" aria-live="polite">
+        {%- for block in reviews -%}
+          {%- liquid
+            assign b = block.settings
+            assign pos = forloop.index0
+            if pos > 3
+              assign pos = 3
+            endif
+            assign name = b.name | strip
+          -%}
+          <div class="rf-reviews__card rf-reviews__card--k{{ forloop.index0 | modulo: 4 }}" data-pos="{{ pos }}" {{ block.shopify_attributes }}>
+            <figure class="rf-reviews__body"{% unless forloop.first %} hidden{% endunless %}>
+              <svg class="rf-reviews__mark" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 26V15.6C0 6.7 4.6 1.5 13.2 0l1.6 4.2C10 5.6 7.8 8.3 7.6 12.2H14V26H0Zm19.2 0V15.6C19.2 6.7 23.8 1.5 32.4 0L34 4.2c-4.8 1.4-7 4.1-7.2 8H33.2V26H19.2Z"/></svg>
+              <blockquote class="rf-reviews__quote">
+                {%- if b.quote != blank %}<p class="rf-reviews__pull">{{ b.quote | escape }}</p>{% endif -%}
+                {%- if b.text != blank %}<p class="rf-reviews__text">{{ b.text | escape }}</p>{% endif -%}
+              </blockquote>
+              {%- if name != blank -%}
+                <figcaption class="rf-reviews__by">
+                  <span class="rf-reviews__avatar" aria-hidden="true">{{ name | slice: 0 }}</span>
+                  <span><b>{{ name | escape }}</b>{% if b.title != blank %}<span class="rf-visually-hidden">, </span>{{ b.title | escape }}{% endif %}</span>
+                </figcaption>
+              {%- endif -%}
+            </figure>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="rf-reviews__note" role="note">Add Review blocks to fill the deck.</p>
+    {%- endif -%}
+  </rf-reviews>
+</section>
+
+{%- if total > 1 -%}
+  <script src="{{ 'rf-reviews.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "tag": "div",
+  "class": "rf-reviews-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sleepers say it best."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Over 100,000 people sleep on a REM-Fit. Flick through what a few of them wrote on Trustpilot."
+    },
+    {
+      "type": "header",
+      "content": "Trustpilot line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trustpilot",
+      "label": "Show the Trustpilot line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tp_label",
+      "label": "Score word",
+      "default": "Excellent",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "range",
+      "id": "tp_rating",
+      "label": "Rating",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 4.2,
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "text",
+      "id": "tp_count",
+      "label": "Number of reviews",
+      "default": "2,914+",
+      "info": "Copy the current score and count from Trustpilot.",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    },
+    {
+      "type": "url",
+      "id": "tp_link",
+      "label": "Trustpilot link",
+      "visible_if": "{{ section.settings.show_trustpilot }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "Big quote",
+          "info": "One line from the review, shown large."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Customer"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Line under the name",
+          "info": "For example the review's title on Trustpilot."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Reviews",
+      "settings": {
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
+      },
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "I have not had a crisis since using this mattress.",
+            "text": "I bought the ortho 500 mattress after suffering several chronic herniated discs. I have not had a crisis since using this mattress. 10/10 would recommend to anyone.",
+            "name": "Charlotte",
+            "title": "Ortho 500 mattress did wonders for my herniated discs"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "I am a terrible insomniac and this mattress … has genuinely improved the amount of sleep I get.",
+            "text": "I ordered the wrong size mattress and they sorted it before delivery and were fantastic. … I am a terrible insomniac and this mattress has genuinely improved the amount of sleep I get and most definitely the quality of that sleep.",
+            "name": "Kirsty B.",
+            "title": "Heaven"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "This is possibly the best customer service I have received in years.",
+            "text": "This is possibly the best customer service I have received in years. From start to finish the experience was great. Real people, fast answers to questions, multiple solution options.",
+            "name": "Neil M.",
+            "title": "This is possibly the best customer service"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "The mattress feels like a supportive cloud.",
+            "text": "They're comfortable and comforting, the mattress feels like a supportive cloud and the pillows have stopped me having constant neck pains.",
+            "name": "Chris",
+            "title": "400 mattress and 500 cool gel pillows"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

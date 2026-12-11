@@ -95,6 +95,10 @@ body.rf { margin: 0; }
 }
 
 /* ---------- Buttons and links (DESIGN.md 6) ---------- */
+/* The hover lift moves a button off a pointer resting on its edge, which drops the hover, drops the button back
+   under the pointer and flickers. This 2px ring keeps the hover area still. */
+.rf-btn, .rf-icon-btn, .rf-link { position: relative; }
+.rf-btn::after, .rf-icon-btn::after, .rf-link::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; }
 .rf-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 52px; padding: 0 24px; border-radius: var(--rf-r-pill);

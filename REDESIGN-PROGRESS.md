@@ -33,7 +33,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 3 | Awards and promises | Built, 10 Dec | `rf-awards`, in `index.redesign.json` after the hero. Checked at 390, 768 and 1440. Award badges and the BHF logo still to pick in the editor (open items 22 and 23) |
 | 4 | Shop the range (shop by sleeper) | Built, 10 Dec | `rf-range`, in `index.redesign.json` after the awards with the five hybrids. Checked at 390, 768 and 1440. Best value photo still to pick (open item 25) |
 | 5 | What's inside | Built, 11 Dec | `rf-inside`, in `index.redesign.json` after shop the range with the canvas parts and facts. Checked at 390, 768, 1100, 1280 and 1440. Sharper cutaway photo still to upload (open item 28) |
-| 6 | Reviews | Waiting for prompt | |
+| 6 | Reviews | Built, 11 Dec | `rf-reviews`, in `index.redesign.json` after what's inside with the canvas's four reviews. Checked at 390, 768 and 1440. Review picks and the 100,000 claim still to confirm (open items 30 and 31) |
 | 7 | Complete the bed | Waiting for prompt | |
 | 8 | Sleep, researched | Waiting for prompt | |
 | 9 | Footer with SEO text | Waiting for prompt | |
@@ -48,7 +48,7 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | File | What it does |
 |---|---|
 | [layout/redesign.liquid](layout/redesign.liquid) | Clean layout: Nunito, tokens, `rf-base.css`, tracking copied from `theme.liquid`, then the header group, `content_for_layout` and the footer group. No Booster CSS, `booster.js` or jQuery. |
-| [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. Holds the hero, the awards and promises, and shop the range. |
+| [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. Holds the hero, the awards and promises, shop the range, what's inside and the reviews. |
 | [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Holds the announcement bar (four default messages) and the nav (five Mega menu blocks seeded from the canvas). |
 | [sections/rf-announcement-bar.liquid](sections/rf-announcement-bar.liquid) | Announcement bar (topbar). Class prefix `rf-ab`. Loads its own CSS and JS. |
 | [assets/rf-announcement-bar.css](assets/rf-announcement-bar.css) / [.js](assets/rf-announcement-bar.js) | Topbar styles, and the `<rf-announcement-bar>` custom element that runs the rotation. |
@@ -63,7 +63,9 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [assets/rf-range.css](assets/rf-range.css) / [.js](assets/rf-range.js) | Shop the range styles, and the `<rf-range>` custom element (tabs, arrow keys, cards, auto-advance, editor block selection). |
 | [sections/rf-inside.liquid](sections/rf-inside.liquid) | What's inside, "Look inside": cutaway photo with numbered pins, part card and fact strip. Class prefix `rf-inside`. |
 | [assets/rf-inside.css](assets/rf-inside.css) / [.js](assets/rf-inside.js) | What's inside styles, and the `<rf-inside>` custom element (pins, part list, arrows, editor block selection). |
-| [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer and the hero. |
+| [sections/rf-reviews.liquid](sections/rf-reviews.liquid) | Reviews, "Sleepers say it best": copy, Trustpilot line and arrows beside a deck of review cards. Class prefix `rf-reviews`. |
+| [assets/rf-reviews.css](assets/rf-reviews.css) / [.js](assets/rf-reviews.js) | Reviews styles, and the `<rf-reviews>` custom element (arrows, counter, editor block selection). |
+| [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer, the hero and the reviews. |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
 
@@ -88,6 +90,7 @@ Checked on the development theme on 2 December: Rebuy Smart Cart, Gorgias, Klavi
 - Layout: `.rf-wrap` (container and gutters), `.rf-section` (vertical padding), `.rf-rail` (sideways scroller under 1100px).
 - Section header: `.rf-head`, `.rf-h2`, `.rf-lead`, `.rf-hl` (highlighted phrase), `.rf-eyebrow`.
 - Buttons and links: `.rf-btn` with `--primary` (on light), `--light` (on purple) or `--orange`. Also `.rf-icon-btn` (and `--lg`), `.rf-link`, `.rf-arrow-link`.
+- `.rf-btn`, `.rf-icon-btn` and `.rf-link` lift 1px on hover. Each has an invisible 2px ring (`::after`) so a pointer resting on its edge stays over it. Without the ring the hover drops, the button moves back under the pointer and the colour flickers. Anything new that lifts on hover needs the same.
 - The highlighted phrase in headings uses `--rf-orange-text` on light backgrounds rather than `--rf-orange`, following the DESIGN.md 12 contrast rule.
 
 ### Customisation (what the client can change)
@@ -110,6 +113,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Hero | Heading and text. Up to 4 mattresses (product picker, softest to firmest) and which starts selected. Button text before the mattress name ("Shop the"). Monthly price on or off. Link text and link ("Compare all"). Auto-advance through the mattresses on or off, and seconds per mattress (3 to 10). Trustpilot line: on or off, score word, rating, review count, link. Photos as Photo blocks (up to 6), each with a focal point and caption; two or more slide. Auto-slide on or off, and seconds per photo (3 to 10). Up to 3 award badges picked from the store's Award entries. |
 | Awards and promises | Heading and text. Big tile: photo (with focal point), partner logo, big number and the word after it, title, text, link text and link. Up to 4 tiles as blocks: Promise (big number, word after it, title, text, link text, link) and one Award badges block (up to 4 badges picked from the store's Award entries, title, link text, link). Promise colours follow their order (orange, lavender, purple); the badges tile is always lavender. |
 | What's inside | Heading and text, cutaway photo (else the built-in one) and its label. Part blocks: name, label, text, and the pin's place on the photo (across and down, in %). Fact blocks: bold text and text. |
+| Reviews | Heading and text. Trustpilot line: on or off, score word, rating, review count, link. Up to 8 Review blocks: big quote, review, name and the line under the name. Card colours follow their order (orange, white, purple, peach). |
 | Shop the range | Heading and text. Button text, monthly price on or off, heading over the other mattresses, compare link text and URL. Auto-advance through the tabs on or off, and seconds per tab (3 to 10). Up to 6 Sleeper blocks, one per tab: tab name, mattress (product picker), photo (else the product's main image), award line, three reasons, tile tag. Name, price, monthly price and firmness come from the product. |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
@@ -245,6 +249,21 @@ Where the content comes from:
 - **Photo:** the canvas cutaway is a retouched crop of the 3000 Supreme's `3000SupremePocketSpringscopy` product image (the "3000 Pocket Springs" callout painted out). It comes from Files only, picked in the section; until one is picked the frame shows a grey placeholder at the canvas photo's shape (1070 x 570), so the pins still sit where they will (open item 28).
 - Copy, pin places and facts are the canvas's, in the template and the editor preset.
 
+**Reviews.** Built from DESIGN.md 7 ("Review deck", "Trustpilot line") and the canvas board "Reviews, Card deck" (`ReviewsDeck.dc.html`, `reviews.css`; the Homepage board has the same markup and reviews), on the 11 Dec prompt. Structure and styling follow what's inside.
+
+Layout:
+- Lavender, after the white what's inside and before the purple complete the bed. Feature H2 size (38 / 52 / 68px). Padding 56 / 80 / 120px, the one section with 120 on desktop (DESIGN.md 4).
+- Phones and tablets: heading, text, Trustpilot line and the arrows with "1 of 4", then the deck. Desktop: copy 5fr, deck 7fr, gap 72px, centred.
+- **One deck height.** Every card sits in the same grid cell, so the deck keeps the tallest card's height and nothing below moves when the card changes (387px on phones, 380 at 768, 460 at 1440 with the canvas reviews). The name sits at the bottom of each card.
+- The front card is straight; the next two peek out behind it, rotated (3 and -3.5deg on phones, 4 and -5 from 700px); the rest wait hidden at the back. The arrows bring the next or previous card to the front (.6s) and wrap round. Only the front card's text is visible, so the deck's polite live region reads the new review. On touch screens a sideways swipe on the deck does the same (left for the next card, more than 40px and more sideways than down); up and down still scroll the page. No auto-advance; the canvas has none.
+- Card colours follow the block order: orange, white, purple, peach-soft, then round again.
+- Theme editor: picking a Review block brings its card to the front.
+
+Deliberate readings of DESIGN.md and the canvas:
+- **Body text on the cards uses each surface's body colour** (ink-strong on orange, ink-2 on white and peach, lav-text on purple) instead of the canvas's 85% opacity.
+- **Trustpilot line** is the hero's ("Excellent" then "4.2 out of 5 from 2,914+ Trustpilot reviews", linking to Trustpilot). The canvas says "Excellent, 4.2 out of 5 from 2,745+ reviews".
+- **The big quote and the review both sit in the `blockquote`**, and the name is the `figcaption`, so screen readers hear it as one quoted review.
+
 ### Nav data setup
 
 **Menus** (Online Store, Navigation, Add menu). The menu name sets the handle the section uses, so use these names exactly.
@@ -313,6 +332,8 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 27 | **Photo alt text in Files.** `4000OrthoEliteLifestyle.jpg` says "tension badge, firm orthopaedic tension 9 out of 10" and `5000LuxEliteLifestyle.jpg` says "Good Housekeeping Approved 2026"; neither describes the photo. Shop the range reads them to screen readers. Fix them in Content, Files, for example "A couple laughing on a REM-Fit 4000 Ortho Elite". | Giorgi | Open |
 | 28 | **What's inside photo.** Upload a sharper retouched cutaway (about 2000px wide, same crop as the canvas cutaway, 1070 x 570, no callout) to Files, pick it in What's inside, and check the pins still sit on their parts. Give it alt text in Files. | Giorgi | Open |
 | 29 | **What's inside copy.** The parts, labels and facts are the canvas's. Confirm the claims: "every hybrid is built from the same five parts" (the Natural Lux uses wool instead of foam), the zoned comfort layer, "up to 5000" springs, CertiPUR foams throughout and 25cm deep across the whole range. | Laurie | Open |
+| 30 | **Which reviews.** The four reviews are the canvas's, real Trustpilot reviews, but they name old products (Ortho 500, 400, 600 Lux Elite). Pick reviews of current mattresses if wanted, and check we may quote them with first names. Swap them in the theme editor (Reviews, Review blocks). | Laurie | Open |
+| 31 | **"Over 100,000 people sleep on a REM-Fit".** The reviews text is the canvas's. Confirm the figure. | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -361,3 +382,5 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **11 Dec 2026.** Shop the range, user's follow-up: the rest of the range is now the canvas photo tiles (option D, as on the Homepage board) with a "Compare all five" link to `/pages/compare-mattresses`, and the "Our pick for:" line and its setting are gone. The block's card text is now the tile tag ("For side sleepers" and so on). Checked at 390, 768 and 1440: tiles at canvas sizes, every tab still one height, tile clicks pick the mattress, no overflow. Theme check clean. Not changed: the Homepage board now shows a three-stat spec row instead of the tension slider; that waits for a prompt.
 - **11 Dec 2026, later.** Built What's inside (`rf-inside`, user's prompt) from the canvas cutaway board and put it in `index.redesign.json` after shop the range, with the canvas parts, pin places and facts. The canvas photo ships as a theme asset until a sharper one is in Files. Pins sit in % of the photo, so they stay on their parts; on desktop the photo crops at most a sixth, and the part list shows from 1440 so the photo never letterboxes. Checked at 390, 768, 1100, 1280 and 1440: pins, list, arrows (wrap), dots, one card height, reduced motion, no overflow. Theme check clean for the new files. New open items 28 and 29.
 - **11 Dec 2026, evening.** What's inside: the cutaway photo is no longer a theme asset; it's picked from Files in the section, with a placeholder until then. Switching parts now fades every part of the change together (tab, its number, pin ring, card text, dots) over .25s, where before the number and text switched instantly next to a .15s background fade, which read as a snap or flicker.
+- **11 Dec 2026, night.** Built Reviews (`rf-reviews`, user's prompt: the canvas card deck) and put it in `index.redesign.json` after what's inside, with the canvas's four reviews (Charlotte, Kirsty B., Neil M., Chris) as Review blocks and the hero's Trustpilot line. Checked on local theme dev at 390, 768 and 1440: canvas sizes, arrows wrap and the counter follows, the deck keeps one height on every card, no sideways scroll. Theme check clean for the new files. New open items 30 and 31.
+- **11 Dec 2026, night, later.** Reviews, user's follow-up: swipe on touch screens. Fixed the arrows flickering when hovered from below or the sides. The 1px hover lift moved the button off a pointer resting on its lower edge (all 17 test points along it lost hover), so hover dropped and came back on and off. `.rf-btn`, `.rf-icon-btn` and `.rf-link` in `rf-base.css` now have a 2px invisible ring that keeps the hover area still (17 of 17 stay hovered), which also fixes the hero, shop the range and mega menu promo buttons. The same pattern still lifts the awards tiles (3px), mega menu cards (4px), the nav quiz pill and the topbar arrows.

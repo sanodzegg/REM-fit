@@ -269,7 +269,58 @@
         }
       },
       "block_order": ["cover", "foam", "zoned", "springs", "walls", "certipur", "depth", "wool"]
+    },
+    "reviews": {
+      "type": "rf-reviews",
+      "settings": {
+        "heading": "Sleepers say it best.",
+        "text": "Over 100,000 people sleep on a REM-Fit. Flick through what a few of them wrote on Trustpilot.",
+        "show_trustpilot": true,
+        "tp_label": "Excellent",
+        "tp_rating": 4.2,
+        "tp_count": "2,914+",
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
+      },
+      "blocks": {
+        "charlotte": {
+          "type": "review",
+          "settings": {
+            "quote": "I have not had a crisis since using this mattress.",
+            "text": "I bought the ortho 500 mattress after suffering several chronic herniated discs. I have not had a crisis since using this mattress. 10/10 would recommend to anyone.",
+            "name": "Charlotte",
+            "title": "Ortho 500 mattress did wonders for my herniated discs"
+          }
+        },
+        "kirsty": {
+          "type": "review",
+          "settings": {
+            "quote": "I am a terrible insomniac and this mattress … has genuinely improved the amount of sleep I get.",
+            "text": "I ordered the wrong size mattress and they sorted it before delivery and were fantastic. … I am a terrible insomniac and this mattress has genuinely improved the amount of sleep I get and most definitely the quality of that sleep.",
+            "name": "Kirsty B.",
+            "title": "Heaven"
+          }
+        },
+        "neil": {
+          "type": "review",
+          "settings": {
+            "quote": "This is possibly the best customer service I have received in years.",
+            "text": "This is possibly the best customer service I have received in years. From start to finish the experience was great. Real people, fast answers to questions, multiple solution options.",
+            "name": "Neil M.",
+            "title": "This is possibly the best customer service"
+          }
+        },
+        "chris": {
+          "type": "review",
+          "settings": {
+            "quote": "The mattress feels like a supportive cloud.",
+            "text": "They're comfortable and comforting, the mattress feels like a supportive cloud and the pillows have stopped me having constant neck pains.",
+            "name": "Chris",
+            "title": "400 mattress and 500 cool gel pillows"
+          }
+        }
+      },
+      "block_order": ["charlotte", "kirsty", "neil", "chris"]
     }
   },
-  "order": ["hero", "awards", "range", "inside"]
+  "order": ["hero", "awards", "range", "inside", "reviews"]
 }

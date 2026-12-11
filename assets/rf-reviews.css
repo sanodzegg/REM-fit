@@ -1,0 +1,102 @@
+/* Reviews (sections/rf-reviews.liquid). DESIGN.md 7 "Review deck", "Trustpilot line" and the approved canvas board
+   "Reviews, Card deck" (ReviewsDeck.dc.html, reviews.css). Needs redesign.tokens.css and rf-base.css first.
+   Class prefix: rf-reviews. */
+
+.rf-reviews { overflow: hidden; }
+.rf-reviews__in { display: flex; flex-direction: column; gap: 32px; }
+
+/* ---------- Copy: heading at the feature H2 size, lead, Trustpilot line, arrows ---------- */
+.rf-reviews__copy { display: flex; flex-direction: column; gap: 18px; }
+.rf-reviews__h { font-size: 38px; line-height: 1; }
+
+.rf-reviews__tp {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  font-size: 14px; font-weight: 700; color: var(--rf-ink-2);
+}
+.rf-reviews__tp b { font-weight: 900; color: var(--rf-ink); }
+@media (hover: hover) {
+  a.rf-reviews__tp:hover .rf-tp-text { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.rf-reviews__nav { display: flex; align-items: center; gap: 10px; }
+.rf-reviews__count {
+  margin-left: 6px; font-size: 15px; font-weight: 800; color: var(--rf-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.rf-reviews__count b { font-weight: 900; color: var(--rf-purple); }
+
+/* ---------- Deck ----------
+   Every card sits in the same grid cell, so the deck keeps the tallest card's height and nothing below moves. The
+   front card is data-pos 0; 1 and 2 peek out rotated behind it, 3 (and any after) wait hidden at the back. Only the
+   front card's text shows (rf-reviews.js flips data-pos and hidden). */
+.rf-reviews__deck { position: relative; display: grid; margin: 0 12px 22px; touch-action: pan-y; }
+.rf-reviews__card {
+  grid-area: 1 / 1; display: flex; min-width: 0; padding: 22px;
+  border-radius: var(--rf-r-xl); box-shadow: var(--rf-shadow-card);
+  transform-origin: 50% 100%;
+  transition: transform .6s var(--rf-ease), opacity .5s var(--rf-ease);
+}
+.rf-reviews__card[data-pos="0"] { z-index: 4; }
+.rf-reviews__card[data-pos="1"] { z-index: 3; transform: translate(6px, 8px) rotate(3deg); }
+.rf-reviews__card[data-pos="2"] { z-index: 2; transform: translate(-6px, 12px) rotate(-3.5deg); }
+.rf-reviews__card[data-pos="3"] { z-index: 1; transform: translate(0, 16px) rotate(1deg) scale(.96); opacity: 0; }
+
+.rf-reviews__body { flex: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rf-reviews__body[hidden] { visibility: hidden; }
+.rf-reviews__mark { flex: none; opacity: .9; }
+.rf-reviews__quote { display: flex; flex-direction: column; gap: 14px; }
+.rf-reviews__pull {
+  font-size: 22px; line-height: 1.22; font-weight: 900; letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.rf-reviews__text { font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--rf-reviews-body); }
+.rf-reviews__by {
+  display: flex; align-items: center; gap: 10px; margin-top: auto;
+  font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--rf-reviews-body);
+}
+.rf-reviews__by b { display: block; font-size: 16px; font-weight: 900; color: var(--rf-reviews-ink); }
+.rf-reviews__avatar {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  font-size: 15px; font-weight: 900;
+}
+
+/* Card colours follow the order: orange, white, purple, peach-soft, then round again. Body text uses each
+   surface's body colour from DESIGN.md 2. */
+.rf-reviews__card--k0 { --rf-reviews-ink: var(--rf-ink); --rf-reviews-body: var(--rf-ink-strong); background: var(--rf-orange); color: var(--rf-ink); }
+.rf-reviews__card--k0 .rf-reviews__mark { color: var(--rf-purple); }
+.rf-reviews__card--k0 .rf-reviews__avatar { background: var(--rf-purple); color: var(--rf-white); }
+.rf-reviews__card--k1 { --rf-reviews-ink: var(--rf-ink); --rf-reviews-body: var(--rf-ink-2); background: var(--rf-white); color: var(--rf-ink); }
+.rf-reviews__card--k1 .rf-reviews__mark { color: var(--rf-orange); }
+.rf-reviews__card--k1 .rf-reviews__avatar { background: var(--rf-lav-tint); color: var(--rf-purple); }
+.rf-reviews__card--k2 { --rf-reviews-ink: var(--rf-white); --rf-reviews-body: var(--rf-lav-text); background: var(--rf-purple); color: var(--rf-white); }
+.rf-reviews__card--k2 .rf-reviews__mark { color: var(--rf-orange); }
+.rf-reviews__card--k2 .rf-reviews__avatar { background: var(--rf-orange); color: var(--rf-ink); }
+.rf-reviews__card--k3 { --rf-reviews-ink: var(--rf-ink); --rf-reviews-body: var(--rf-ink-2); background: var(--rf-peach-soft); color: var(--rf-ink); }
+.rf-reviews__card--k3 .rf-reviews__mark { color: var(--rf-orange-text); }
+.rf-reviews__card--k3 .rf-reviews__avatar { background: var(--rf-white); color: var(--rf-orange-text); }
+
+/* Theme editor only: why the deck is empty */
+.rf-reviews__note { font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
+
+/* ---------- Tablet 700px+ ---------- */
+@media (min-width: 700px) {
+  .rf-reviews__h { font-size: 52px; }
+  .rf-reviews__deck { margin: 0 24px 28px; }
+  .rf-reviews__card { min-height: 380px; padding: 36px; }
+  .rf-reviews__card[data-pos="1"] { transform: translate(10px, 10px) rotate(4deg); }
+  .rf-reviews__card[data-pos="2"] { transform: translate(-8px, 16px) rotate(-5deg); }
+  .rf-reviews__pull { font-size: 30px; }
+  .rf-reviews__text { font-size: 15px; }
+}
+
+/* ---------- Desktop 1100px+: copy 5fr, deck 7fr. Reviews has 120px padding, DESIGN.md 4 ---------- */
+@media (min-width: 1100px) {
+  .rf-reviews { padding-block: 120px; }
+  .rf-reviews__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+  .rf-reviews__copy { gap: 24px; }
+  .rf-reviews__h { font-size: 68px; line-height: .98; }
+  .rf-reviews__deck { margin: 0 32px 32px 0; }
+  .rf-reviews__card { min-height: 460px; padding: 48px; }
+  .rf-reviews__pull { font-size: 38px; line-height: 1.15; }
+  .rf-reviews__text { font-size: 17px; }
+}
