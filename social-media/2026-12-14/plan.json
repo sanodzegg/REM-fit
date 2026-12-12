@@ -1,0 +1,234 @@
+[
+ {
+  "file": "2026-12-14-0800-story-fact-two-hours-dreaming.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "You spend about\ntwo hours",
+  "line2": "dreaming\neach night.",
+  "eyebrow": "Did you know?",
+  "body": "But you may not remember most of your dreams.",
+  "source": "Source: US National Institutes of Health",
+  "size": 108
+ },
+ {
+  "file": "2026-12-15-0800-story-tip-relax-before-bed.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-greybed.jpg",
+  "pos": "60% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Relax for at least an hour before bed.",
+  "body": "Take a bath or read a book, for example.",
+  "source": "Source: NHS",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-16-0800-story-tip-sharing-a-bed.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-jumping.jpg",
+  "pos": "62% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Sharing a bed?",
+  "body": "Make sure it's big enough for two. 5ft wide should be your minimum.",
+  "source": "Source: The Sleep Charity"
+ },
+ {
+  "file": "2026-12-17-0800-story-fact-first-rem.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "REM sleep\nfirst occurs",
+  "line2": "about 90 minutes\nafter falling asleep.",
+  "eyebrow": "Did you know?",
+  "body": "You cycle through non-REM and REM sleep several times during a typical night.",
+  "source": "Source: US National Institutes of Health",
+  "size": 84
+ },
+ {
+  "file": "2026-12-18-0800-story-tip-dark-and-quiet.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Make sure\nyour bedroom",
+  "line2": "is dark and quiet.",
+  "eyebrow": "Sleep tip",
+  "body": "Use curtains, blinds, an eye mask or ear plugs if needed.",
+  "source": "Source: NHS",
+  "size": 104
+ },
+ {
+  "file": "2026-12-19-0800-story-fact-babies-sleep.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "At first,\nbabies sleep",
+  "line2": "16 to 18 hours\na day.",
+  "eyebrow": "Did you know?",
+  "body": "The rest of us can only dream.",
+  "source": "Source: US National Institutes of Health",
+  "size": 112
+ },
+ {
+  "file": "2026-12-20-0800-story-tip-no-devices.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-walking.jpg",
+  "pos": "64% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "No TV or devices right before bed.",
+  "body": "The blue light makes you more awake.",
+  "source": "Source: NHS",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-14-1300-story-fun-monday-to-do.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Top of\nMonday's list:",
+  "line2": "an early night."
+ },
+ {
+  "file": "2026-12-15-1300-story-quote-coleridge.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Oh sleep!\nit is a gentle thing,\nBeloved from\npole to pole!",
+  "author": "Samuel Taylor Coleridge",
+  "work": "The Rime of the Ancient Mariner"
+ },
+ {
+  "file": "2026-12-16-1300-story-fun-halfway.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Halfway to the weekend.",
+  "line2": "All the way to bed."
+ },
+ {
+  "file": "2026-12-17-1300-story-quote-hood.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Oh bed! oh bed!\ndelicious bed!\nThat heaven upon earth\nto the weary head.",
+  "author": "Thomas Hood",
+  "work": "Miss Kilmansegg and Her Precious Leg"
+ },
+ {
+  "file": "2026-12-18-1300-story-fun-weekend-forecast.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Weekend forecast:",
+  "line2": "100% chance of a lie-in."
+ },
+ {
+  "file": "2026-12-19-1300-story-quote-franklin.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Early to bed,\nand early to rise,\nmakes a man healthy,\nwealthy and wise.",
+  "author": "Benjamin Franklin",
+  "work": "Poor Richard Improved, 1758"
+ },
+ {
+  "file": "2026-12-20-1300-story-fun-father-christmas.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Dear Father Christmas,",
+  "line2": "more sleep, please."
+ },
+ {
+  "file": "2026-12-15-1800-story-tip-pillows.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Quality pillows:",
+  "line2": "replace every two to three years.",
+  "eyebrow": "Sleep tip",
+  "source": "Source: The Sleep Charity",
+  "size": 104
+ },
+ {
+  "file": "2026-12-17-1800-story-brand-promises.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "100-night trial.",
+  "line2": "15-year guarantee.",
+  "eyebrow": "Award-winning mattress brand",
+  "body": "And free delivery."
+ },
+ {
+  "file": "2026-12-19-1800-story-fact-standby-light.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Even a\nstandby light",
+  "line2": "can affect\nyour sleep.",
+  "eyebrow": "Did you know?",
+  "body": "Small amounts of light from an alarm clock or TV standby button can have an impact.",
+  "source": "Source: The Sleep Charity",
+  "size": 112
+ },
+ {
+  "file": "2026-12-14-1900-grid-fact-two-hours-dreaming.jpg",
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "line1": "You spend about\ntwo hours",
+  "line2": "dreaming each night.",
+  "eyebrow": "Did you know?",
+  "body": "But you may not remember most of your dreams.",
+  "source": "Source: US National Institutes of Health",
+  "size": 88
+ },
+ {
+  "file": "2026-12-15-1900-grid-tip-relax-before-bed.jpg",
+  "tpl": "photo",
+  "fmt": "grid",
+  "photo": "photo-walking.jpg",
+  "pos": "55% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Relax for at least an hour before bed.",
+  "body": "Take a bath or read a book, for example.",
+  "source": "Source: NHS",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-16-1900-grid-quote-coleridge.jpg",
+  "tpl": "quote",
+  "fmt": "grid",
+  "quote": "Oh sleep!\nit is a gentle thing,\nBeloved from\npole to pole!",
+  "author": "Samuel Taylor Coleridge",
+  "work": "The Rime of the Ancient Mariner"
+ },
+ {
+  "file": "2026-12-17-1900-grid-quote-hood.jpg",
+  "tpl": "quote",
+  "fmt": "grid",
+  "quote": "Oh bed! oh bed!\ndelicious bed!\nThat heaven upon earth\nto the weary head.",
+  "author": "Thomas Hood",
+  "work": "Miss Kilmansegg and Her Precious Leg"
+ },
+ {
+  "file": "2026-12-18-1900-grid-tip-dark-and-quiet.jpg",
+  "tpl": "photo",
+  "fmt": "grid",
+  "photo": "photo-greybed.jpg",
+  "pos": "50% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Make sure your bedroom is dark and quiet.",
+  "body": "Use curtains, blinds, an eye mask or ear plugs if needed.",
+  "source": "Source: NHS",
+  "text": "top"
+ },
+ {
+  "file": "2026-12-20-1900-grid-fun-father-christmas.jpg",
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "line1": "Dear Father Christmas,",
+  "line2": "more sleep, please."
+ }
+]

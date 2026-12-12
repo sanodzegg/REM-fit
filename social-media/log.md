@@ -32,3 +32,42 @@
 - Sun 13: promo award (Facebook), promo unwrap (Instagram)
 
 18:00 promo stories rotate the four purple designs, placed around Laurie's own queued posts.
+
+## Week of 14 to 20 December 2026 (built 12 Dec 2026, Monday to Sunday)
+08:00 stories
+- Mon 14: fact "You spend about two hours dreaming each night" (US National Institutes of Health)
+- Tue 15: tip "Relax for at least an hour before bed" (NHS)
+- Wed 16: tip "Sharing a bed? 5ft wide should be your minimum" (The Sleep Charity)
+- Thu 17: fact "REM sleep first occurs about 90 minutes after falling asleep" (US National Institutes of Health)
+- Fri 18: tip "Make sure your bedroom is dark and quiet" (NHS)
+- Sat 19: fact "At first, babies sleep 16 to 18 hours a day" (US National Institutes of Health)
+- Sun 20: tip "No TV or devices right before bed" (NHS)
+
+13:00 stories
+- Mon 14: "Top of Monday's list: an early night."
+- Tue 15: quote, Coleridge, The Rime of the Ancient Mariner: "Oh sleep! it is a gentle thing, Beloved from pole to pole!"
+- Wed 16: "Halfway to the weekend. All the way to bed."
+- Thu 17: quote, Thomas Hood, Miss Kilmansegg and Her Precious Leg: "Oh bed! oh bed! delicious bed! That heaven upon earth to the weary head."
+- Fri 18: "Weekend forecast: 100% chance of a lie-in."
+- Sat 19: quote, Benjamin Franklin, Poor Richard Improved, 1758: "Early to bed, and early to rise, makes a man healthy, wealthy and wise."
+- Sun 20: "Dear Father Christmas, more sleep, please."
+
+18:00 stories
+- Mon 14, Wed 16, Fri 18, Sun 20: promo, the approved Christmas video (mp4 on the Shopify CDN)
+- Tue 15: tip "Quality pillows: replace every two to three years" (The Sleep Charity)
+- Thu 17: brand "100-night trial. 15-year guarantee. And free delivery."
+- Sat 19: fact "Even a standby light can affect your sleep" (The Sleep Charity)
+
+19:00 feed
+- Mon 14: grid, fact two hours dreaming (both)
+- Tue 15: grid, tip relax before bed (Facebook); Instagram had Laurie's queued pillows post
+- Wed 16: grid, Coleridge quote (Facebook); Instagram had Laurie's queued award post
+- Thu 17: grid, Hood quote (both)
+- Fri 18: grid, tip dark and quiet (both)
+- Sat 19: promo reel, the approved Christmas video with the "award" caption (both)
+- Sun 20: grid, "Dear Father Christmas, more sleep, please." (both)
+
+Notes
+- No Mattress Finder stats this week: all four ran in the week of 6 December (three-week rule).
+- Offer checked live on 12 Dec (announcement bar and home page of the live theme: free luxury pillows worth £99.98).
+- Promo stills NOT used. `social-media/promo/` does not exist on this branch and `promo.json` has no `commit`: the four designs are still PNGs on the Shopify CDN only. The cloud run cannot reach cdn.shopify.com to convert them, and the hosting rule forbids giving Buffer a Shopify CDN image URL. Promo ran from the approved video instead (video is allowed on the Shopify CDN). To restore the rotating stills, commit the eight designs as JPEGs under `social-media/promo/` and add `commit` plus the file names to `promo.json`.
