@@ -34,7 +34,7 @@
           "type": "button",
           "settings": {
             "text": "Help me choose",
-            "url": "https://form.typeform.com/to/ABP9gLq0"
+            "url": "/pages/mattress-finder"
           }
         },
         "logo_cMGXeN": {
@@ -345,7 +345,7 @@
             "button_1_text": "Compare mattresses",
             "button_1_url": "shopify://pages/mattress-comparison-page",
             "button_2_text": "Help me choose",
-            "button_2_url": "https://form.typeform.com/to/ABP9gLq0"
+            "button_2_url": "/pages/mattress-finder"
           }
         },
         "editorial_LQQBJF": {

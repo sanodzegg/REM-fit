@@ -216,7 +216,7 @@
           "disabled": true,
           "settings": {
             "label": "Find my mattress",
-            "link": "https://form.typeform.com/to/ABP9gLq0",
+            "link": "/pages/mattress-finder",
             "style": "outline",
             "shape": "rounded",
             "icon": "checklist",
@@ -452,7 +452,7 @@
           "disabled": true,
           "settings": {
             "label": "Find my mattress",
-            "link": "https://form.typeform.com/to/ABP9gLq0",
+            "link": "/pages/mattress-finder",
             "style": "outline",
             "shape": "rounded",
             "icon": "checklist",
@@ -1137,7 +1137,7 @@
           "settings": {
             "fullWidth": true,
             "text": "Find The Best Mattress For Me",
-            "url": "https://form.typeform.com/to/ABP9gLq0",
+            "url": "/pages/mattress-finder",
             "icon": "",
             "iconPosition": "icon--left",
             "wideButton": false,

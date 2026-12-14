@@ -262,13 +262,13 @@ head.appendChild(script);
             // Redirect .helptochoose to a new URL
             jQuery('.helptochoose').on('click', function (event) {
                 event.preventDefault();
-                window.open('https://form.typeform.com/to/ABP9gLq0', '_blank');
+                window.location.href = '/pages/mattress-finder';
             });
 
             // Redirect other specified elements to the original URL
             jQuery('.main__navigation span a:last, #button--1656513682948fd975-2, #button--1656507533ce968947-2, #button--1650989771f9d89dc4-2, .navmob-Help a').on('click', function (event) {
                 event.preventDefault();
-                window.open('https://form.typeform.com/to/ABP9gLq0?typeform-source=www.rem-fit.co.uk', '_blank');
+                window.location.href = '/pages/mattress-finder';
             });
 
             // Close button functionality
