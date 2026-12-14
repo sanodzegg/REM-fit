@@ -508,14 +508,13 @@
 
 .rf-product-media {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 300px;
-  object-fit: cover;
-  object-position: center;
+  max-height: 320px;
+  object-fit: contain;
   border-radius: 12px;
-  margin-bottom: 16px;
+  margin: 0 auto 16px;
 }
 
 .rf-product-price {
@@ -796,7 +795,7 @@
   }
 
   .rf-product-media {
-    max-height: 220px;
+    max-height: 240px;
   }
 
   .rf-btn--cta {
