@@ -720,6 +720,11 @@
         "type": "shopify://apps/gorgias-live-chat-helpdesk/blocks/gorgias/a66db725-7b96-4e3f-916e-6c8e6f87aaaa",
         "disabled": false,
         "settings": {}
+      },
+      "14396159021586530595": {
+        "type": "shopify://apps/webgains/blocks/webgains-landing/01a13ed7-7669-703d-ac3d-f3cf6f6c86df",
+        "disabled": false,
+        "settings": {}
       }
     }
   },
