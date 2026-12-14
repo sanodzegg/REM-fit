@@ -511,6 +511,9 @@
   width: 100%;
   max-width: 100%;
   height: auto;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center;
   border-radius: 12px;
   margin-bottom: 16px;
 }
@@ -790,6 +793,10 @@
 
   .rf-result-card {
     padding: 22px 18px;
+  }
+
+  .rf-product-media {
+    max-height: 220px;
   }
 
   .rf-btn--cta {
