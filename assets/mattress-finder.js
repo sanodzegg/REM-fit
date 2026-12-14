@@ -857,6 +857,22 @@
             '</div>'
           : '';
 
+      // Primary call to action: shown under the match summary and again after the reasons.
+      function ctaButton(position) {
+        if (!product.url) return '';
+        return (
+          '<a class="rf-btn rf-btn--cta rf-btn--cta-' +
+          position +
+          '" href="' +
+          escapeHtml(product.url) +
+          '" target="_top" rel="noopener" data-rf-cta="' +
+          position +
+          '">' +
+          interpolate(result.ctaTemplate, tokens) +
+          '</a>'
+        );
+      }
+
       return [
         '<div class="rf-result-card">',
         product.tag ? '<span class="rf-result-card__eyebrow">' + product.tag + '</span>' : '',
@@ -864,6 +880,7 @@
         media,
         product.blurb ? '<p class="rf-sub" style="margin-bottom:0">' + product.blurb + '</p>' : '',
         price,
+        ctaButton('top'),
         '<div class="rf-tension">',
         '<div class="rf-tension__labels"><span>' +
           (result.scaleSoftLabel || '') +
@@ -883,13 +900,7 @@
         reasonHtml ? '<ul class="rf-why">' + reasonHtml + '</ul>' : '',
         sizeBox,
         codeBox,
-        product.url
-          ? '<a class="rf-btn rf-btn--gold" href="' +
-            escapeHtml(product.url) +
-            '" target="_top" rel="noopener">' +
-            interpolate(result.ctaTemplate, tokens) +
-            '</a>'
-          : '',
+        ctaButton('bottom'),
         trust ? '<div class="rf-trust-row">' + trust + '</div>' : '',
         result.guideText && model.guide
           ? '<span class="rf-guide-link">' +

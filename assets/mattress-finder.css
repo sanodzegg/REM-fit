@@ -367,6 +367,29 @@
   color: #fff;
 }
 
+/* Result screen: main "view your mattress" button */
+.rf-btn--cta {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  text-align: center;
+  padding: 19px 24px;
+  font-size: 19px;
+  line-height: 1.25;
+  border-radius: 14px;
+  border: 2px solid var(--rf-gold);
+  box-shadow: 0 10px 26px var(--rf-purple-shadow-strong);
+}
+
+.rf-btn--cta-top {
+  margin-top: 18px;
+}
+
+.rf-btn--cta-bottom {
+  margin-top: 4px;
+}
+
 .rf-enter-hint {
   font-size: 13px;
   color: var(--rf-muted);
@@ -767,6 +790,11 @@
 
   .rf-result-card {
     padding: 22px 18px;
+  }
+
+  .rf-btn--cta {
+    font-size: 17.5px;
+    padding: 17px 16px;
   }
 }
 
