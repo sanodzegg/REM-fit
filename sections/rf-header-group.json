@@ -100,6 +100,7 @@
           "type": "mega",
           "settings": {
             "title": "Divan beds",
+            "drawer_open": false,
             "lead": "Padded luxury divans that hold up to 50 stone, headboard included.",
             "products": [
               "padded-luxury-divan-bed-chesterfield-headboard",
@@ -127,6 +128,7 @@
           "type": "mega",
           "settings": {
             "title": "Bed frames",
+            "drawer_open": false,
             "lead": "Reinforced upholstered frames that hold up to 40 stone.",
             "products": [
               "rem-fit-essence-unity-bed-frame",
@@ -154,6 +156,7 @@
           "type": "mega",
           "settings": {
             "title": "Pillows",
+            "drawer_open": false,
             "lead": "Cooling gel, pocket sprung and memory foam pillows. Save up to 20% when you buy more than one.",
             "products": [
               "rem-fit-500-cool-gel-pillow",
@@ -183,6 +186,7 @@
           "type": "mega",
           "settings": {
             "title": "Bedding",
+            "drawer_open": false,
             "lead": "Protectors and bamboo bedding to keep your mattress fresh.",
             "products": [
               "rem-fit-500-silent-tencel-cool-mattress-protector",
