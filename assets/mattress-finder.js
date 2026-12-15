@@ -384,10 +384,26 @@
         return b.score - a.score;
       });
 
+      var primary = scored.length ? scored[0].product : null;
+      var runner = scored.length > 1 ? scored[1].product : null;
+
+      /* A product can ask to be the close second whenever its condition matches
+         (for example the firm model for anyone who asked for a firm feel). */
+      if (primary) {
+        var runnerCtx = Object.assign({}, base, { match: primary.key });
+        for (var ri = 1; ri < scored.length; ri++) {
+          var candidate = scored[ri].product;
+          if (candidate.runnerWhen && evalCondition(candidate.runnerWhen, runnerCtx)) {
+            runner = candidate;
+            break;
+          }
+        }
+      }
+
       state.match = {
         target: target,
-        primary: scored.length ? scored[0].product : null,
-        runner: scored.length > 1 ? scored[1].product : null,
+        primary: primary,
+        runner: runner,
         scored: scored
       };
       return state.match;
