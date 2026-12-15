@@ -1,34 +1,17 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "redesign",
   "sections": {
     "hero": {
       "type": "rf-hero",
-      "settings": {
-        "heading": "Find your tension.",
-        "text": "Every REM-Fit hybrid is rated for firmness out of 10. Pick yours.",
-        "products": [
-          "rem-fit-3000-supreme-hybrid-mattress",
-          "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
-          "rem-fit-5000-lux-elite-hybrid-mattress",
-          "rem-fit-4000-ortho-elite-hybrid-mattress"
-        ],
-        "start": 2,
-        "autoplay": true,
-        "autoplay_speed": 5,
-        "button_label": "Shop the",
-        "show_monthly": true,
-        "link_label": "Compare all",
-        "link_url": "/pages/compare-mattresses",
-        "show_trustpilot": true,
-        "tp_label": "Excellent",
-        "tp_rating": 4.2,
-        "tp_count": "2,914+",
-        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-        "show_quiz": true,
-        "quiz_link": "/pages/mattress-finder",
-        "slide_autoplay": true,
-        "slide_speed": 6
-      },
       "blocks": {
         "photo_1": {
           "type": "photo",
@@ -52,21 +35,49 @@
           }
         }
       },
-      "block_order": ["photo_1", "photo_2", "photo_3"]
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3"
+      ],
+      "settings": {
+        "kicker_badge": "8 years",
+        "kicker_text": "Good Housekeeping approved",
+        "heading": "Find your tension.",
+        "text": "Every REM-Fit hybrid is rated for firmness out of 10. Pick yours.",
+        "products": [
+          "rem-fit-3000-supreme-hybrid-mattress",
+          "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+          "rem-fit-5000-lux-elite-hybrid-mattress",
+          "rem-fit-4000-ortho-elite-hybrid-mattress"
+        ],
+        "start": 2,
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "button_label": "Shop the",
+        "show_monthly": true,
+        "link_label": "Compare all",
+        "link_url": "/pages/compare-mattresses",
+        "show_trustpilot": true,
+        "tp_label": "Excellent",
+        "tp_rating": 4.2,
+        "tp_count": "2,914+",
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
+        "show_quiz": true,
+        "quiz_kicker": "Not sure which one?",
+        "quiz_badge": "10% off",
+        "quiz_heading": "Get matched in about a minute.",
+        "quiz_text": "7 quick questions about how you sleep. Your match comes with 10% off.",
+        "quiz_button": "Find my mattress",
+        "quiz_link": "/pages/mattress-finder",
+        "quiz_tags": "Side sleeper, Medium-firm, King size",
+        "slide_autoplay": true,
+        "slide_speed": 6,
+        "awards": []
+      }
     },
     "awards": {
       "type": "rf-awards",
-      "settings": {
-        "heading": "Award-winning sleep, risk-free.",
-        "text": "Approved by Good Housekeeping for 8 years running, and backed by four promises on every mattress we sell.",
-        "big_image": "shopify://shop_images/ORTHO-JUMPING-BLUE-ROOM.jpg",
-        "big_figure": "100",
-        "big_unit": "nights",
-        "big_title": "To decide, at home, with nothing to lose",
-        "big_text": "Sleep on it for 100 nights. If it isn't right, return it free and we donate it to the British Heart Foundation.",
-        "big_link_label": "How the trial works",
-        "big_link": "/pages/100-night-sleep-trial"
-      },
       "blocks": {
         "guarantee": {
           "type": "promise",
@@ -104,27 +115,33 @@
         "awards": {
           "type": "awards",
           "settings": {
+            "awards": [],
             "title": "Triple winner, Good Housekeeping Sleep Awards 2026",
             "link_label": "See all awards",
             "link": "/pages/rem-fit-awards-page"
           }
         }
       },
-      "block_order": ["guarantee", "delivery", "finance", "awards"]
+      "block_order": [
+        "guarantee",
+        "delivery",
+        "finance",
+        "awards"
+      ],
+      "settings": {
+        "heading": "Award-winning sleep, risk-free.",
+        "text": "Approved by Good Housekeeping for 8 years running, and backed by four promises on every mattress we sell.",
+        "big_image": "shopify://shop_images/ORTHO-JUMPING-BLUE-ROOM.jpg",
+        "big_figure": "100",
+        "big_unit": "nights",
+        "big_title": "To decide, at home, with nothing to lose",
+        "big_text": "Sleep on it for 100 nights. If it isn't right, return it free and we donate it to the British Heart Foundation.",
+        "big_link_label": "How the trial works",
+        "big_link": "/pages/100-night-sleep-trial"
+      }
     },
     "range": {
       "type": "rf-range",
-      "settings": {
-        "heading": "Tell us how you sleep.",
-        "text": "Five hybrids, each tuned for a different sleeper. Pick yours and we'll show you the match.",
-        "button_label": "Shop this mattress",
-        "show_monthly": true,
-        "others_heading": "The rest of the range",
-        "compare_label": "Compare all five",
-        "compare_url": "/pages/compare-mattresses",
-        "autoplay": true,
-        "autoplay_speed": 6
-      },
       "blocks": {
         "side": {
           "type": "sleeper",
@@ -132,6 +149,7 @@
             "title": "Side sleeper",
             "product": "rem-fit-3000-supreme-hybrid-mattress",
             "image": "shopify://shop_images/3000SupremeLifestyle_e6defdf0-6741-4eac-8172-722177681616.jpg",
+            "award": "",
             "point_1": "A medium 6/10 feel lets shoulders and hips sink in, so your spine stays straight on your side.",
             "point_2": "3000 dual-layer pocket springs follow every curve instead of pushing back.",
             "point_3": "5cm open-cell memory foam takes pressure off, without that stuck-in feeling.",
@@ -144,6 +162,7 @@
             "title": "Back pain",
             "product": "rem-fit-4000-ortho-elite-hybrid-mattress",
             "image": "shopify://shop_images/4000OrthoEliteLifestyle.jpg",
+            "award": "",
             "point_1": "Our firmest, at 9/10, keeps your lower back level instead of letting it dip.",
             "point_2": "4000 dual-layer pocket springs, zoned for more support under your hips.",
             "point_3": "A high-density edge wall, so you can sit on the side without rolling off.",
@@ -156,6 +175,7 @@
             "title": "Hot sleeper",
             "product": "rem-fit-natural-lux-hybrid-mattress",
             "image": "shopify://shop_images/REM-FitNaturalLuxMattressexpertreviewsbestmattress_eab2eb1b-c79e-458c-8fb1-a6806bfc81c8.jpg",
+            "award": "",
             "point_1": "Three layers of Hampshire wool breathe and draw moisture away while you sleep.",
             "point_2": "1000 English-steel pocket springs, hand side-stitched for a firm, even edge.",
             "point_3": "No foam comfort layer, so less heat gets trapped under you.",
@@ -188,15 +208,27 @@
           }
         }
       },
-      "block_order": ["side", "back", "hot", "value", "luxe"]
+      "block_order": [
+        "side",
+        "back",
+        "hot",
+        "value",
+        "luxe"
+      ],
+      "settings": {
+        "heading": "Tell us how you sleep.",
+        "text": "Five hybrids, each tuned for a different sleeper. Pick yours and we'll show you the match.",
+        "button_label": "Shop this mattress",
+        "show_monthly": true,
+        "others_heading": "The rest of the range",
+        "compare_label": "Compare all five",
+        "compare_url": "/pages/compare-mattresses",
+        "autoplay": true,
+        "autoplay_speed": 6
+      }
     },
     "inside": {
       "type": "rf-inside",
-      "settings": {
-        "heading": "Look inside.",
-        "text": "Every REM-Fit hybrid is built from the same five parts. Tap a number to see what each one does.",
-        "tag": "3000 Supreme cutaway"
-      },
       "blocks": {
         "cover": {
           "type": "part",
@@ -270,19 +302,25 @@
           }
         }
       },
-      "block_order": ["cover", "foam", "zoned", "springs", "walls", "certipur", "depth", "wool"]
+      "block_order": [
+        "cover",
+        "foam",
+        "zoned",
+        "springs",
+        "walls",
+        "certipur",
+        "depth",
+        "wool"
+      ],
+      "settings": {
+        "heading": "Look inside.",
+        "text": "Every REM-Fit hybrid is built from the same five parts. Tap a number to see what each one does.",
+        "image": "shopify://shop_images/rem-fit-3000-supreme-look-inside-2140.webp",
+        "tag": "3000 Supreme cutaway"
+      }
     },
     "reviews": {
       "type": "rf-reviews",
-      "settings": {
-        "heading": "Sleepers say it best.",
-        "text": "Over 100,000 people sleep on a REM-Fit. Flick through what a few of them wrote on Trustpilot.",
-        "show_trustpilot": true,
-        "tp_label": "Excellent",
-        "tp_rating": 4.2,
-        "tp_count": "2,914+",
-        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
-      },
       "blocks": {
         "charlotte": {
           "type": "review",
@@ -321,8 +359,28 @@
           }
         }
       },
-      "block_order": ["charlotte", "kirsty", "neil", "chris"]
+      "block_order": [
+        "charlotte",
+        "kirsty",
+        "neil",
+        "chris"
+      ],
+      "settings": {
+        "heading": "Sleepers say it best.",
+        "text": "Over 100,000 people sleep on a REM-Fit. Flick through what a few of them wrote on Trustpilot.",
+        "show_trustpilot": true,
+        "tp_label": "Excellent",
+        "tp_rating": 4.2,
+        "tp_count": "2,914+",
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
+      }
     }
   },
-  "order": ["hero", "awards", "range", "inside", "reviews"]
+  "order": [
+    "hero",
+    "awards",
+    "range",
+    "inside",
+    "reviews"
+  ]
 }
