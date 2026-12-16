@@ -186,8 +186,9 @@
         },
         "text_mKntVh": {
           "type": "text",
+          "disabled": true,
           "settings": {
-            "text": "🎄Free Express Christmas Delivery&nbsp;",
+            "text": "",
             "color": "#ffffff"
           }
         },
