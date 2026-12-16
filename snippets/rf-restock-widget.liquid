@@ -57,7 +57,7 @@
 {%- comment -%} 3 Dec 2026: Christmas guarantee headline in the green delivery box on mattresses in delivery mode (not on pre-order sizes). Shown up to and including this date (visitor's local date), then removed automatically. Blank = off. {%- endcomment -%}
 {%- assign rf_xmas_until = '2026-12-16' -%}{%- comment -%} 7 Dec 2026: order cut-off hour on that day, UK time, 24h clock (13 = 1pm) {%- endcomment -%}{%- assign rf_xmas_hour = 13 -%}
 {%- comment -%} 16 Dec 2026: Christmas delivery schedule. From rf_xr_from up to and including rf_xr_until (visitor's local date) mattresses in delivery mode show rf_xr_range instead of their usual range (rf_deliv_range / custom.delivery_days), plus a short "Usually N-N working days" note under the green delivery line. Not on pre-order sizes. Any value blank = off. Preview with ?rf_today=YYYY-MM-DD. {%- endcomment -%}
-{%- assign rf_xr_from = '2026-12-17' -%}{%- assign rf_xr_until = '2027-01-03' -%}{%- assign rf_xr_range = '3-8' -%}
+{%- assign rf_xr_from = '2026-12-17' -%}{%- assign rf_xr_until = '2026-12-27' -%}{%- assign rf_xr_range = '3-8' -%}
 {%- assign rf_rd_txt = rf_rd | date: '%-d %b' -%}
 {%- if product.metafields.custom.restock_text.value != blank -%}{%- assign rf_rd_txt = product.metafields.custom.restock_text.value -%}{%- endif -%}
 {%- assign rf_type = product.type | downcase -%}
