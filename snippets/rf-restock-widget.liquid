@@ -56,6 +56,8 @@
 {%- assign rf_promise_until = '' -%}
 {%- comment -%} 3 Dec 2026: Christmas guarantee headline in the green delivery box on mattresses in delivery mode (not on pre-order sizes). Shown up to and including this date (visitor's local date), then removed automatically. Blank = off. {%- endcomment -%}
 {%- assign rf_xmas_until = '2026-12-16' -%}{%- comment -%} 7 Dec 2026: order cut-off hour on that day, UK time, 24h clock (13 = 1pm) {%- endcomment -%}{%- assign rf_xmas_hour = 13 -%}
+{%- comment -%} 16 Dec 2026: Christmas delivery schedule. From rf_xr_from up to and including rf_xr_until (visitor's local date) mattresses in delivery mode show rf_xr_range instead of their usual range (rf_deliv_range / custom.delivery_days), plus a short "Usually N-N working days" note under the green delivery line. Not on pre-order sizes. Any value blank = off. Preview with ?rf_today=YYYY-MM-DD. {%- endcomment -%}
+{%- assign rf_xr_from = '2026-12-17' -%}{%- assign rf_xr_until = '2027-01-03' -%}{%- assign rf_xr_range = '3-8' -%}
 {%- assign rf_rd_txt = rf_rd | date: '%-d %b' -%}
 {%- if product.metafields.custom.restock_text.value != blank -%}{%- assign rf_rd_txt = product.metafields.custom.restock_text.value -%}{%- endif -%}
 {%- assign rf_type = product.type | downcase -%}
@@ -141,6 +143,7 @@
 .product__delivery-note .rf-xmas-line strong{display:block;font-size:16px !important;line-height:1.3;font-weight:800;color:#14532d !important;}
 .product__delivery-note .rf-xmas-line span{display:block;margin-top:2px;font-size:13px !important;line-height:1.4;font-weight:600;color:#14532d !important;}
 .product__delivery-note .rf-xmas-line span b{font-weight:800;color:#14532d !important;}
+.product__delivery-note .rf-xr-line{margin:6px 0 0;font-size:12.5px !important;line-height:1.4;font-weight:400;color:#2f5d43 !important;}
 #my-button.rf-bf-btn{background:#131315 !important;border:1px solid #d4a95a !important;color:#fff !important;}
 #my-button.rf-bf-btn [data-button-text]{color:#fff !important;}
 .rf-alts{border:1px solid #e2e2e5;border-radius:10px;overflow:hidden;margin:0 0 12px;background:#fff;box-sizing:border-box;width:100%;text-align:left;}
@@ -165,7 +168,7 @@
 .rf-alts__foot{padding:9px 14px 11px;border-top:1px solid #e2e2e5;font-size:12px;line-height:1.45;color:#6b6b70 !important;}
 @media (max-width:600px){.rf-alts__btn{display:none;}.rf-alts__chev{display:block;}.rf-alts__img{width:56px;height:44px;}}
 </style>
-<div class="rf-restock" data-rf-restock data-product="{{ product.id }}" data-date="{{ rf_rd_txt | escape }}" data-threshold="{{ rf_threshold }}" data-mattress="{% if rf_is_mattress %}1{% else %}0{% endif %}" data-bf="{% if rf_bf %}1{% else %}0{% endif %}" data-deliv-from="{{ rf_deliv_from }}" data-deliv-range="{{ rf_deliv_range }}" data-xmas-until="{{ rf_xmas_until }}" data-xmas-hour="{{ rf_xmas_hour }}" hidden>
+<div class="rf-restock" data-rf-restock data-product="{{ product.id }}" data-date="{{ rf_rd_txt | escape }}" data-threshold="{{ rf_threshold }}" data-mattress="{% if rf_is_mattress %}1{% else %}0{% endif %}" data-bf="{% if rf_bf %}1{% else %}0{% endif %}" data-deliv-from="{{ rf_deliv_from }}" data-deliv-range="{{ rf_deliv_range }}" data-xmas-until="{{ rf_xmas_until }}" data-xmas-hour="{{ rf_xmas_hour }}" data-xr-from="{{ rf_xr_from }}" data-xr-until="{{ rf_xr_until }}" data-xr-range="{{ rf_xr_range }}" hidden>
   <svg class="rf-ic-clock" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f2155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
   <svg class="rf-ic-ok" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d7a46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
   <svg class="rf-ic-flame" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8893a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.77 4.74-3 6-1.23 1.27-2 3.26-2 5a6 6 0 0 0 12 0c0-1.53-1.06-3.94-2-5-1.79 3-2.8 3-4 2z"/></svg>
@@ -197,7 +200,12 @@
 
   // Delivery-window mode (23 Nov 2026): from data-deliv-from, mattresses show one delivery notice instead of stock states.
   var delivFrom = root.getAttribute('data-deliv-from') || '';
-  var delivRange = root.getAttribute('data-deliv-range') || '2-5';
+  var baseRange = root.getAttribute('data-deliv-range') || '2-5';
+  var delivRange = baseRange;
+  // Christmas schedule (16 Dec 2026): a longer range between data-xr-from and data-xr-until, with a "Usually ..." note.
+  var xrFrom = root.getAttribute('data-xr-from') || '', xrUntil = root.getAttribute('data-xr-until') || '', xrRange = root.getAttribute('data-xr-range') || '';
+  var xrOn = isMattress && !!xrFrom && !!xrUntil && !!xrRange && xrRange !== baseRange && todayStr() >= xrFrom && todayStr() <= xrUntil;
+  if (xrOn) delivRange = xrRange;
   function todayStr() {
     var m = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(window.location.search);
     if (m) return m[1];
@@ -228,7 +236,7 @@
     while ((n = w.nextNode())) { if (/\d\s*-\s*\d/.test(n.nodeValue)) hits.push(n); }
     hits.forEach(function (t) {
       var el = t.parentNode, k = 0;
-      if (!el || !el.closest || el.closest('script, style, noscript, select, textarea, [data-rf-restock], .rf-alts, .rf-promise')) return;
+      if (!el || !el.closest || el.closest('script, style, noscript, select, textarea, [data-rf-restock], .rf-alts, .rf-promise, .rf-xr-line')) return;
       while (el && el !== document.body && k < 4 && !isDelivLine(el)) { el = el.parentNode; k++; }
       if (!el || el === document.body || !isDelivLine(el)) return;
       var v = t.nodeValue;
@@ -540,6 +548,21 @@
     if (left === 1) return 'Order by <b>' + (hl ? hl + ' ' : '') + 'tomorrow, ' + by + '</b>. Last chance for guaranteed delivery before Christmas.';
     return 'Order by <b>' + (hl ? hl + ' on ' : '') + by + '</b>. Only ' + left + ' days left - order today to secure your delivery.';
   }
+  // Christmas schedule note under the green delivery line. Never on a pre-order size.
+  function syncXr(on) {
+    Array.prototype.forEach.call(document.querySelectorAll('.product__delivery-note'), function (el) {
+      var cur = el.querySelector('.rf-xr-line');
+      if (on && !el.hasAttribute('data-rf-pre')) {
+        if (!cur) {
+          var d = document.createElement('div'); d.className = 'rf-xr-line';
+          d.textContent = 'Usually ' + baseRange + ' working days. Slightly longer over Christmas and New Year to allow for the bank holidays.';
+          el.appendChild(d);
+        }
+      } else if (cur) {
+        cur.parentNode.removeChild(cur);
+      }
+    });
+  }
   function syncXmas(on) {
     Array.prototype.forEach.call(document.querySelectorAll('.product__delivery-note'), function (el) {
       var cur = el.querySelector('.rf-xmas-line');
@@ -567,7 +590,7 @@
       root.hidden = true;
       setButton('', false); setNote(DELIV_NOTE);
     }
-    hideAlts(); applyDelivText(); if (pd) syncXmas(false); syncPre(pd); if (!pd) syncXmas(xmasLive()); addBfLine();
+    hideAlts(); applyDelivText(); if (pd) { syncXmas(false); syncXr(false); } syncPre(pd); if (!pd) { syncXmas(xmasLive()); syncXr(xrOn); } addBfLine();
   }
 
   function render() {
@@ -621,7 +644,7 @@
   document.addEventListener('booster:initialized', function () { setTimeout(function () { place(); render(); }, 50); setTimeout(render, 500); });
   window.addEventListener('load', function () { setTimeout(function () { place(); render(); }, 100); });
   var last = key(), tick = 0;
-  setInterval(function () { tick++; if (!root.isConnected && homeParent) { homeParent.appendChild(root); } var k = key(); if (k !== last) { last = k; render(); } else { applyNote(); if (delivMode && tick % 2 === 0) { applyDelivText(); syncPre(preApplied); if (!preApplied) syncXmas(xmasLive()); addBfLine(); } } }, 400);
+  setInterval(function () { tick++; if (!root.isConnected && homeParent) { homeParent.appendChild(root); } var k = key(); if (k !== last) { last = k; render(); } else { applyNote(); if (delivMode && tick % 2 === 0) { applyDelivText(); syncPre(preApplied); if (!preApplied) { syncXmas(xmasLive()); syncXr(xrOn); } addBfLine(); } } }, 400);
   render();
   place();
 })();
