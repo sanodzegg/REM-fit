@@ -478,7 +478,6 @@
         },
         "slide_dGfkAM": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "title": "",
             "image": "shopify://shop_images/css-lady-sleeping-square.jpg",
@@ -487,30 +486,27 @@
         },
         "heading_ezWCKz": {
           "type": "heading",
-          "disabled": true,
           "settings": {
-            "heading": "Sleep better",
-            "accent": "Nothing to wear.",
+            "heading": "Give The Gift",
+            "accent": "Of Sleep",
             "accent_new_line": true,
             "heading_tag": "h1",
             "size": 68,
             "color": "#ffffff",
-            "accent_color": "#ad74f5"
+            "accent_color": "#EDDFB4"
           }
         },
         "text_Nd9tUw": {
           "type": "text",
-          "disabled": true,
           "settings": {
-            "text": "NEW - The Sleep Engine Sleep Pod sits under your pillow and plays patented neuroacoustic sounds to guide your sleep cycles. 94% slept better in two independent clinical studies.&nbsp;",
-            "color": "#e4daee"
+            "text": "This Christmas, give someone the thing they keep saying they need: a proper night’s sleep.&nbsp;",
+            "color": "#FFFFFF"
           }
         },
         "button_cGNGHA": {
           "type": "button",
-          "disabled": true,
           "settings": {
-            "label": "Shop the Sleep Pod",
+            "label": "Now 50% Off",
             "link": "shopify://products/sleep-engine-sleep-pod",
             "style": "solid",
             "shape": "rounded",
@@ -521,7 +517,6 @@
         },
         "rating_GHxn3K": {
           "type": "rating",
-          "disabled": true,
           "settings": {
             "label": "Excellent",
             "score": 4.2,
@@ -535,9 +530,15 @@
             "star_icon_color": "#ffffff"
           }
         },
+        "small_print_HUNaMM": {
+          "type": "small_print",
+          "settings": {
+            "text": "<strong>Order by 1pm on Monday 21 December for guaranteed pre-Christmas delivery. Free next day UK delivery.</strong>&nbsp;",
+            "color": "#ffffff"
+          }
+        },
         "pictured_B6gnU6": {
           "type": "pictured",
-          "disabled": true,
           "settings": {
             "label": "Pictured",
             "product": "sleep-engine-sleep-pod",
@@ -587,6 +588,7 @@
         "text_Nd9tUw",
         "button_cGNGHA",
         "rating_GHxn3K",
+        "small_print_HUNaMM",
         "pictured_B6gnU6"
       ],
       "settings": {
