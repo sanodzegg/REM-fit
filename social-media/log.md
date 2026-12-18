@@ -71,3 +71,31 @@ Notes
 - No Mattress Finder stats this week: all four ran in the week of 6 December (three-week rule).
 - Offer checked live on 12 Dec (announcement bar and home page of the live theme: free luxury pillows worth £99.98).
 - Promo stills NOT used. `social-media/promo/` does not exist on this branch and `promo.json` has no `commit`: the four designs are still PNGs on the Shopify CDN only. The cloud run cannot reach cdn.shopify.com to convert them, and the hosting rule forbids giving Buffer a Shopify CDN image URL. Promo ran from the approved video instead (video is allowed on the Shopify CDN). To restore the rotating stills, commit the eight designs as JPEGs under `social-media/promo/` and add `commit` plus the file names to `promo.json`.
+
+## Christmas lifestyle set, 18 to 25 December 2026 (built 18 Dec 2026 in chat with Laurie)
+Eight Christmas room photos Laurie supplied (kit/a/x-*.jpg), rendered with `kit/xmas.py` and `kit/xmas_reel.py`. Files in `social-media/xmas-2026/`.
+Awareness only: product benefits and Christmas messages, no offer, price or Boxing Day sale mention. Product facts from the live 4000 Ortho Elite and 5000 Lux Elite pages on 18 Dec.
+
+Stories (Facebook at the time shown, Instagram five minutes later)
+- Fri 18 16:00: "Give yourself the gift of a great night's sleep." (5000)
+- Fri 18 20:30: "All is calm. All is bright." (4000)
+- Sat 19 10:30: "Wake up to a better Christmas morning." (4000)
+- Sat 19 20:30: "Treat yourself. You've earned a proper night's sleep." (5000)
+- Sun 20 10:30: "Support, right to the edge." (5000)
+- Sun 20 20:30: reel "gift of sleep" as a video story
+- Mon 21 10:30: "Pocket springs that move independently." (4000); 18:00: "5,000 reasons to look forward to bed." (5000)
+- Tue 22 10:30: "Like it firm?" (4000); 18:00: "Cool, calm and collected." (5000)
+- Wed 23 10:30: "Three reasons to trust your sleep to REM-Fit." (awards); 18:00: "Two more sleeps. Make them good ones."
+- Thu 24 10:30: "Not a creature was stirring. That's the idea."; 18:00: "Early night tonight? He only comes when you're asleep."
+- Fri 25 10:30: "From all of us at REM-Fit." (Merry Christmas); 18:00: "Sleep in heavenly peace."
+
+19:00 feed
+- Mon 21: grid "The gift of a great night's sleep." (awards)
+- Tue 22: reel "gift of sleep" (5000 Lux Elite benefits)
+- Wed 23: grid "Firm support for long winter nights." (4000)
+- Thu 24: reel "'Twas the night before Christmas" (A Visit from St. Nicholas, 1823)
+- Fri 25: grid "From all of us at REM-Fit." (Merry Christmas)
+
+Notes
+- Existing posts for 18 to 20 December were left in place; these were added around them. 08:00 and 13:00 on 21 to 25 December are free for the weekly build.
+- "All is calm, all is bright" and "Sleep in heavenly peace" are from Silent Night (John Freeman Young's 1859 English text).

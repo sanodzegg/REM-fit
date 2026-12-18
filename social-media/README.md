@@ -5,6 +5,7 @@ this folder lives only on the `claude/social-assets` branch.
 
 - `kit/build.py` renders story (1080x1920) and grid (1080x1350) images from a `plan.json`.
 - `kit/reel.py` renders an animated stats reel from a `reel.json`.
+- `kit/xmas.py` overlays a message on a lifestyle photo (crop in fractions of the photo); `kit/xmas_reel.py` makes a slow-moving photo reel. See `xmas-2026/`.
 - `kit/a/` holds the brand font, logo, product cut-outs, award logos and lifestyle photos.
 - One dated folder per week (the Sunday it starts) holds that week's plan and rendered files.
 

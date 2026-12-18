@@ -1,0 +1,280 @@
+[
+ {
+  "file": "2026-12-18-1600-story-xmas-gift-of-sleep.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-5000-gold-sq.jpg",
+  "crop": [
+   0.02,
+   0.07,
+   0.93
+  ],
+  "eyebrow": "This Christmas",
+  "h": "Give yourself the gift",
+  "h2": "of a great night's sleep.",
+  "body": "The REM-Fit 5000 Lux Elite: 5,000 dual-layer pocket springs under deep open-cell memory foam.",
+  "size": 76
+ },
+ {
+  "file": "2026-12-18-2030-story-xmas-all-is-calm.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-4000-sparkle.jpg",
+  "crop": [
+   0.03,
+   0.04,
+   0.95
+  ],
+  "eyebrow": "Sleep well this Christmas",
+  "h": "All is calm.",
+  "h2": "All is bright.",
+  "body": "The REM-Fit 4000 Ortho Elite.",
+  "size": 100
+ },
+ {
+  "file": "2026-12-19-1030-story-xmas-christmas-morning.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-4000-blue.jpg",
+  "crop": [
+   0.06,
+   0.11,
+   0.88
+  ],
+  "eyebrow": "REM-Fit 4000 Ortho Elite",
+  "h": "Wake up to a better",
+  "h2": "Christmas morning.",
+  "body": "Firm orthopaedic support from 4,000 dual-layer pocket springs."
+ },
+ {
+  "file": "2026-12-19-2030-story-xmas-treat-yourself.jpg",
+  "fmt": "story",
+  "layout": "full",
+  "text": "top",
+  "photo": "x-5000-pink.jpg",
+  "crop": [
+   0.245,
+   0,
+   0.375
+  ],
+  "eyebrow": "This Christmas",
+  "h": "Treat yourself.",
+  "body": "You've earned a proper night's sleep.",
+  "size": 104
+ },
+ {
+  "file": "2026-12-20-1030-story-xmas-edge-support.jpg",
+  "fmt": "story",
+  "layout": "full",
+  "text": "top",
+  "photo": "x-5000-side.jpg",
+  "crop": [
+   0.55,
+   0,
+   0.375
+  ],
+  "eyebrow": "REM-Fit 5000 Lux Elite",
+  "h": "Support, right to the edge.",
+  "body": "Encapsulated edge support, so there's no roll-off at the sides."
+ },
+ {
+  "file": "2026-12-21-1030-story-xmas-silent-nights.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-4000-pale.jpg",
+  "crop": [
+   0.05,
+   0.12,
+   0.87
+  ],
+  "eyebrow": "Silent nights",
+  "h": "Pocket springs that",
+  "h2": "move independently.",
+  "body": "Partner motion isolation in the REM-Fit 4000 Ortho Elite."
+ },
+ {
+  "file": "2026-12-21-1800-story-xmas-5000-reasons.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-5000-pink-sq.jpg",
+  "crop": [
+   0.03,
+   0.08,
+   0.92
+  ],
+  "eyebrow": "REM-Fit 5000 Lux Elite",
+  "h": "5,000 reasons to",
+  "h2": "look forward to bed.",
+  "body": "5,000 dual-layer pocket springs, to be exact."
+ },
+ {
+  "file": "2026-12-22-1030-story-xmas-like-it-firm.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-4000-sparkle.jpg",
+  "crop": [
+   0.13,
+   0.26,
+   0.73
+  ],
+  "eyebrow": "REM-Fit 4000 Ortho Elite",
+  "h": "Like it firm?",
+  "body": "Firm orthopaedic tension: 9 out of 10 on our scale. Rated to 20 stone per sleeper.",
+  "size": 100
+ },
+ {
+  "file": "2026-12-22-1800-story-xmas-cool-calm.jpg",
+  "fmt": "story",
+  "layout": "full",
+  "text": "top",
+  "photo": "x-5000-gold.jpg",
+  "crop": [
+   0.535,
+   0,
+   0.375
+  ],
+  "eyebrow": "REM-Fit 5000 Lux Elite",
+  "h": "Cool, calm and collected.",
+  "body": "Deep open-cell memory foam that keeps air moving while you sleep."
+ },
+ {
+  "file": "2026-12-23-1030-story-xmas-award-winning.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-5000-pink-sq.jpg",
+  "crop": [
+   0.04,
+   0.1,
+   0.9
+  ],
+  "eyebrow": "Award-winning mattress brand",
+  "h": "Three reasons to trust",
+  "h2": "your sleep to REM-Fit.",
+  "awards": true,
+  "size": 72
+ },
+ {
+  "file": "2026-12-23-1800-story-xmas-two-more-sleeps.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-5000-side.jpg",
+  "crop": [
+   0.17,
+   0,
+   0.6667
+  ],
+  "eyebrow": "23 December",
+  "h": "Two more sleeps.",
+  "h2": "Make them good ones.",
+  "size": 84
+ },
+ {
+  "file": "2026-12-24-1030-story-xmas-not-a-creature.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-4000-blue.jpg",
+  "crop": [
+   0.0,
+   0.08,
+   0.92
+  ],
+  "eyebrow": "Christmas Eve",
+  "h": "Not a creature",
+  "h2": "was stirring.",
+  "body": "That's the idea.",
+  "size": 96
+ },
+ {
+  "file": "2026-12-24-1800-story-xmas-early-night.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-5000-gold-sq.jpg",
+  "crop": [
+   0.05,
+   0.12,
+   0.88
+  ],
+  "eyebrow": "Christmas Eve",
+  "h": "Early night tonight?",
+  "body": "He only comes when you're asleep.",
+  "size": 92
+ },
+ {
+  "file": "2026-12-25-1030-story-xmas-merry-christmas.jpg",
+  "fmt": "story",
+  "layout": "panel",
+  "photo": "x-5000-pink-sq.jpg",
+  "crop": [
+   0.0,
+   0.05,
+   0.95
+  ],
+  "eyebrow": "Merry Christmas",
+  "h": "From all of us",
+  "h2": "at REM-Fit.",
+  "body": "Wishing you a peaceful day and a very good night's sleep.",
+  "size": 92
+ },
+ {
+  "file": "2026-12-25-1800-story-xmas-heavenly-peace.jpg",
+  "fmt": "story",
+  "layout": "full",
+  "text": "top",
+  "photo": "x-4000-sparkle.jpg",
+  "crop": [
+   0.29,
+   0,
+   0.5625
+  ],
+  "eyebrow": "Christmas night",
+  "h": "Sleep in heavenly peace.",
+  "body": "Merry Christmas from REM-Fit.",
+  "size": 96
+ },
+ {
+  "file": "2026-12-21-1900-grid-xmas-gift-of-sleep.jpg",
+  "fmt": "grid",
+  "layout": "panel",
+  "photo": "x-5000-gold.jpg",
+  "crop": [
+   0.05,
+   0,
+   0.9
+  ],
+  "eyebrow": "Award-winning mattress brand",
+  "h": "The gift of",
+  "h2": "a great night's sleep.",
+  "awards": true,
+  "size": 68
+ },
+ {
+  "file": "2026-12-23-1900-grid-xmas-winter-nights.jpg",
+  "fmt": "grid",
+  "layout": "panel",
+  "photo": "x-4000-pale.jpg",
+  "crop": [
+   0,
+   0.2,
+   1.0
+  ],
+  "eyebrow": "REM-Fit 4000 Ortho Elite",
+  "h": "Firm support for",
+  "h2": "long winter nights.",
+  "body": "4,000 dual-layer orthopaedic pocket springs. Rated to 20 stone per sleeper."
+ },
+ {
+  "file": "2026-12-25-1900-grid-xmas-merry-christmas.jpg",
+  "fmt": "grid",
+  "layout": "panel",
+  "photo": "x-5000-pink.jpg",
+  "crop": [
+   0.05,
+   0,
+   0.9
+  ],
+  "eyebrow": "Merry Christmas",
+  "h": "From all of us",
+  "h2": "at REM-Fit.",
+  "body": "Wishing you a peaceful day and a very good night's sleep."
+ }
+]

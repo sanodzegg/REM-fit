@@ -1,0 +1,9 @@
+{"scenes": [
+ {"type": "pan", "photo": "x-5000-gold.jpg", "from": [0.13, 0, 0.375], "to": [0.30, 0, 0.375], "dur": 3.4, "eyebrow": "This Christmas",
+  "lines": [["Give yourself the gift", false], ["of a great night's sleep.", true]], "size": 76},
+ {"type": "pan", "photo": "x-5000-side.jpg", "from": [0.56, 0.06, 0.34], "to": [0.44, 0.02, 0.36], "dur": 3.0, "eyebrow": "REM-Fit 5000 Lux Elite",
+  "lines": [["5,000 dual-layer", false], ["pocket springs.", true]], "size": 100},
+ {"type": "pan", "photo": "x-5000-pink.jpg", "from": [0.245, 0, 0.375], "to": [0.30, 0.1, 0.33], "dur": 3.0, "eyebrow": "REM-Fit 5000 Lux Elite",
+  "lines": [["Deep open-cell", false], ["memory foam", false], ["that keeps air moving.", true]], "size": 84},
+ {"type": "panel", "photo": "x-5000-gold-sq.jpg", "from": [0.02, 0.07, 0.93], "to": [0.06, 0.11, 0.86], "dur": 3.6, "eyebrow": "Award-winning mattress brand",
+  "lines": [["Sleep well", false], ["this Christmas.", true]], "size": 84, "awards": true}]}

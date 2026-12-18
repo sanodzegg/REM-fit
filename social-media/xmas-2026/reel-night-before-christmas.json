@@ -1,0 +1,9 @@
+{"scenes": [
+ {"type": "pan", "photo": "x-4000-blue.jpg", "from": [0.02, 0, 0.5625], "to": [0.26, 0, 0.5625], "dur": 3.2, "eyebrow": "Christmas Eve",
+  "lines": [["’Twas the night", false], ["before Christmas,", true]], "size": 96},
+ {"type": "pan", "photo": "x-4000-sparkle.jpg", "from": [0.26, 0, 0.5625], "to": [0.31, 0.06, 0.52], "dur": 2.8, "eyebrow": "Christmas Eve",
+  "lines": [["when all through", false], ["the house", true]], "size": 96},
+ {"type": "pan", "photo": "x-5000-gold-sq.jpg", "from": [0.05, 0, 0.5625], "to": [0.30, 0, 0.5625], "dur": 3.2, "eyebrow": "Christmas Eve",
+  "lines": [["not a creature", false], ["was stirring.", true]], "size": 96, "small": "From ‘A Visit from St. Nicholas’, 1823"},
+ {"type": "panel", "photo": "x-5000-pink-sq.jpg", "from": [0.0, 0.05, 0.95], "to": [0.04, 0.09, 0.88], "dur": 3.6, "eyebrow": "Merry Christmas",
+  "lines": [["Sleep well tonight.", false], ["From all of us at REM-Fit.", true]], "size": 72}]}
