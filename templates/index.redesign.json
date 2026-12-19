@@ -475,6 +475,126 @@
         "heading": "Everything else your bed needs.",
         "text": "Buy a base with your mattress and save up to £200. Pillows and protectors get cheaper the more you add."
       }
+    },
+    "sleep": {
+      "type": "rf-sleep",
+      "blocks": {
+        "cooling": {
+          "type": "bar",
+          "settings": {
+            "title": "Want a mattress that regulates temperature",
+            "value": "84"
+          }
+        },
+        "firm_back_pain": {
+          "type": "bar",
+          "settings": {
+            "title": "Firm mattress shoppers who report back pain",
+            "value": "84.5"
+          }
+        },
+        "back_pain": {
+          "type": "bar",
+          "settings": {
+            "title": "Report back pain overall",
+            "value": "77"
+          }
+        },
+        "side_sleepers": {
+          "type": "bar",
+          "settings": {
+            "title": "Sleep on their side",
+            "value": "65.8"
+          }
+        },
+        "not_enough": {
+          "type": "stat",
+          "settings": {
+            "figure": "72%",
+            "text": "of Brits aren't getting enough sleep",
+            "link_label": "UK sleep statistics",
+            "link": "shopify://pages/uk-sleep-statistics"
+          }
+        },
+        "cost": {
+          "type": "stat",
+          "settings": {
+            "figure": "£40bn",
+            "text": "yearly cost of poor sleep to the UK economy",
+            "link_label": "UK sleep statistics",
+            "link": "shopify://pages/uk-sleep-statistics"
+          }
+        },
+        "pain": {
+          "type": "stat",
+          "settings": {
+            "figure": "77%",
+            "text": "report back pain",
+            "link_label": "Back pain and mattresses",
+            "link": "shopify://pages/back-pain-mattress-data"
+          }
+        },
+        "all_stats": {
+          "type": "stat",
+          "settings": {
+            "figure": "50+",
+            "text": "sleep statistics, each with its source",
+            "link_label": "Read them all",
+            "link": "shopify://pages/uk-sleep-statistics"
+          }
+        },
+        "single": {
+          "type": "guide",
+          "settings": {
+            "title": "Single",
+            "icon": "single",
+            "width": 90,
+            "length": 190,
+            "link": "/blogs/all/single-bed-size-uk"
+          }
+        },
+        "double": {
+          "type": "guide",
+          "settings": {
+            "title": "Double",
+            "icon": "double",
+            "width": 135,
+            "length": 190,
+            "link": "/blogs/all/double-bed-size-uk"
+          }
+        },
+        "king": {
+          "type": "guide",
+          "settings": {
+            "title": "King",
+            "icon": "king",
+            "width": 150,
+            "length": 200,
+            "link": "/blogs/all/king-size-bed-dimensions"
+          }
+        }
+      },
+      "block_order": [
+        "cooling",
+        "firm_back_pain",
+        "back_pain",
+        "side_sleepers",
+        "not_enough",
+        "cost",
+        "pain",
+        "all_stats",
+        "single",
+        "double",
+        "king"
+      ],
+      "settings": {
+        "eyebrow": "Original research, 2026",
+        "heading": "We asked 105,165 UK sleepers how they sleep.",
+        "highlight": "105,165",
+        "text": "Real answers from real mattress shoppers, not industry surveys or manufacturer claims. Here is what stood out.",
+        "source": "Source: REM-Fit UK sleeper preferences and back pain studies 2026, 105,165 respondents.",
+        "guides_heading": "Bed size guides"
+      }
     }
   },
   "order": [
@@ -483,6 +603,7 @@
     "range",
     "inside",
     "reviews",
-    "bed"
+    "bed",
+    "sleep"
   ]
 }

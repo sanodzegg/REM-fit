@@ -34,8 +34,8 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 4 | Shop the range (shop by sleeper) | Built, 10 Dec | `rf-range`, in `index.redesign.json` after the awards with the five hybrids. Checked at 390, 768 and 1440. Best value photo still to pick (open item 25) |
 | 5 | What's inside | Built, 11 Dec | `rf-inside`, in `index.redesign.json` after shop the range with the canvas parts and facts. Checked at 390, 768, 1100, 1280 and 1440. Sharper cutaway photo still to upload (open item 28) |
 | 6 | Reviews | Built, 11 Dec | `rf-reviews`, in `index.redesign.json` after what's inside with the canvas's four reviews. Checked at 390, 768 and 1440. Review picks and the 100,000 claim still to confirm (open items 30 and 31) |
-| 7 | Complete the bed | Waiting for prompt | |
-| 8 | Sleep, researched | Waiting for prompt | |
+| 7 | Complete the bed | Built, 19 Dec | `rf-bed`, in `index.redesign.json` after the reviews with five categories |
+| 8 | Sleep, researched | Built, 19 Dec | `rf-sleep`, in `index.redesign.json` after complete the bed with the canvas's findings. Checked at 320, 390, 768, 1100, 1280 and 1440. Copy still to confirm (open item 32) |
 | 9 | Footer with SEO text | Waiting for prompt | |
 | 10 | Switch over to live | Not started | See the checklist below |
 
@@ -48,7 +48,7 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | File | What it does |
 |---|---|
 | [layout/redesign.liquid](layout/redesign.liquid) | Clean layout: Nunito, tokens, `rf-base.css`, tracking copied from `theme.liquid`, then the header group, `content_for_layout` and the footer group. No Booster CSS, `booster.js` or jQuery. |
-| [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. Holds the hero, the awards and promises, shop the range, what's inside and the reviews. |
+| [templates/index.redesign.json](templates/index.redesign.json) | The redesigned homepage, using `"layout": "redesign"`. Holds the hero, the awards and promises, shop the range, what's inside, the reviews, complete the bed and sleep, researched. |
 | [sections/rf-header-group.json](sections/rf-header-group.json) | "Redesign header" section group. Holds the announcement bar (four default messages) and the nav (five Mega menu blocks seeded from the canvas). |
 | [sections/rf-announcement-bar.liquid](sections/rf-announcement-bar.liquid) | Announcement bar (topbar). Class prefix `rf-ab`. Loads its own CSS and JS. |
 | [assets/rf-announcement-bar.css](assets/rf-announcement-bar.css) / [.js](assets/rf-announcement-bar.js) | Topbar styles, and the `<rf-announcement-bar>` custom element that runs the rotation. |
@@ -65,6 +65,11 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [assets/rf-inside.css](assets/rf-inside.css) / [.js](assets/rf-inside.js) | What's inside styles, and the `<rf-inside>` custom element (pins, part list, arrows, editor block selection). |
 | [sections/rf-reviews.liquid](sections/rf-reviews.liquid) | Reviews, "Sleepers say it best": copy, Trustpilot line and arrows beside a deck of review cards. Class prefix `rf-reviews`. |
 | [assets/rf-reviews.css](assets/rf-reviews.css) / [.js](assets/rf-reviews.js) | Reviews styles, and the `<rf-reviews>` custom element (arrows, counter, editor block selection). |
+| [sections/rf-bed.liquid](sections/rf-bed.liquid) | Complete the bed: a rail of category photo cards. Class prefix `rf-bed`. |
+| [assets/rf-bed.css](assets/rf-bed.css) | Complete the bed styles. No JavaScript. |
+| [sections/rf-sleep.liquid](sections/rf-sleep.liquid) | Sleep, researched: copy and bed size guides beside the research bars, stat tiles below. Class prefix `rf-sleep`. |
+| [assets/rf-sleep.css](assets/rf-sleep.css) / [.js](assets/rf-sleep.js) | Sleep, researched styles, and the `<rf-sleep>` custom element (the heading's number counts up and the bars grow, once each). |
+| `assets/rf-size-single.svg`, `-double.svg`, `-king.svg` | Size guide icons, from the user's artwork. |
 | [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer, the hero and the reviews. |
 | [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
@@ -114,6 +119,8 @@ The client must be able to run these sections from the theme editor, without bei
 | Awards and promises | Heading and text. Big tile: photo (with focal point), partner logo, big number and the word after it, title, text, link text and link. Up to 4 tiles as blocks: Promise (big number, word after it, title, text, link text, link) and one Award badges block (up to 4 badges picked from the store's Award entries, title, link text, link). Promise colours follow their order (orange, lavender, purple); the badges tile is always lavender. |
 | What's inside | Heading and text, cutaway photo (else the built-in one) and its label. Part blocks: name, label, text, and the pin's place on the photo (across and down, in %). Fact blocks: bold text and text. |
 | Reviews | Heading and text. Trustpilot line: on or off, score word, rating, review count, link. Up to 8 Review blocks: big quote, review, name and the line under the name. Card colours follow their order (orange, white, purple, peach). |
+| Complete the bed | Heading and text. Up to 6 Category blocks: name, text, products (for the "from" price), photo, badge and whether it's orange, link text and link. |
+| Sleep, researched | Small line, heading and which part of it is orange, text, source line, heading over the size guides. Up to 6 Bar blocks (finding, percentage), 4 Stat blocks (big number, text, link text, link) and 5 Size guide blocks (bed size, icon, width, length, link). The first bar and the first stat are orange. |
 | Shop the range | Heading and text. Button text, monthly price on or off, heading over the other mattresses, compare link text and URL. Auto-advance through the tabs on or off, and seconds per tab (3 to 10). Up to 6 Sleeper blocks, one per tab: tab name, mattress (product picker), photo (else the product's main image), award line, three reasons, tile tag. Name, price, monthly price and firmness come from the product. |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
@@ -189,6 +196,7 @@ Where the content comes from (the same fields and bands as the nav cards):
 
 Behaviour:
 - Tapping a chip shows that mattress's name, price and button. Every mattress's details are in the page; only the chosen one shows. The details share one grid cell, so the area keeps the tallest one's height and nothing below jumps; the shown one sits at the top of it.
+- The name and price sit above the buttons for every mattress at every width (user's request, 19 Dec). From 700px they used to share a row, and only wrapped for the longer ones.
 - Auto-advance (mattresses and photos, each with its own on/off and speed) pauses while hovered or off screen, stops for good on a tap, swipe, dot or tab, and never runs with reduced motion. While the mattresses auto-advance the live region is off.
 - Every animated piece rests in its final state, so with reduced motion (rf-base.css turns all animation off) everything simply shows.
 - Theme editor: selecting a Photo block in the sidebar slides to that photo.
@@ -269,6 +277,26 @@ Deliberate readings of DESIGN.md and the canvas:
 - **Trustpilot line** is the hero's ("Excellent" then "4.2 out of 5 from 2,914+ Trustpilot reviews", linking to Trustpilot). The canvas says "Excellent, 4.2 out of 5 from 2,745+ reviews".
 - **The big quote and the review both sit in the `blockquote`**, and the name is the `figcaption`, so screen readers hear it as one quoted review.
 
+**Sleep, researched.** Built from DESIGN.md 7 ("Research bars", "Stat tiles") and the canvas board "Sleep, researched, Findings" (`SleepBars.dc.html`, `sleep.css`; the Homepage board has the same markup), on the 19 Dec prompt. Structure and styling follow the reviews and complete the bed.
+
+Layout:
+- Lavender, between the purple complete the bed and the purple-deep footer. Research H2 size (40 / 56 / 72px).
+- Phones and tablets: copy, size guides, bars, then the tiles. Desktop: copy 5fr, bars 7fr, gap 64px, tiles across the full width 32px below.
+- Tiles sit two to a row on phones (a last one alone spans its row) and all in one row from 700px.
+- Size guide icons are the user's artwork (19 Dec), 32px tall, picked per block: single, double or king. The white background and rounded frame were taken out of the files and the view cropped to the bed, because at pill size the framed bed was about 15px tall. The bed itself is unchanged.
+
+Behaviour:
+- The heading's orange number counts up from 0 (3.2s, slowing down towards the end) and the bars grow (1.1s), each once per page load, when first seen (user's request, 19 Dec). The canvas plays the bars on load, which nobody would see this far down the page. Both rest in their final state, so without JavaScript or with reduced motion they simply show.
+- The running count is drawn over the real number, which stays in place, so the heading never re-wraps and screen readers read the real number. It only counts when the orange part of the heading is a plain number.
+
+Where the content comes from:
+- The copy and figures are the canvas's. Checked on 19 Dec against `/pages/uk-sleep-statistics`, `/pages/uk-sleeper-preferences` and `/pages/back-pain-mattress-data`, and they match. Those pages say "next update: January 2027", so update the blocks then.
+- Tiles link to the statistics and back pain pages. Size guides link to the single, double and king blog posts.
+
+Deliberate readings of DESIGN.md and the canvas:
+- **Highlighted number is `--rf-orange-text`**, not the canvas's `--rf-orange`, as in `rf-base.css`.
+- **Orange tile text is all ink**, as on the hero quiz card. The canvas's purple link (4.1:1) fails at 13px.
+
 ### Nav data setup
 
 **Menus** (Online Store, Navigation, Add menu). The menu name sets the handle the section uses, so use these names exactly.
@@ -339,6 +367,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 29 | **What's inside copy.** The parts, labels and facts are the canvas's. Confirm the claims: "every hybrid is built from the same five parts" (the Natural Lux uses wool instead of foam), the zoned comfort layer, "up to 5000" springs, CertiPUR foams throughout and 25cm deep across the whole range. | Laurie | Open |
 | 30 | **Which reviews.** The four reviews are the canvas's, real Trustpilot reviews, but they name old products (Ortho 500, 400, 600 Lux Elite). Pick reviews of current mattresses if wanted, and check we may quote them with first names. Swap them in the theme editor (Reviews, Review blocks). | Laurie | Open |
 | 31 | **"Over 100,000 people sleep on a REM-Fit".** The reviews text is the canvas's. Confirm the figure. | Laurie | Open |
+| 32 | **Sleep, researched copy.** Confirm three lines. "72% of Brits aren't getting enough sleep" is under 7 hours a night on the statistics page. "£40bn yearly cost" is "up to £40 billion" in that page's summary. The source line says 105,165 respondents, but the pages work out each percentage from the people who answered that question (102,497 for back pain, for example). | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -391,3 +420,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **11 Dec 2026, night, later.** Reviews, user's follow-up: swipe on touch screens. Fixed the arrows flickering when hovered from below or the sides. The 1px hover lift moved the button off a pointer resting on its lower edge (all 17 test points along it lost hover), so hover dropped and came back on and off. `.rf-btn`, `.rf-icon-btn` and `.rf-link` in `rf-base.css` now have a 2px invisible ring that keeps the hover area still (17 of 17 stay hovered), which also fixes the hero, shop the range and mega menu promo buttons. The same pattern still lifts the awards tiles (3px), mega menu cards (4px), the nav quiz pill and the topbar arrows.
 - **11 Dec 2026, night, latest.** Same hover fix for the rest, on the user's request. The topbar link and arrows and the nav quiz pill get the 2px ring. Mega menu cards now lift when their list item (`rf-mm__cell`, which doesn't move) is hovered. Awards tiles get a 4px ring; the tile no longer clips its content (the ring would be clipped), so the big tile's photo layer clips itself to the rounded corners. Checked: every test point along each lower edge stays hovered when lifted (awards tiles, topbar arrow, quiz, three mega cards), nothing spills out of a tile at 320, 390, 768, 1100 or 1440, the quiz ring stays 10px clear of the next icon. The topbar has no linked message yet, so its link wasn't tested on the page.
 - **12 Dec 2026.** Hero rebuilt to the redesigned canvas hero "C. Collage" (user's prompt: the new version on the canvas). Gauge and drag removed; chips sit on the purple; new highlight pill above the H1; new orange quiz card with example answer tags (seeded with the nav's Typeform link); photos move into a smaller tile under the card with the award plate top-left; animated background (shrinking circle, shine, scattering dots and rings) and a staggered rise-in. Copy on the card is ink and says 10% off (see the hero notes). Checked with headless Chrome at 768, 1100, 1280 and 1440; tags kept in the flow below 1360px after they ran over the quiz heading at 1280. Phone width still to check in a real browser. Theme check clean for the hero.
+- **19 Dec 2026.** Complete the bed (`rf-bed`) added after the reviews, with five categories.
+- **19 Dec 2026, later.** Built Sleep, researched (`rf-sleep`, user's prompt: the canvas findings board) and put it in `index.redesign.json` after complete the bed, with the canvas's four bars, four stats and three size guides. Checked on local theme dev with headless Chrome at 320, 390, 768, 1100, 1280 and 1440: canvas sizes, bars wait and then grow, reduced motion shows them straight away, no sideways scroll, no script errors from the section. Theme check clean for the new files. New open item 32.
+- **19 Dec 2026, later still.** Sleep, researched, user's follow-up: the user's bed icons in the size guides and a count-up on the heading's number. Checked at 390 and 1440 with headless Chrome: counts once, doesn't replay when scrolled away and back, heading height never changes, reduced motion shows the final number. Theme check clean for the new files.
+- **19 Dec 2026, evening.** Count-up slowed from 1.6s to 3.2s with a gentler finish. Hero: every mattress's name and price now sit above its buttons, so the layout no longer switches between a row and a stack. Checked at 390, 768, 1100 and 1440 with headless Chrome: same position for all four mattresses, hero height doesn't change between them.

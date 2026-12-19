@@ -1,0 +1,101 @@
+/* Sleep, researched (sections/rf-sleep.liquid). DESIGN.md 7 "Research bars", "Stat tiles" and the approved canvas
+   board "Sleep, researched, Findings" (SleepBars.dc.html, sleep.css). Needs redesign.tokens.css and rf-base.css first.
+   Class prefix: rf-sleep. */
+
+.rf-sleep__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+
+/* ---------- Copy: eyebrow, heading at the research H2 size, lead, bed size guides ---------- */
+.rf-sleep__copy { display: flex; flex-direction: column; gap: 28px; }
+.rf-sleep__k { font-size: 14px; }
+.rf-sleep__h { font-size: 40px; line-height: 1; }
+.rf-sleep__k + .rf-sleep__h { margin-top: 8px; }
+.rf-sleep__h .rf-hl { font-variant-numeric: tabular-nums; }
+/* While rf-sleep.js counts the number up, the running count sits over the real one, which keeps its place in the line
+   and stays what screen readers read. */
+.rf-sleep__h .rf-hl[data-count] { display: inline-block; position: relative; color: transparent; }
+.rf-sleep__h .rf-hl[data-count]::after { content: attr(data-count); position: absolute; left: 0; top: 0; color: var(--rf-c-hl); }
+.rf-sleep__lead { max-width: 32em; margin-top: 14px; padding-bottom: 0; }
+
+.rf-sleep__guides { display: flex; flex-direction: column; gap: 10px; }
+.rf-sleep__guides-h { font-size: 15px; font-weight: 900; color: var(--rf-purple); }
+.rf-sleep__guides-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.rf-sleep__guide {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 12px;
+  border-radius: var(--rf-r-pill); background: var(--rf-white); color: var(--rf-purple);
+  font-size: 14px; line-height: 1.3; font-weight: 800; font-variant-numeric: tabular-nums;
+  transition: background-color var(--rf-fast);
+}
+.rf-sleep__bed { flex: none; height: 32px; }
+@media (hover: hover) { a.rf-sleep__guide:hover { background: var(--rf-lav-200); } }
+
+/* ---------- Research bars ----------
+   The bars rest at full length. rf-sleep.js holds them at zero below the screen (data-bars="wait") and lets them
+   grow as they scroll in (data-bars="grow"). */
+.rf-sleep__bars {
+  display: flex; flex-direction: column; gap: 18px; padding: 22px;
+  border-radius: var(--rf-r-lg); background: var(--rf-white);
+}
+.rf-sleep__list { display: flex; flex-direction: column; gap: inherit; }
+.rf-sleep__bar { display: flex; flex-direction: column; gap: 8px; }
+.rf-sleep__row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.rf-sleep__label { font-size: 15px; line-height: 1.35; font-weight: 800; color: var(--rf-ink-strong); }
+.rf-sleep__value {
+  flex: none; font-size: 24px; font-weight: 900; letter-spacing: -.02em; color: var(--rf-purple);
+  font-variant-numeric: tabular-nums;
+}
+.rf-sleep__track { display: block; height: 14px; border-radius: 7px; background: var(--rf-lav-tint); overflow: hidden; }
+.rf-sleep__fill {
+  display: block; height: 100%; border-radius: inherit; background: var(--rf-purple); transform-origin: left;
+}
+.rf-sleep__bar:first-child .rf-sleep__fill { background: var(--rf-orange); }
+[data-bars="wait"] .rf-sleep__fill { transform: scaleX(0); }
+[data-bars="grow"] .rf-sleep__fill { animation: rf-sleep-grow 1.1s var(--rf-ease) both; }
+@keyframes rf-sleep-grow { from { transform: scaleX(0); } }
+.rf-sleep__source { font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--rf-ink-muted); }
+
+/* ---------- Stat tiles: the first is orange, the rest purple ---------- */
+.rf-sleep__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rf-sleep__cell { display: flex; min-width: 0; }
+.rf-sleep__tile {
+  position: relative; flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: 18px; border-radius: var(--rf-r-card);
+  background: var(--rf-purple); color: var(--rf-white);
+  transition: transform .25s var(--rf-ease);
+}
+/* Keeps the hover area still while the tile lifts 3px, so its edge doesn't flicker (rf-base.css, Buttons) */
+a.rf-sleep__tile::after { content: ''; position: absolute; inset: -4px; border-radius: inherit; }
+.rf-sleep__fig {
+  font-size: 34px; line-height: .95; font-weight: 900; letter-spacing: var(--rf-track-display);
+  font-variant-numeric: tabular-nums;
+}
+.rf-sleep__text { font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--rf-lav-soft); }
+.rf-sleep__more { margin-top: auto; padding-top: 8px; font-size: 13px; line-height: 1.4; font-weight: 900; color: var(--rf-peach); }
+.rf-sleep__cell:first-child .rf-sleep__tile { background: var(--rf-orange); color: var(--rf-ink); }
+.rf-sleep__cell:first-child :is(.rf-sleep__text, .rf-sleep__more) { color: var(--rf-ink); }
+@media (hover: hover) { a.rf-sleep__tile:hover { transform: translateY(-3px); } }
+
+/* Theme editor only: no bars yet */
+.rf-sleep__note { font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
+
+/* ---------- Phones: a tile left alone in its row spans it ---------- */
+@media (max-width: 699px) {
+  .rf-sleep__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---------- Tablet 700px+ ---------- */
+@media (min-width: 700px) {
+  .rf-sleep__h { font-size: 56px; }
+  .rf-sleep__bars { gap: 22px; padding: 32px; }
+  .rf-sleep__tiles { grid-template-columns: repeat(var(--rf-sleep-n), minmax(0, 1fr)); }
+}
+
+/* ---------- Desktop 1100px+: copy 5fr, bars 7fr, tiles across the full width ---------- */
+@media (min-width: 1100px) {
+  .rf-sleep__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+  .rf-sleep__copy { gap: 24px; }
+  .rf-sleep__copy:only-child, .rf-sleep__tiles { grid-column: 1 / -1; }
+  .rf-sleep__h { font-size: 72px; line-height: .96; }
+  .rf-sleep__bars { gap: 26px; padding: 44px; }
+  .rf-sleep__label { font-size: 17px; }
+  .rf-sleep__value { font-size: 30px; }
+}

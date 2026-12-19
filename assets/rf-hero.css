@@ -213,7 +213,7 @@
   .rf-hero__sub { font-size: 18px; }
   .rf-hero__chip { align-items: flex-start; min-height: 64px; padding: 10px 14px; }
   .rf-hero__chip-l { display: block; }
-  .rf-hero__read { flex-direction: row; flex-wrap: wrap; align-items: flex-end; align-content: flex-start; justify-content: space-between; gap: 16px 24px; }
+  .rf-hero__read { gap: 16px; }
 
   .rf-hero__side { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
   .rf-hero--no-quiz .rf-hero__side, .rf-hero--no-pic .rf-hero__side { grid-template-columns: minmax(0, 1fr); }

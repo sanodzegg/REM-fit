@@ -1,0 +1,366 @@
+{%- liquid
+  assign bars = section.blocks | where: 'type', 'bar'
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign guides = section.blocks | where: 'type', 'guide'
+
+  assign heading = section.settings.heading | escape
+  assign highlight = section.settings.highlight | strip | escape
+  if highlight != blank
+    assign marked = '<span class="rf-hl">' | append: highlight | append: '</span>'
+    assign heading = heading | replace_first: highlight, marked
+  endif
+-%}
+
+{{ 'rf-sleep.css' | asset_url | stylesheet_tag }}
+
+<section class="rf rf-bg-lav rf-section rf-sleep" aria-labelledby="RfSleepHeading-{{ section.id }}">
+  <rf-sleep class="rf-wrap rf-sleep__in">
+    <div class="rf-sleep__copy">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="rf-eyebrow rf-sleep__k">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="rf-h2 rf-sleep__h" id="RfSleepHeading-{{ section.id }}">{{ heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="rf-lead rf-sleep__lead">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if guides.size > 0 -%}
+        <div class="rf-sleep__guides">
+          {%- if section.settings.guides_heading != blank -%}
+            <h3 class="rf-sleep__guides-h">{{ section.settings.guides_heading | escape }}</h3>
+          {%- endif -%}
+          <ul class="rf-sleep__guides-row" role="list">
+            {%- for block in guides -%}
+              {%- liquid
+                assign b = block.settings
+                assign tag = 'span'
+                if b.link != blank
+                  assign tag = 'a'
+                endif
+                assign icon = b.icon | default: 'double'
+                case icon
+                  when 'single'
+                    assign icon_w = 20
+                  when 'king'
+                    assign icon_w = 31
+                  else
+                    assign icon_w = 28
+                endcase
+                assign icon_file = 'rf-size-' | append: icon | append: '.svg'
+              -%}
+              <li {{ block.shopify_attributes }}>
+                <{{ tag }} class="rf-sleep__guide"{% if tag == 'a' %} href="{{ b.link }}"{% endif %}>
+                  <img class="rf-sleep__bed" src="{{ icon_file | asset_url }}" width="{{ icon_w }}" height="32" alt="" loading="lazy">
+                  <span>{% if b.title != blank %}{{ b.title | escape }}, {% endif %}{{ b.width }} x {{ b.length }}cm</span>
+                </{{ tag }}>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if bars.size > 0 -%}
+      <div class="rf-sleep__bars">
+        <ul class="rf-sleep__list" role="list">
+          {%- for block in bars -%}
+            {%- liquid
+              assign b = block.settings
+              assign value = b.value | remove: '%' | strip
+              assign width = value | times: 1.0 | at_least: 0 | at_most: 100
+            -%}
+            <li class="rf-sleep__bar" {{ block.shopify_attributes }}>
+              <span class="rf-sleep__row">
+                <span class="rf-sleep__label">{{ b.title | escape }}</span>
+                {% if value != blank %}<b class="rf-sleep__value">{{ value | escape }}%</b>{% endif %}
+              </span>
+              <span class="rf-sleep__track" aria-hidden="true"><span class="rf-sleep__fill" style="width: {{ width }}%"></span></span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.source != blank -%}
+          <p class="rf-sleep__source">{{ section.settings.source | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- elsif request.design_mode -%}
+      <p class="rf-sleep__note" role="note">Add a Bar block for each finding.</p>
+    {%- endif -%}
+
+    {%- if stats.size > 0 -%}
+      <ul class="rf-sleep__tiles" role="list" style="--rf-sleep-n: {{ stats.size }}">
+        {%- for block in stats -%}
+          {%- liquid
+            assign b = block.settings
+            assign tag = 'div'
+            if b.link != blank
+              assign tag = 'a'
+            endif
+          -%}
+          <li class="rf-sleep__cell" {{ block.shopify_attributes }}>
+            <{{ tag }} class="rf-sleep__tile"{% if tag == 'a' %} href="{{ b.link }}"{% endif %}>
+              {% if b.figure != blank %}<b class="rf-sleep__fig">{{ b.figure | escape }}</b>{% endif %}
+              {% if b.text != blank %}<span class="rf-sleep__text">{{ b.text | escape }}</span>{% endif %}
+              {% if tag == 'a' and b.link_label != blank %}<span class="rf-sleep__more">{{ b.link_label | escape }}</span>{% endif %}
+            </{{ tag }}>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </rf-sleep>
+</section>
+
+<script src="{{ 'rf-sleep.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Sleep, researched",
+  "tag": "div",
+  "class": "rf-sleep-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "default": "Original research, 2026"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We asked 105,165 UK sleepers how they sleep."
+    },
+    {
+      "type": "text",
+      "id": "highlight",
+      "label": "Orange part of the heading",
+      "default": "105,165",
+      "info": "Type it exactly as it appears in the heading."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Real answers from real mattress shoppers, not industry surveys or manufacturer claims. Here is what stood out."
+    },
+    {
+      "type": "text",
+      "id": "source",
+      "label": "Source line under the bars",
+      "default": "Source: REM-Fit UK sleeper preferences and back pain studies 2026, 105,165 respondents."
+    },
+    {
+      "type": "text",
+      "id": "guides_heading",
+      "label": "Heading over the size guides",
+      "default": "Bed size guides"
+    },
+    {
+      "type": "header",
+      "content": "Bars, stats and size guides"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add these as blocks. The first bar and the first stat are orange."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bar",
+      "name": "Bar",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Finding",
+          "default": "Sleep on their side"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Percentage",
+          "default": "50",
+          "info": "A number from 0 to 100, like 65.8."
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "figure",
+          "label": "Big number",
+          "info": "Keep it short, like 72% or £40bn."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "guide",
+      "name": "Size guide",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bed size",
+          "default": "Double"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "single", "label": "Single" },
+            { "value": "double", "label": "Double" },
+            { "value": "king", "label": "King" }
+          ],
+          "default": "double"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "Width",
+          "min": 60,
+          "max": 200,
+          "step": 5,
+          "unit": "cm",
+          "default": 135
+        },
+        {
+          "type": "range",
+          "id": "length",
+          "label": "Length",
+          "min": 160,
+          "max": 220,
+          "step": 5,
+          "unit": "cm",
+          "default": 190
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 15,
+  "presets": [
+    {
+      "name": "Sleep, researched",
+      "blocks": [
+        {
+          "type": "bar",
+          "settings": {
+            "title": "Want a mattress that regulates temperature",
+            "value": "84"
+          }
+        },
+        {
+          "type": "bar",
+          "settings": {
+            "title": "Firm mattress shoppers who report back pain",
+            "value": "84.5"
+          }
+        },
+        {
+          "type": "bar",
+          "settings": {
+            "title": "Report back pain overall",
+            "value": "77"
+          }
+        },
+        {
+          "type": "bar",
+          "settings": {
+            "title": "Sleep on their side",
+            "value": "65.8"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "figure": "72%",
+            "text": "of Brits aren't getting enough sleep",
+            "link_label": "UK sleep statistics"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "figure": "£40bn",
+            "text": "yearly cost of poor sleep to the UK economy",
+            "link_label": "UK sleep statistics"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "figure": "77%",
+            "text": "report back pain",
+            "link_label": "Back pain and mattresses"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "figure": "50+",
+            "text": "sleep statistics, each with its source",
+            "link_label": "Read them all"
+          }
+        },
+        {
+          "type": "guide",
+          "settings": {
+            "title": "Single",
+            "icon": "single",
+            "width": 90,
+            "length": 190
+          }
+        },
+        {
+          "type": "guide",
+          "settings": {
+            "title": "Double",
+            "icon": "double",
+            "width": 135,
+            "length": 190
+          }
+        },
+        {
+          "type": "guide",
+          "settings": {
+            "title": "King",
+            "icon": "king",
+            "width": 150,
+            "length": 200
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
