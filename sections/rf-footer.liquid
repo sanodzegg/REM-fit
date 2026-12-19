@@ -1,0 +1,451 @@
+{%- liquid
+  assign cols = section.blocks | where: 'type', 'links'
+  assign seo = section.blocks | where: 'type', 'seo'
+
+  assign statement = section.settings.statement | escape
+  assign highlight = section.settings.highlight | strip | escape
+  if highlight != blank
+    assign marked = '<span class="rf-hl">' | append: highlight | append: '</span>'
+    assign statement = statement | replace_first: highlight, marked
+  endif
+
+  assign logo = section.settings.logo
+  assign logo_class = ''
+  if logo == blank
+    assign logo = settings.defaultLogo
+    assign logo_class = ' rf-foot__logo--invert'
+  endif
+
+  assign form_id = 'RfFooterNewsletter'
+  assign input_id = 'RfFooterEmail-' | append: section.id
+-%}
+{%- capture chevron -%}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>{%- endcapture -%}
+
+{%- capture social -%}
+  {%- if section.settings.show_social -%}
+    {%- if settings.sInstagram != blank %}<li><a href="{{ settings.sInstagram }}">Instagram</a></li>{% endif -%}
+    {%- if settings.sFacebook != blank %}<li><a href="{{ settings.sFacebook }}">Facebook</a></li>{% endif -%}
+    {%- if settings.sYoutube != blank %}<li><a href="{{ settings.sYoutube }}">YouTube</a></li>{% endif -%}
+    {%- if settings.sTwitter != blank %}<li><a href="{{ settings.sTwitter }}">X</a></li>{% endif -%}
+    {%- if settings.sTikTok != blank %}<li><a href="{{ settings.sTikTok }}">TikTok</a></li>{% endif -%}
+    {%- if settings.sPinterest != blank %}<li><a href="{{ settings.sPinterest }}">Pinterest</a></li>{% endif -%}
+    {%- if settings.sLinkedin != blank %}<li><a href="{{ settings.sLinkedin }}">LinkedIn</a></li>{% endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture badges -%}
+  {%- if section.settings.show_awards -%}
+    {%- if section.settings.awards != blank -%}
+      {%- for award in section.settings.awards limit: 3 -%}
+        {%- assign badge = award.badge.value -%}
+        {%- if badge != blank -%}
+          {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+          {{ badge | image_url: height: 156 | image_tag: height: 52, loading: 'lazy', alt: award_alt, class: 'rf-foot__award' }}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign handles = 'ghi-approved-2026,expert-reviews-best-mattress-2026' | split: ',' -%}
+      {%- for handle in handles -%}
+        {%- assign award = shop.metaobjects.award[handle] -%}
+        {%- assign badge = award.badge.value -%}
+        {%- if badge != blank -%}
+          {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+          {{ badge | image_url: height: 156 | image_tag: height: 52, loading: 'lazy', alt: award_alt, class: 'rf-foot__award' }}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{{ 'rf-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="rf rf-bg-deep rf-foot">
+  <rf-footer class="rf-wrap rf-foot__in">
+    {%- if statement != blank or section.settings.show_newsletter -%}
+      <div class="rf-foot__band">
+        {%- if statement != blank -%}
+          <p class="rf-foot__statement">{{ statement }}</p>
+        {%- endif -%}
+        {%- if section.settings.show_newsletter -%}
+          <div class="rf-foot__nl">
+            {%- if section.settings.nl_heading != blank -%}
+              <h2 class="rf-foot__nl-h">{{ section.settings.nl_heading | escape }}</h2>
+            {%- endif -%}
+            {%- if section.settings.nl_text != blank -%}
+              <p class="rf-foot__nl-p">{{ section.settings.nl_text | escape }}</p>
+            {%- endif -%}
+            {%- form 'customer', id: form_id -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="rf-foot__field">
+                <label class="rf-visually-hidden" for="{{ input_id }}">Email address</label>
+                <input id="{{ input_id }}" type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="Your email address" autocomplete="email" autocapitalize="off" autocorrect="off" required
+                  {%- if form.errors %} aria-invalid="true" aria-describedby="{{ form_id }}-msg"{% endif %}>
+                <button type="submit">{{ section.settings.nl_button | default: 'Subscribe' | escape }}</button>
+              </div>
+              {%- if form.posted_successfully? -%}
+                <p class="rf-foot__msg" role="status">{{ section.settings.nl_success | default: 'Thanks for subscribing.' | escape }}</p>
+              {%- elsif form.errors -%}
+                <p class="rf-foot__msg" id="{{ form_id }}-msg" role="alert">{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</p>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="rf-foot__main">
+      <div class="rf-foot__brand">
+        <a class="rf-foot__logo{{ logo_class }}" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+          {%- if logo != blank -%}
+            {{ logo | image_url: height: 90 | image_tag: height: 30, loading: 'lazy', alt: '' }}
+          {%- else -%}
+            <span class="rf-foot__logo-text">{{ shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        {%- if section.settings.payments != blank -%}
+          {%- assign payments = section.settings.payments | split: ',' -%}
+          <div>
+            <p class="rf-foot__k">Pay with</p>
+            <ul class="rf-foot__pay" role="list">
+              {%- for payment in payments -%}
+                {%- assign payment = payment | strip -%}
+                {%- if payment != blank %}<li>{{ payment | escape }}</li>{% endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        {%- if social != blank -%}
+          <div>
+            <p class="rf-foot__k">Follow us</p>
+            <ul class="rf-foot__social" role="list">{{ social }}</ul>
+          </div>
+        {%- endif -%}
+        {%- if badges != blank or section.settings.delivery != blank -%}
+          <div class="rf-foot__trust">
+            {{ badges }}
+            {%- if section.settings.delivery != blank %}<p class="rf-foot__by">{{ section.settings.delivery }}</p>{% endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if cols.size > 0 -%}
+        <nav class="rf-foot__cols" aria-label="Footer" style="--rf-foot-n: {{ cols.size }}">
+          {%- for block in cols -%}
+            {%- assign menu = block.settings.menu -%}
+            {%- if menu.links.size > 0 -%}
+              {%- assign panel_id = 'RfFooterCol-' | append: block.id -%}
+              <div class="rf-foot__col" {{ block.shopify_attributes }}>
+                <h2 class="rf-foot__col-h">{{ block.settings.title | escape }}</h2>
+                <button type="button" class="rf-foot__col-btn" aria-expanded="false" aria-controls="{{ panel_id }}" data-rf-foot-col>{{ block.settings.title | escape }}{{ chevron }}</button>
+                <div class="rf-foot__panel" id="{{ panel_id }}">
+                  <ul class="rf-foot__list" role="list">
+                    {%- for link in menu.links -%}
+                      <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </div>
+            {%- elsif request.design_mode -%}
+              <p class="rf-foot__note" role="note" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}: pick a menu with links in this block's settings.</p>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+
+    {%- if seo.size > 0 or section.settings.seo_intro != blank -%}
+      <div class="rf-foot__seo">
+        {%- if section.settings.seo_heading != blank -%}
+          <h2 class="rf-foot__seo-h">{{ section.settings.seo_heading | escape }}</h2>
+        {%- endif -%}
+        <div class="rf-foot__seo-body" id="RfFooterSeo-{{ section.id }}" style="--rf-foot-seo-n: {{ seo.size | at_least: 1 }}">
+          {%- if section.settings.seo_intro != blank -%}
+            <div class="rf-foot__rte rf-foot__seo-intro">{{ section.settings.seo_intro }}</div>
+          {%- endif -%}
+          {%- for block in seo -%}
+            <div {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank %}<h3>{{ block.settings.title | escape }}</h3>{% endif -%}
+              <div class="rf-foot__rte">{{ block.settings.text }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if seo.size > 0 -%}
+          <button type="button" class="rf-foot__more" aria-expanded="false" aria-controls="RfFooterSeo-{{ section.id }}" data-rf-foot-more><span>Read more</span><span>Read less</span></button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="rf-foot__bottom">
+      <ul class="rf-foot__legal" role="list">
+        <li>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</li>
+        {%- for link in section.settings.legal_menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.email != blank -%}
+        <a class="rf-foot__mail" href="mailto:{{ section.settings.email | strip }}">{{ section.settings.email | strip | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.fine != blank -%}
+        <div class="rf-foot__fine">{{ section.settings.fine }}</div>
+      {%- endif -%}
+    </div>
+  </rf-footer>
+</footer>
+
+<script src="{{ 'rf-footer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "class": "rf-footer-section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Statement and newsletter"
+    },
+    {
+      "type": "text",
+      "id": "statement",
+      "label": "Statement",
+      "default": "Sleep isn't just rest. It's recovery."
+    },
+    {
+      "type": "text",
+      "id": "highlight",
+      "label": "Peach part of the statement",
+      "default": "It's recovery.",
+      "info": "Type it exactly as it appears in the statement."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show the newsletter sign-up",
+      "default": true,
+      "info": "Emails are saved as subscribers in Shopify, Customers."
+    },
+    {
+      "type": "text",
+      "id": "nl_heading",
+      "label": "Newsletter heading",
+      "default": "Get exclusive discounts",
+      "visible_if": "{{ section.settings.show_newsletter }}"
+    },
+    {
+      "type": "textarea",
+      "id": "nl_text",
+      "label": "Newsletter text",
+      "default": "Subscribe for members-only offers and sleep news. No spam, unsubscribe any time.",
+      "visible_if": "{{ section.settings.show_newsletter }}"
+    },
+    {
+      "type": "text",
+      "id": "nl_button",
+      "label": "Button text",
+      "default": "Subscribe",
+      "visible_if": "{{ section.settings.show_newsletter }}"
+    },
+    {
+      "type": "text",
+      "id": "nl_success",
+      "label": "Message after signing up",
+      "default": "Thanks, you're on the list.",
+      "visible_if": "{{ section.settings.show_newsletter }}"
+    },
+    {
+      "type": "header",
+      "content": "Logo, payment and awards"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Use a white logo. Leave empty to use the Theme settings logo in white."
+    },
+    {
+      "type": "text",
+      "id": "payments",
+      "label": "Pay with",
+      "default": "PayPal, Visa, Mastercard, Amex, Klarna, Clearpay",
+      "info": "Separated by commas."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": true,
+      "info": "The links come from Theme settings, Social media."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_awards",
+      "label": "Show award badges",
+      "default": true
+    },
+    {
+      "type": "metaobject_list",
+      "id": "awards",
+      "label": "Award badges",
+      "metaobject_type": "award",
+      "limit": 3,
+      "info": "Leave empty to show Good Housekeeping and Expert Reviews."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "delivery",
+      "label": "Delivery line",
+      "default": "Delivered by <strong>DPD</strong> and <strong>Rhenus</strong>"
+    },
+    {
+      "type": "header",
+      "content": "Links and SEO text"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add a Link column block for each menu and an SEO text block for each topic."
+    },
+    {
+      "type": "text",
+      "id": "seo_heading",
+      "label": "SEO heading",
+      "default": "Better sleep, backed by science, and 100,000+ happy customers"
+    },
+    {
+      "type": "richtext",
+      "id": "seo_intro",
+      "label": "SEO introduction",
+      "default": "<p>Sleep isn't just rest, it's recovery. That's why every REM-Fit product is designed to help you fall asleep faster, stay asleep longer and wake up ready to take on the day.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Legal"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Name after the copyright year",
+      "default": "REM-Fit"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal links menu"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "default": "sales@rem-fit.co.uk"
+    },
+    {
+      "type": "richtext",
+      "id": "fine",
+      "label": "Small print",
+      "default": "<p>Zopa Bank Limited trading as DivideBuy is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority, and entered on the Financial Services Register (800542). Zopa Bank Limited (10627575) is incorporated in England and Wales and has its registered office at Zopa Bank, Level 12, 20 Water Street, Canary Wharf, London E14 5GX. VAT number 281765280.</p><p>All REM-Fit trademarks, trade names, logos and other intellectual property are the sole property of Bell Family Enterprises, LLC.</p><p>Registered company address: 167-169 Great Portland Street, London, England, W1W 5PF. Company no. 14957895, VAT no. GB448425281.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "seo",
+      "name": "SEO text",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "links",
+          "settings": {
+            "title": "Shop"
+          }
+        },
+        {
+          "type": "links",
+          "settings": {
+            "title": "Mattress sizes"
+          }
+        },
+        {
+          "type": "links",
+          "settings": {
+            "title": "Help"
+          }
+        },
+        {
+          "type": "links",
+          "settings": {
+            "title": "REM-Fit"
+          }
+        },
+        {
+          "type": "seo",
+          "settings": {
+            "title": "Hybrid and Elite mattresses",
+            "text": "<p>Looking for pressure relief without losing support? Our <a href=\"/collections/rem-fit-hybrid-mattresses\" title=\"Hybrid mattresses\">Hybrid mattresses</a> combine breathable memory foam with thousands of pocket springs to keep your spine aligned and your body cool. Want the ultimate upgrade? The Elite range takes it further with advanced cooling layers and zoned support, built for deep, uninterrupted sleep.</p>"
+          }
+        },
+        {
+          "type": "seo",
+          "settings": {
+            "title": "Toppers and protectors",
+            "text": "<p>Not ready to change your mattress? Add instant comfort with a <a href=\"/products/rem-fit-halo-topper\" title=\"Halo mattress topper\">luxury mattress topper</a>, or keep your sleep space fresh with our <a href=\"/collections/rem-fit-mattress-protectors\" title=\"Mattress protectors\">waterproof protectors</a>, ideal for extending the life of your mattress and pillows.</p>"
+          }
+        },
+        {
+          "type": "seo",
+          "settings": {
+            "title": "Hybrid and cooling pillows",
+            "text": "<p>Neck pain? Restless nights? Our <a href=\"/collections/rem-fit-pillows\" title=\"Pillows\">Hybrid pillows</a> adjust to your shape while keeping their structure night after night. And if you run hot, our <a href=\"/products/rem-fit-500-cool-gel-pillow\" title=\"Cool gel pillow\">cooling gel pillows</a> regulate temperature so you don't wake up tossing the covers off at 3am.</p>"
+          }
+        },
+        {
+          "type": "seo",
+          "settings": {
+            "title": "Bed frames and kids mattresses",
+            "text": "<p>Build the perfect sleep setup with a durable <a href=\"/collections/bed-frames-1\" title=\"Bed frames\">bed frame</a> or <a href=\"/collections/divan-beds\" title=\"Divan beds\">divan</a>, or give your little ones the same support you enjoy with our <a href=\"/products/rem-fit-remy-kidz-mattress\" title=\"Kids mattress\">kids mattress</a>.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

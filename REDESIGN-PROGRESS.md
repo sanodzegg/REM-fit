@@ -36,7 +36,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 6 | Reviews | Built, 11 Dec | `rf-reviews`, in `index.redesign.json` after what's inside with the canvas's four reviews. Checked at 390, 768 and 1440. Review picks and the 100,000 claim still to confirm (open items 30 and 31) |
 | 7 | Complete the bed | Built, 19 Dec | `rf-bed`, in `index.redesign.json` after the reviews with five categories |
 | 8 | Sleep, researched | Built, 19 Dec | `rf-sleep`, in `index.redesign.json` after complete the bed with the canvas's findings. Checked at 320, 390, 768, 1100, 1280 and 1440. Copy still to confirm (open item 32) |
-| 9 | Footer with SEO text | Waiting for prompt | |
+| 9 | Footer with SEO text | Built, 19 Dec. Waiting for its five menus | `rf-footer`, in `rf-footer-group.json`. Checked at 320, 390, 768, 1100 and 1440. Create the menus in "Footer menus" below (open item 33) |
 | 10 | Switch over to live | Not started | See the checklist below |
 
 Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav white, hero purple, awards white, shop by sleeper purple, look inside white, reviews lav-tint, complete the bed purple, research lav-tint, footer purple-deep.
@@ -71,7 +71,9 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [assets/rf-sleep.css](assets/rf-sleep.css) / [.js](assets/rf-sleep.js) | Sleep, researched styles, and the `<rf-sleep>` custom element (the heading's number counts up and the bars grow, once each). |
 | `assets/rf-size-single.svg`, `-double.svg`, `-king.svg` | Size guide icons, from the user's artwork. |
 | [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer, the hero and the reviews. |
-| [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Empty. |
+| [sections/rf-footer-group.json](sections/rf-footer-group.json) | "Redesign footer" section group. Holds the footer: four Link column blocks and four SEO text blocks. |
+| [sections/rf-footer.liquid](sections/rf-footer.liquid) | Footer: statement and newsletter band, payment, social and awards, link columns, SEO text, legal. Class prefix `rf-foot`. |
+| [assets/rf-footer.css](assets/rf-footer.css) / [.js](assets/rf-footer.js) | Footer styles, and the `<rf-footer>` custom element (phone accordion, Read more, editor block selection). |
 | [assets/rf-base.css](assets/rf-base.css) | Shared base from DESIGN.md, scoped to `.rf`. |
 
 ### Tracking and apps in the redesign layout
@@ -122,6 +124,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Complete the bed | Heading and text. Up to 6 Category blocks: name, text, products (for the "from" price), photo, badge and whether it's orange, link text and link. |
 | Sleep, researched | Small line, heading and which part of it is orange, text, source line, heading over the size guides. Up to 6 Bar blocks (finding, percentage), 4 Stat blocks (big number, text, link text, link) and 5 Size guide blocks (bed size, icon, width, length, link). The first bar and the first stat are orange. |
 | Shop the range | Heading and text. Button text, monthly price on or off, heading over the other mattresses, compare link text and URL. Auto-advance through the tabs on or off, and seconds per tab (3 to 10). Up to 6 Sleeper blocks, one per tab: tab name, mattress (product picker), photo (else the product's main image), award line, three reasons, tile tag. Name, price, monthly price and firmness come from the product. |
+| Footer | Statement and which part of it is peach. Newsletter: on or off, heading, text, button, message after signing up. Logo (else the Theme settings logo in white), payment names, social links on or off (the links are Theme settings, Social media), award badges on or off and which, delivery line. SEO heading and introduction. Name after the copyright year, legal menu, email, small print. Up to 4 Link column blocks (heading, menu) and 4 SEO text blocks (heading, text with links). |
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
 ### Section notes
@@ -297,6 +300,38 @@ Deliberate readings of DESIGN.md and the canvas:
 - **Highlighted number is `--rf-orange-text`**, not the canvas's `--rf-orange`, as in `rf-base.css`.
 - **Orange tile text is all ink**, as on the hero quiz card. The canvas's purple link (4.1:1) fails at 13px.
 
+**Footer.** Built from DESIGN.md 7 ("Footer") and the canvas board "Homepage, research and footer" (`MainFooter.dc.html`, `footer.css`), on the 19 Dec prompt. Its root carries `rf`, so it can go into `theme.liquid` as it is.
+
+Layout:
+- Purple-deep. Statement band in purple with the newsletter, then logo, payment, social and awards beside the link columns (3fr 9fr on desktop), the SEO text, then legal.
+- Link columns: an accordion on phones, one open at a time. From 700px the headings are plain text and every list shows, two columns, then four from 1100px.
+- SEO text is cut to 110 to 150px with a fade until "Read more". Tabbing to a link inside it opens it.
+
+Where the content comes from:
+- Links: Shopify menus, one per Link column block, and one for legal. A column without a menu is hidden, and the editor says which.
+- Social links: Theme settings, Social media, the same ones as the old footer.
+- Award badges: the store's Award entries. With none picked it loads Good Housekeeping (`ghi-approved-2026`) and Expert Reviews (`expert-reviews-best-mattress-2026`) by handle.
+- SEO text: the canvas's copy with the old homepage section's product links put back in. "Elite range" has no link because that collection is empty (open item 15).
+- Newsletter: Shopify's own customer form (tag `newsletter`), so it keeps the design and needs no app. Klaviyo gets the emails through its Shopify sync (open item 34).
+
+Deliberate readings of the canvas:
+- **The SEO introduction runs across the full width**, so the four topics sit in one row of four instead of wrapping to a fifth cell.
+- **No Orders or My account links** while customer accounts are off, as in the nav (open item 18).
+- **Three discount links instead of one.** The canvas has "Key worker, senior and student discounts", but they are three pages.
+- **The email field is 16px**, not 15, so iPhones don't zoom in when it's tapped. Links and buttons on phones are 44px tall.
+
+### Footer menus
+
+Create in Content, Menus. The name sets the handle the footer uses, so type it exactly.
+
+| Menu name | Items (link) |
+|---|---|
+| Redesign footer shop | Hybrid mattresses (`/collections/rem-fit-hybrid-mattresses`), Pillows (`/collections/rem-fit-pillows`), Bed frames and divans (`/collections/bed-frames`), Halo mattress topper (`/products/rem-fit-halo-topper`), Protectors (`/collections/rem-fit-mattress-protectors`), Luxury bamboo bedding (`/products/rem-fit-luxury-bamboo-bedding-set`), Kids mattress (`/products/rem-fit-remy-kidz-mattress`), Help me choose (`/pages/mattress-finder`) |
+| Redesign footer sizes | Single (`/collections/single-mattress`), Small double (`/collections/small-double-mattress`), Double (`/collections/double-mattress`), King size (`/collections/king-size-mattress`), Super king (`/collections/super-king-mattress`), Compare mattresses (`/pages/mattress-comparison-page`) |
+| Redesign footer help | Support and FAQ (`/pages/faq`), Contact us (`/pages/contact`), Delivery and returns (`/policies/shipping-policy`), Sleep trial (`/pages/100-night-sleep-trial`), Register my cover (`/pages/register-your-cover`) |
+| Redesign footer about | About us (`/pages/about-us-1`), Reviews (`/pages/trustpilot-reviews`), Awards (`/pages/rem-fit-awards-page`), Blog (`/blogs/all`), Sleep health hub (`/pages/sleep-health-hub`), Refer a friend (`https://rem-fit-uk.refr.cc/join/default`), Key worker discount (`/pages/key-worker`), Senior discount (`/pages/senior-discount`), Student discount (`/pages/student-youth-discounts`) |
+| Redesign footer legal | Terms and conditions (`/pages/terms-and-conditons`, spelled like that), Privacy policy (`/pages/privacy-policy`), Refund policy (`/policies/refund-policy`), Klarna (`/pages/klarna`) |
+
 ### Nav data setup
 
 **Menus** (Online Store, Navigation, Add menu). The menu name sets the handle the section uses, so use these names exactly.
@@ -368,12 +403,18 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 30 | **Which reviews.** The four reviews are the canvas's, real Trustpilot reviews, but they name old products (Ortho 500, 400, 600 Lux Elite). Pick reviews of current mattresses if wanted, and check we may quote them with first names. Swap them in the theme editor (Reviews, Review blocks). | Laurie | Open |
 | 31 | **"Over 100,000 people sleep on a REM-Fit".** The reviews text is the canvas's. Confirm the figure. | Laurie | Open |
 | 32 | **Sleep, researched copy.** Confirm three lines. "72% of Brits aren't getting enough sleep" is under 7 hours a night on the statistics page. "£40bn yearly cost" is "up to £40 billion" in that page's summary. The source line says 105,165 respondents, but the pages work out each percentage from the people who answered that question (102,497 for back pain, for example). | Laurie | Open |
+| 33 | **Footer menus.** Create the five menus in "Footer menus". Until then the link columns and legal links are hidden. | Giorgi | Open |
+| 34 | **Newsletter to Klaviyo.** In Klaviyo, check the Shopify integration syncs Shopify email subscribers to the newsletter list. Then sign up once with a test address and check it arrives. | Giorgi | Open |
+| 35 | **Links the new footer drops.** The old one also has Good Housekeeping, Spin and Win, Compare Hub (competitor comparisons), Sleep Hub and My Account. The canvas leaves them out. Confirm, above all for Compare Hub and Sleep Hub, which are SEO pages. | Laurie | Open |
+| 36 | **"Compare all" went to the wrong page.** The hero and shop the range linked to `/pages/compare-mattresses`, which compares other brands (Emma vs Simba). Both now go to `/pages/mattress-comparison-page`, our five hybrids. | Giorgi | Done 19 Dec |
+| 37 | **Canvas copy against live copy.** The old SEO text also promised free next-day delivery and a 200-night trial; the canvas drops that paragraph. Footer links and the rest of the redesign say 100 nights. Confirm. | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
 - [ ] Run `shopify theme list -s rem-fit-uk` and confirm which theme is live. Laurie's Claude sometimes publishes "(Claude)" copies, so diff the live theme against master before publishing anything.
 - [ ] Homepage: move the sections from `index.redesign.json` into `index.json` and set `"layout": "redesign"` there. With no suffix, the `noindex` tag goes away automatically.
 - [ ] Header and footer on every other page: render `rf-header-group` and `rf-footer-group` in `theme.liquid` in place of the old header, info bars (`top-info-bar` and `bottom-info-bar`) and footer. `theme.liquid` must also load Nunito, `redesign.tokens.css` and `rf-base.css`. Test early for old CSS leaking in, ideally around mid-December, not on the 24th.
+- [ ] The old `sections/footer.liquid` does more than show a footer. Before removing it, move or drop: the script that opens the `.saving_badge_tooltip` tips (used by product cards and product page prices), the phone bottom bar (`mobile-bottom-navigation`, with the goCertify "Extra Off" button) and the Klaviyo form `SWwMvG` ("Win a free item").
 - [ ] Remove or adapt the old sticky-header JS in `theme.liquid`, which targets `#shopify-section-header--default`.
 - [ ] Check that the basket icon opens Rebuy Smart Cart and that the cart count updates.
 - [ ] Confirm the tracking list above still matches `theme.liquid`.
@@ -424,3 +465,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **19 Dec 2026, later.** Built Sleep, researched (`rf-sleep`, user's prompt: the canvas findings board) and put it in `index.redesign.json` after complete the bed, with the canvas's four bars, four stats and three size guides. Checked on local theme dev with headless Chrome at 320, 390, 768, 1100, 1280 and 1440: canvas sizes, bars wait and then grow, reduced motion shows them straight away, no sideways scroll, no script errors from the section. Theme check clean for the new files. New open item 32.
 - **19 Dec 2026, later still.** Sleep, researched, user's follow-up: the user's bed icons in the size guides and a count-up on the heading's number. Checked at 390 and 1440 with headless Chrome: counts once, doesn't replay when scrolled away and back, heading height never changes, reduced motion shows the final number. Theme check clean for the new files.
 - **19 Dec 2026, evening.** Count-up slowed from 1.6s to 3.2s with a gentler finish. Hero: every mattress's name and price now sit above its buttons, so the layout no longer switches between a row and a stack. Checked at 390, 768, 1100 and 1440 with headless Chrome: same position for all four mattresses, hero height doesn't change between them.
+- **19 Dec 2026, night.** Built the footer (`rf-footer`, user's prompt: the canvas footer) and put it in `rf-footer-group.json`. Checked on local theme dev with headless Chrome at 320, 390, 768, 1100 and 1440, with the old footer menus and then the planned links: accordion, Read more and less, keyboard focus, no sideways scroll, no script errors. The newsletter form was not submitted, so it doesn't create a test customer. Theme check clean. New open items 33 to 37.

@@ -1,0 +1,159 @@
+/* Footer (sections/rf-footer.liquid). DESIGN.md 7 "Footer" and the approved canvas board "Homepage, research and
+   footer" (MainFooter.dc.html, footer.css). Needs redesign.tokens.css and rf-base.css first. Its root carries .rf,
+   so it also works inside theme.liquid.
+   Class prefix: rf-foot. */
+
+.rf-foot { padding-block: 24px; }
+.rf-foot__in { display: flex; flex-direction: column; gap: 32px; }
+.rf-foot a { transition: color var(--rf-fast); }
+
+/* ---------- Statement band with the newsletter ---------- */
+.rf-foot__band { display: flex; flex-direction: column; gap: 16px; padding: 18px; border-radius: var(--rf-r-lg); background: var(--rf-purple); }
+.rf-foot__statement {
+  font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: var(--rf-track-display);
+  color: var(--rf-white); text-wrap: balance;
+}
+.rf-foot__statement .rf-hl { color: var(--rf-peach); }
+
+.rf-foot__nl { display: flex; flex-direction: column; gap: 12px; }
+.rf-foot__nl-h { font-size: 22px; line-height: 1.15; font-weight: 900; letter-spacing: var(--rf-track-title); color: var(--rf-white); }
+.rf-foot__nl-p { font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--rf-lav-soft); }
+.rf-foot__field { display: flex; gap: 6px; padding: 6px; border-radius: var(--rf-r-pill); background: var(--rf-white); }
+.rf-foot__field:has(input:focus-visible) { outline: 3px solid var(--rf-orange); outline-offset: 2px; }
+/* 16px: iPhones zoom the page into anything smaller */
+.rf-foot__field input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 0; border-radius: var(--rf-r-pill);
+  background: transparent; color: var(--rf-ink); font-size: 16px; font-weight: 700; outline: 0; appearance: none;
+}
+.rf-foot__field button {
+  flex: none; height: 44px; padding: 0 18px; border-radius: var(--rf-r-pill);
+  background: var(--rf-orange); color: var(--rf-ink); font-size: 15px; font-weight: 900;
+  transition: background-color var(--rf-fast);
+}
+@media (hover: hover) { .rf-foot__field button:hover { background: var(--rf-orange-hover); } }
+.rf-foot__field button:active { background: var(--rf-orange-hover); }
+.rf-foot__msg { margin-top: 10px; font-size: 14px; line-height: 1.4; font-weight: 800; color: var(--rf-peach); }
+
+/* ---------- Logo, payment, social, awards ---------- */
+.rf-foot__main { display: flex; flex-direction: column; gap: 32px; }
+.rf-foot__brand { display: flex; flex-direction: column; gap: 22px; }
+.rf-foot__logo { align-self: flex-start; display: block; }
+.rf-foot__logo img { width: auto; height: 30px; }
+/* The theme's logo is black on transparent: this turns it white */
+.rf-foot__logo--invert img { filter: brightness(0) invert(1); }
+.rf-foot__logo-text { font-size: 24px; line-height: 1.25; font-weight: 900; }
+
+.rf-foot__k { margin-bottom: 8px; font-size: 13px; line-height: 1.5; font-weight: 800; color: var(--rf-lav-muted); }
+.rf-foot__pay { display: flex; flex-wrap: wrap; gap: 6px; }
+.rf-foot__pay li {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: var(--rf-r-tag);
+  background: var(--rf-on-dark-10); color: var(--rf-lav-tint); font-size: 12px; font-weight: 800;
+}
+.rf-foot__social { display: flex; flex-wrap: wrap; gap: 0 16px; margin-block: -8px; }
+.rf-foot__social a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 800; color: var(--rf-lav-tint); }
+.rf-foot__trust { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.rf-foot__award { width: auto; height: 52px; }
+.rf-foot__by { font-size: 13px; line-height: 1.5; font-weight: 700; color: var(--rf-lav-soft); }
+.rf-foot__by strong { font-weight: 900; color: var(--rf-white); }
+
+/* ---------- Link columns ----------
+   Phones: an accordion, one open at a time. rf-footer.js flips aria-expanded and the grid row animates the height.
+   From 700px the headings are plain text and every list shows. */
+.rf-foot__col { border-bottom: 1px solid var(--rf-on-dark-14); }
+.rf-foot__col-h { display: none; font-size: 16px; line-height: 1.5; font-weight: 900; color: var(--rf-white); }
+.rf-foot__col-btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px;
+  font-size: 16px; font-weight: 900; text-align: left; touch-action: manipulation;
+}
+.rf-foot__col-btn svg { flex: none; transition: transform .25s var(--rf-ease); }
+.rf-foot__col-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.rf-foot__panel {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .3s var(--rf-ease), visibility 0s .3s;
+}
+.rf-foot__col-btn[aria-expanded="true"] + .rf-foot__panel {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows .3s var(--rf-ease), visibility 0s;
+}
+/* The side padding, pulled back, leaves room for focus rings inside the clipped box */
+.rf-foot__list { min-height: 0; margin-inline: -6px; padding-inline: 6px; overflow: hidden; }
+.rf-foot__list li:last-child { padding-bottom: 14px; }
+.rf-foot__list a { display: block; padding-block: 11px; font-size: 15px; line-height: 1.5; font-weight: 700; color: var(--rf-lav-soft); }
+
+/* ---------- SEO text, cut short until "Read more" ---------- */
+.rf-foot__seo { display: flex; flex-direction: column; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--rf-on-dark-14); }
+.rf-foot__seo-h { font-size: 20px; line-height: 1.2; font-weight: 900; color: var(--rf-white); }
+.rf-foot__seo-body { display: grid; gap: 14px; }
+.rf-foot__seo-body h3 { font-size: 15px; line-height: 1.5; font-weight: 900; color: var(--rf-white); }
+.rf-foot__rte { font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--rf-lav-soft); }
+.rf-foot__rte p + p { margin-top: 8px; }
+.rf-foot__rte a { text-decoration: underline; text-underline-offset: 3px; }
+.rf-foot__seo:has(.rf-foot__more[aria-expanded="false"]) .rf-foot__seo-body {
+  max-height: 120px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent);
+}
+.rf-foot__more {
+  align-self: flex-start; min-height: 44px; margin-block: -10px; font-size: 14px; font-weight: 900; color: var(--rf-peach);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.rf-foot__more[aria-expanded="false"] span:last-child, .rf-foot__more[aria-expanded="true"] span:first-child { display: none; }
+
+/* ---------- Legal ---------- */
+.rf-foot__bottom { display: flex; flex-direction: column; gap: 14px; }
+.rf-foot__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 13px; font-weight: 700; color: var(--rf-lav-muted); }
+.rf-foot__legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rf-lav-soft); }
+.rf-foot__mail {
+  align-self: flex-start; font-size: 15px; font-weight: 900; color: var(--rf-white);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.rf-foot__fine { font-size: 11px; line-height: 1.6; font-weight: 600; color: var(--rf-lav-fine); }
+.rf-foot__fine p + p { margin-top: 6px; }
+
+@media (hover: hover) {
+  .rf-foot__list a:hover, .rf-foot__legal a:hover, .rf-foot__rte a:hover { color: var(--rf-white); }
+  .rf-foot__social a:hover, .rf-foot__mail:hover { color: var(--rf-peach); }
+}
+
+/* Theme editor only: what's missing */
+.rf-foot__note { font-size: 14px; font-weight: 700; color: var(--rf-peach); }
+
+/* ---------- Tablet 700px+ ---------- */
+@media (min-width: 700px) {
+  .rf-foot { padding-block: 28px; }
+  .rf-foot__band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px; padding: 24px; }
+  .rf-foot__band > :only-child { grid-column: 1 / -1; }
+  .rf-foot__statement { font-size: 44px; }
+
+  .rf-foot__brand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; align-items: start; }
+  .rf-foot__social { gap: 6px 16px; margin-block: 0; }
+  .rf-foot__social a, .rf-foot__legal a { min-height: 0; }
+  .rf-foot__legal { gap: 6px 16px; }
+
+  .rf-foot__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .rf-foot__col { border-bottom: 0; }
+  .rf-foot__col-h { display: block; margin-bottom: 10px; }
+  .rf-foot__col-btn { display: none; }
+  .rf-foot__panel { display: block; visibility: visible; transition: none; }
+  .rf-foot__list { overflow: visible; }
+  .rf-foot__list li + li { margin-top: 2px; }
+  .rf-foot__list li:last-child { padding-bottom: 0; }
+  .rf-foot__list a { padding-block: 7px; }
+
+  .rf-foot__seo-body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+  .rf-foot__seo-intro { grid-column: 1 / -1; }
+  .rf-foot__seo:has(.rf-foot__more[aria-expanded="false"]) .rf-foot__seo-body { max-height: 150px; }
+}
+
+/* ---------- Desktop 1100px+ ---------- */
+@media (min-width: 1100px) {
+  .rf-foot { padding-block: 32px; }
+  .rf-foot__band { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; padding: 32px 40px; }
+  .rf-foot__statement { font-size: 64px; line-height: .98; }
+  .rf-foot__main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 56px; }
+  .rf-foot__brand { display: flex; }
+  .rf-foot__cols { grid-template-columns: repeat(var(--rf-foot-n), minmax(0, 1fr)); }
+  .rf-foot__seo-body { grid-template-columns: repeat(var(--rf-foot-seo-n), minmax(0, 1fr)); }
+  .rf-foot__seo:has(.rf-foot__more[aria-expanded="false"]) .rf-foot__seo-body { max-height: 110px; }
+  .rf-foot__bottom { flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px; }
+  .rf-foot__fine { flex-basis: 100%; }
+}

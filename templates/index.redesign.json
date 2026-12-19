@@ -57,7 +57,7 @@
         "button_label": "Shop the",
         "show_monthly": true,
         "link_label": "Compare all",
-        "link_url": "/pages/compare-mattresses",
+        "link_url": "/pages/mattress-comparison-page",
         "show_trustpilot": true,
         "tp_label": "Excellent",
         "tp_rating": 4.2,
@@ -222,7 +222,7 @@
         "show_monthly": true,
         "others_heading": "The rest of the range",
         "compare_label": "Compare all five",
-        "compare_url": "/pages/compare-mattresses",
+        "compare_url": "/pages/mattress-comparison-page",
         "autoplay": true,
         "autoplay_speed": 6
       }

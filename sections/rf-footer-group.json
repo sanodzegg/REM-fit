@@ -1,6 +1,99 @@
 {
   "type": "footer",
   "name": "Redesign footer",
-  "sections": {},
-  "order": []
+  "sections": {
+    "rf_footer_main": {
+      "type": "rf-footer",
+      "blocks": {
+        "shop": {
+          "type": "links",
+          "settings": {
+            "title": "Shop",
+            "menu": "redesign-footer-shop"
+          }
+        },
+        "sizes": {
+          "type": "links",
+          "settings": {
+            "title": "Mattress sizes",
+            "menu": "redesign-footer-sizes"
+          }
+        },
+        "help": {
+          "type": "links",
+          "settings": {
+            "title": "Help",
+            "menu": "redesign-footer-help"
+          }
+        },
+        "about": {
+          "type": "links",
+          "settings": {
+            "title": "REM-Fit",
+            "menu": "redesign-footer-about"
+          }
+        },
+        "seo_mattresses": {
+          "type": "seo",
+          "settings": {
+            "title": "Hybrid and Elite mattresses",
+            "text": "<p>Looking for pressure relief without losing support? Our <a href=\"/collections/rem-fit-hybrid-mattresses\" title=\"Hybrid mattresses\">Hybrid mattresses</a> combine breathable memory foam with thousands of pocket springs to keep your spine aligned and your body cool. Want the ultimate upgrade? The Elite range takes it further with advanced cooling layers and zoned support, built for deep, uninterrupted sleep.</p>"
+          }
+        },
+        "seo_toppers": {
+          "type": "seo",
+          "settings": {
+            "title": "Toppers and protectors",
+            "text": "<p>Not ready to change your mattress? Add instant comfort with a <a href=\"/products/rem-fit-halo-topper\" title=\"Halo mattress topper\">luxury mattress topper</a>, or keep your sleep space fresh with our <a href=\"/collections/rem-fit-mattress-protectors\" title=\"Mattress protectors\">waterproof protectors</a>, ideal for extending the life of your mattress and pillows.</p>"
+          }
+        },
+        "seo_pillows": {
+          "type": "seo",
+          "settings": {
+            "title": "Hybrid and cooling pillows",
+            "text": "<p>Neck pain? Restless nights? Our <a href=\"/collections/rem-fit-pillows\" title=\"Pillows\">Hybrid pillows</a> adjust to your shape while keeping their structure night after night. And if you run hot, our <a href=\"/products/rem-fit-500-cool-gel-pillow\" title=\"Cool gel pillow\">cooling gel pillows</a> regulate temperature so you don't wake up tossing the covers off at 3am.</p>"
+          }
+        },
+        "seo_beds": {
+          "type": "seo",
+          "settings": {
+            "title": "Bed frames and kids mattresses",
+            "text": "<p>Build the perfect sleep setup with a durable <a href=\"/collections/bed-frames-1\" title=\"Bed frames\">bed frame</a> or <a href=\"/collections/divan-beds\" title=\"Divan beds\">divan</a>, or give your little ones the same support you enjoy with our <a href=\"/products/rem-fit-remy-kidz-mattress\" title=\"Kids mattress\">kids mattress</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "sizes",
+        "help",
+        "about",
+        "seo_mattresses",
+        "seo_toppers",
+        "seo_pillows",
+        "seo_beds"
+      ],
+      "settings": {
+        "statement": "Sleep isn't just rest. It's recovery.",
+        "highlight": "It's recovery.",
+        "show_newsletter": true,
+        "nl_heading": "Get exclusive discounts",
+        "nl_text": "Subscribe for members-only offers and sleep news. No spam, unsubscribe any time.",
+        "nl_button": "Subscribe",
+        "nl_success": "Thanks, you're on the list.",
+        "payments": "PayPal, Visa, Mastercard, Amex, Klarna, Clearpay",
+        "show_social": true,
+        "show_awards": true,
+        "delivery": "Delivered by <strong>DPD</strong> and <strong>Rhenus</strong>",
+        "seo_heading": "Better sleep, backed by science, and 100,000+ happy customers",
+        "seo_intro": "<p>Sleep isn't just rest, it's recovery. That's why every REM-Fit product is designed to help you fall asleep faster, stay asleep longer and wake up ready to take on the day.</p>",
+        "copyright": "REM-Fit",
+        "email": "sales@rem-fit.co.uk",
+        "fine": "<p>Zopa Bank Limited trading as DivideBuy is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority, and entered on the Financial Services Register (800542). Zopa Bank Limited (10627575) is incorporated in England and Wales and has its registered office at Zopa Bank, Level 12, 20 Water Street, Canary Wharf, London E14 5GX. VAT number 281765280.</p><p>All REM-Fit trademarks, trade names, logos and other intellectual property are the sole property of Bell Family Enterprises, LLC.</p><p>Registered company address: 167-169 Great Portland Street, London, England, W1W 5PF. Company no. 14957895, VAT no. GB448425281.</p>",
+        "legal_menu": "redesign-footer-legal"
+      }
+    }
+  },
+  "order": [
+    "rf_footer_main"
+  ]
 }
