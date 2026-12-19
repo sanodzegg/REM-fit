@@ -45,8 +45,10 @@
 
 .rf-foot__k { margin-bottom: 8px; font-size: 13px; line-height: 1.5; font-weight: 800; color: var(--rf-lav-muted); }
 .rf-foot__pay { display: flex; flex-wrap: wrap; gap: 6px; }
-.rf-foot__pay li {
-  display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: var(--rf-r-tag);
+.rf-foot__pay li { display: flex; }
+.rf-foot__pay-icon { width: 46px; height: auto; }
+.rf-foot__pay .rf-foot__pay-text {
+  align-items: center; min-height: 29px; padding: 0 10px; border-radius: 4px;
   background: var(--rf-on-dark-10); color: var(--rf-lav-tint); font-size: 12px; font-weight: 800;
 }
 .rf-foot__social { display: flex; flex-wrap: wrap; gap: 0 16px; margin-block: -8px; }

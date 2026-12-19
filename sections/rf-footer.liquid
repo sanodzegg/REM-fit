@@ -16,6 +16,8 @@
     assign logo_class = ' rf-foot__logo--invert'
   endif
 
+  assign icon_types = 'paypal,visa,master,maestro,american_express,klarna,clearpay,apple_pay,google_pay,shopify_pay' | split: ','
+
   assign form_id = 'RfFooterNewsletter'
   assign input_id = 'RfFooterEmail-' | append: section.id
 -%}
@@ -109,7 +111,21 @@
             <ul class="rf-foot__pay" role="list">
               {%- for payment in payments -%}
                 {%- assign payment = payment | strip -%}
-                {%- if payment != blank %}<li>{{ payment | escape }}</li>{% endif -%}
+                {%- assign type = payment | handleize | replace: '-', '_' -%}
+                {%- case type -%}
+                  {%- when 'mastercard' -%}{%- assign type = 'master' -%}
+                  {%- when 'amex' -%}{%- assign type = 'american_express' -%}
+                  {%- when 'shop_pay' -%}{%- assign type = 'shopify_pay' -%}
+                {%- endcase -%}
+                {%- assign icon = '' -%}
+                {%- if icon_types contains type -%}
+                  {%- assign icon = type | payment_type_svg_tag: class: 'rf-foot__pay-icon' -%}
+                {%- endif -%}
+                {%- if icon != blank -%}
+                  <li>{{ icon }}</li>
+                {%- elsif payment != blank -%}
+                  <li class="rf-foot__pay-text">{{ payment | escape }}</li>
+                {%- endif -%}
               {%- endfor -%}
             </ul>
           </div>
@@ -273,7 +289,7 @@
       "id": "payments",
       "label": "Pay with",
       "default": "PayPal, Visa, Mastercard, Amex, Klarna, Clearpay",
-      "info": "Separated by commas."
+      "info": "Separated by commas. Also has logos for Apple Pay, Google Pay, Shop Pay and Maestro."
     },
     {
       "type": "checkbox",

@@ -36,7 +36,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 6 | Reviews | Built, 11 Dec | `rf-reviews`, in `index.redesign.json` after what's inside with the canvas's four reviews. Checked at 390, 768 and 1440. Review picks and the 100,000 claim still to confirm (open items 30 and 31) |
 | 7 | Complete the bed | Built, 19 Dec | `rf-bed`, in `index.redesign.json` after the reviews with five categories |
 | 8 | Sleep, researched | Built, 19 Dec | `rf-sleep`, in `index.redesign.json` after complete the bed with the canvas's findings. Checked at 320, 390, 768, 1100, 1280 and 1440. Copy still to confirm (open item 32) |
-| 9 | Footer with SEO text | Built, 19 Dec. Waiting for its five menus | `rf-footer`, in `rf-footer-group.json`. Checked at 320, 390, 768, 1100 and 1440. Create the menus in "Footer menus" below (open item 33) |
+| 9 | Footer with SEO text | Built, 19 Dec | `rf-footer`, in `rf-footer-group.json`. Checked at 320, 390, 768, 1100 and 1440. Menu links still to add: open item 33 |
 | 10 | Switch over to live | Not started | See the checklist below |
 
 Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav white, hero purple, awards white, shop by sleeper purple, look inside white, reviews lav-tint, complete the bed purple, research lav-tint, footer purple-deep.
@@ -316,7 +316,9 @@ Where the content comes from:
 
 Deliberate readings of the canvas:
 - **The SEO introduction runs across the full width**, so the four topics sit in one row of four instead of wrapping to a fifth cell.
-- **No Orders or My account links** while customer accounts are off, as in the nav (open item 18).
+- **Five links the canvas left out are back**, on the user's prompt: Good Housekeeping approved in Shop, Compare other brands (the old Compare Hub) in Mattress sizes, Sleep guides (the old Sleep Hub) and My account in Help, Spin and win beside the other discounts. Sleep health hub moved from REM-Fit to Help so the two sleep hubs sit together and the columns stay even.
+- **My account links straight to `/account/login`**, like the old footer. The page works although the account icon is hidden (open item 18). No Orders link, because that is the same page.
+- **Payment logos instead of text chips**, on the user's prompt. They are Shopify's own set (`payment_type_svg_tag`), picked by the names in the "Pay with" setting. A name without a logo shows as a text chip.
 - **Three discount links instead of one.** The canvas has "Key worker, senior and student discounts", but they are three pages.
 - **The email field is 16px**, not 15, so iPhones don't zoom in when it's tapped. Links and buttons on phones are 44px tall.
 
@@ -326,10 +328,10 @@ Create in Content, Menus. The name sets the handle the footer uses, so type it e
 
 | Menu name | Items (link) |
 |---|---|
-| Redesign footer shop | Hybrid mattresses (`/collections/rem-fit-hybrid-mattresses`), Pillows (`/collections/rem-fit-pillows`), Bed frames and divans (`/collections/bed-frames`), Halo mattress topper (`/products/rem-fit-halo-topper`), Protectors (`/collections/rem-fit-mattress-protectors`), Luxury bamboo bedding (`/products/rem-fit-luxury-bamboo-bedding-set`), Kids mattress (`/products/rem-fit-remy-kidz-mattress`), Help me choose (`/pages/mattress-finder`) |
-| Redesign footer sizes | Single (`/collections/single-mattress`), Small double (`/collections/small-double-mattress`), Double (`/collections/double-mattress`), King size (`/collections/king-size-mattress`), Super king (`/collections/super-king-mattress`), Compare mattresses (`/pages/mattress-comparison-page`) |
-| Redesign footer help | Support and FAQ (`/pages/faq`), Contact us (`/pages/contact`), Delivery and returns (`/policies/shipping-policy`), Sleep trial (`/pages/100-night-sleep-trial`), Register my cover (`/pages/register-your-cover`) |
-| Redesign footer about | About us (`/pages/about-us-1`), Reviews (`/pages/trustpilot-reviews`), Awards (`/pages/rem-fit-awards-page`), Blog (`/blogs/all`), Sleep health hub (`/pages/sleep-health-hub`), Refer a friend (`https://rem-fit-uk.refr.cc/join/default`), Key worker discount (`/pages/key-worker`), Senior discount (`/pages/senior-discount`), Student discount (`/pages/student-youth-discounts`) |
+| Redesign footer shop | Hybrid mattresses (`/collections/rem-fit-hybrid-mattresses`), Pillows (`/collections/rem-fit-pillows`), Bed frames and divans (`/collections/bed-frames`), Halo mattress topper (`/products/rem-fit-halo-topper`), Protectors (`/collections/rem-fit-mattress-protectors`), Luxury bamboo bedding (`/products/rem-fit-luxury-bamboo-bedding-set`), Kids mattress (`/products/rem-fit-remy-kidz-mattress`), Good Housekeeping approved (`/collections/good-housekeeping-approved-collection`), Help me choose (`/pages/mattress-finder`) |
+| Redesign footer sizes | Single (`/collections/single-mattress`), Small double (`/collections/small-double-mattress`), Double (`/collections/double-mattress`), King size (`/collections/king-size-mattress`), Super king (`/collections/super-king-mattress`), Compare mattresses (`/pages/mattress-comparison-page`), Compare other brands (`/pages/compare-mattresses`) |
+| Redesign footer help | Support and FAQ (`/pages/faq`), Contact us (`/pages/contact`), Delivery and returns (`/policies/shipping-policy`), Sleep trial (`/pages/100-night-sleep-trial`), Register my cover (`/pages/register-your-cover`), Sleep guides (`/pages/sleep-guides`), Sleep health hub (`/pages/sleep-health-hub`), My account (`/account/login`) |
+| Redesign footer about | About us (`/pages/about-us-1`), Reviews (`/pages/trustpilot-reviews`), Awards (`/pages/rem-fit-awards-page`), Blog (`/blogs/all`), Refer a friend (`https://rem-fit-uk.refr.cc/join/default`), Key worker discount (`/pages/key-worker`), Senior discount (`/pages/senior-discount`), Student discount (`/pages/student-youth-discounts`), Spin and win (`/pages/spin-and-win`) |
 | Redesign footer legal | Terms and conditions (`/pages/terms-and-conditons`, spelled like that), Privacy policy (`/pages/privacy-policy`), Refund policy (`/policies/refund-policy`), Klarna (`/pages/klarna`) |
 
 ### Nav data setup
@@ -403,9 +405,9 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 30 | **Which reviews.** The four reviews are the canvas's, real Trustpilot reviews, but they name old products (Ortho 500, 400, 600 Lux Elite). Pick reviews of current mattresses if wanted, and check we may quote them with first names. Swap them in the theme editor (Reviews, Review blocks). | Laurie | Open |
 | 31 | **"Over 100,000 people sleep on a REM-Fit".** The reviews text is the canvas's. Confirm the figure. | Laurie | Open |
 | 32 | **Sleep, researched copy.** Confirm three lines. "72% of Brits aren't getting enough sleep" is under 7 hours a night on the statistics page. "£40bn yearly cost" is "up to £40 billion" in that page's summary. The source line says 105,165 respondents, but the pages work out each percentage from the people who answered that question (102,497 for back pain, for example). | Laurie | Open |
-| 33 | **Footer menus.** Create the five menus in "Footer menus". Until then the link columns and legal links are hidden. | Giorgi | Open |
+| 33 | **Footer menus.** All five exist and show in the footer. Still to add: the five links from item 35, and move Sleep health hub to the help menu. | Giorgi | Open |
 | 34 | **Newsletter to Klaviyo.** In Klaviyo, check the Shopify integration syncs Shopify email subscribers to the newsletter list. Then sign up once with a test address and check it arrives. | Giorgi | Open |
-| 35 | **Links the new footer drops.** The old one also has Good Housekeeping, Spin and Win, Compare Hub (competitor comparisons), Sleep Hub and My Account. The canvas leaves them out. Confirm, above all for Compare Hub and Sleep Hub, which are SEO pages. | Laurie | Open |
+| 35 | **Links the new footer dropped.** Good Housekeeping, Spin and Win, Compare Hub, Sleep Hub and My Account are back, in the "Footer menus" tables. | Giorgi | Decided 19 Dec |
 | 36 | **"Compare all" went to the wrong page.** The hero and shop the range linked to `/pages/compare-mattresses`, which compares other brands (Emma vs Simba). Both now go to `/pages/mattress-comparison-page`, our five hybrids. | Giorgi | Done 19 Dec |
 | 37 | **Canvas copy against live copy.** The old SEO text also promised free next-day delivery and a 200-night trial; the canvas drops that paragraph. Footer links and the rest of the redesign say 100 nights. Confirm. | Laurie | Open |
 
@@ -466,3 +468,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **19 Dec 2026, later still.** Sleep, researched, user's follow-up: the user's bed icons in the size guides and a count-up on the heading's number. Checked at 390 and 1440 with headless Chrome: counts once, doesn't replay when scrolled away and back, heading height never changes, reduced motion shows the final number. Theme check clean for the new files.
 - **19 Dec 2026, evening.** Count-up slowed from 1.6s to 3.2s with a gentler finish. Hero: every mattress's name and price now sit above its buttons, so the layout no longer switches between a row and a stack. Checked at 390, 768, 1100 and 1440 with headless Chrome: same position for all four mattresses, hero height doesn't change between them.
 - **19 Dec 2026, night.** Built the footer (`rf-footer`, user's prompt: the canvas footer) and put it in `rf-footer-group.json`. Checked on local theme dev with headless Chrome at 320, 390, 768, 1100 and 1440, with the old footer menus and then the planned links: accordion, Read more and less, keyboard focus, no sideways scroll, no script errors. The newsletter form was not submitted, so it doesn't create a test customer. Theme check clean. New open items 33 to 37.
+- **19 Dec 2026, night.** Footer: payment logos replace the text chips, and the five dropped links are placed in the menu tables. Checked at 320, 390, 768, 1100 and 1440.
