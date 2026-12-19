@@ -135,3 +135,4 @@ Notes
 - No Mattress Finder stats: all four last ran 6 to 12 December (three-week rule).
 - Offer checked live on 19 Dec: the live theme (updated 17 Dec) shows "Free Luxury Pillows (worth £99.98)" in the announcement bar and the Christmas gift hero; no end date set and no scheduled discount in Shopify. The storefront itself could not be opened from the cloud run.
 - Promo stills still not usable (PNG on the Shopify CDN only, which the cloud run cannot reach). Promo ran from the approved video, uploaded to Buffer from its Shopify CDN URL (came back ready, video/mp4, 1080x1920, 15 s).
+- Scheduled 19 Dec: 36 posts (18 Facebook, 18 Instagram), all from commit 2fc15b35b5a77d02814e08dfd60aee0a1b0ea003 via Buffer upload_asset. Buffer listed 66 scheduled posts for the week afterwards, none in error. The spare dream-in-colour grid was not needed and is unused.
