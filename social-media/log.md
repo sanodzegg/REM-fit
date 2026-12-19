@@ -99,3 +99,39 @@ Stories (Facebook at the time shown, Instagram five minutes later)
 Notes
 - Existing posts for 18 to 20 December were left in place; these were added around them. 08:00 and 13:00 on 21 to 25 December are free for the weekly build.
 - "All is calm, all is bright" and "Sleep in heavenly peace" are from Silent Night (John Freeman Young's 1859 English text).
+
+## Week of 21 to 27 December 2026 (built 19 Dec 2026, Monday to Sunday)
+Built around the Christmas lifestyle set above, which already holds 10:30, 18:00 and 19:00 on 21 to 25 December. This build adds 08:00 and 13:00 every day, and 18:00 and 19:00 on Sat 26 and Sun 27.
+
+08:00 stories
+- Mon 21: tip "Get out into natural light in the morning" (The Sleep Charity)
+- Tue 22: fact "Some people dream in colour, while others only recall dreams in black and white" (US National Institutes of Health)
+- Wed 23: tip "Make sure your mattress, pillows and covers are comfortable" (NHS)
+- Thu 24: fact "School-age children and teens need about 9.5 hours of sleep each night" (US National Institutes of Health)
+- Fri 25: fact "Your brain and body stay remarkably active while you sleep" (US National Institutes of Health)
+- Sat 26: tip "Exercise regularly during the day" (NHS), with "A Boxing Day walk counts."
+- Sun 27: fact "Dreams are usually most vivid in REM sleep" (US National Institutes of Health)
+
+13:00 stories
+- Mon 21: "Longest night of the year. Challenge accepted." (winter solstice Monday 21 December 2026, Royal Museums Greenwich)
+- Tue 22: quote, Shakespeare, Henry IV, Part 2: "O sleep, O gentle sleep, Nature's soft nurse…"
+- Wed 23: "Last-minute gift idea: an early night."
+- Thu 24: quote, Edward Young, Night Thoughts: "Tired Nature's sweet restorer, balmy Sleep!"
+- Fri 25: "Today's plan: eat, nap, repeat."
+- Sat 26: "Boxing Day dress code: pyjamas."
+- Sun 27: "What day is it? Doesn't matter. Back to bed."
+
+18:00 stories
+- Mon 21 to Fri 25: Christmas lifestyle set (already scheduled)
+- Sat 26: promo, the approved Christmas video
+- Sun 27: tip "Aim to keep naps to about 20 minutes" (The Sleep Charity)
+
+19:00 feed
+- Mon 21 to Fri 25: Christmas lifestyle set (already scheduled)
+- Sat 26: grid, "Boxing Day dress code: pyjamas."
+- Sun 27: promo reel, the approved Christmas video with the "pillows" caption. Spare grid rendered in case the reel is refused: fact, dream in colour.
+
+Notes
+- No Mattress Finder stats: all four last ran 6 to 12 December (three-week rule).
+- Offer checked live on 19 Dec: the live theme (updated 17 Dec) shows "Free Luxury Pillows (worth £99.98)" in the announcement bar and the Christmas gift hero; no end date set and no scheduled discount in Shopify. The storefront itself could not be opened from the cloud run.
+- Promo stills still not usable (PNG on the Shopify CDN only, which the cloud run cannot reach). Promo ran from the approved video, uploaded to Buffer from its Shopify CDN URL (came back ready, video/mp4, 1080x1920, 15 s).

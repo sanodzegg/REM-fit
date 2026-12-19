@@ -1,0 +1,173 @@
+[
+ {
+  "file": "2026-12-21-0800-story-tip-natural-light.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-greybed.jpg",
+  "pos": "30% 50%",
+  "text": "top",
+  "eyebrow": "Sleep tip",
+  "headline": "Get out into natural light in the morning.",
+  "body": "Natural light, which can still be effective on a cloudy or grey day, helps reset our internal body clock.",
+  "source": "Source: The Sleep Charity"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-22-0800-story-fact-dream-in-colour.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Some people\ndream in colour,",
+  "line2": "while others only\nrecall dreams in\nblack and white.",
+  "source": "Source: US National Institutes of Health",
+  "size": 96
+ },
+ {
+  "file": "2026-12-23-0800-story-tip-comfortable-bed.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-jumping.jpg",
+  "pos": "62% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Make sure your mattress, pillows and covers are comfortable.",
+  "source": "Source: NHS"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-24-0800-story-fact-children-sleep.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "School-age children\nand teens need",
+  "line2": "about 9.5 hours\nof sleep each night.",
+  "body": "Worth a mention on Christmas Eve.",
+  "source": "Source: US National Institutes of Health",
+  "size": 88
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-25-0800-story-fact-active-brain.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Your brain\nand body",
+  "line2": "stay remarkably\nactive while\nyou sleep.",
+  "body": "Even during a Christmas Day nap.",
+  "source": "Source: US National Institutes of Health",
+  "size": 104
+ },
+ {
+  "file": "2026-12-26-0800-story-tip-exercise.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-walking.jpg",
+  "pos": "100% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Exercise regularly during the day.",
+  "body": "A Boxing Day walk counts.",
+  "source": "Source: NHS"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-27-0800-story-fact-vivid-dreams.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Dreams are\nusually",
+  "line2": "most vivid in\nREM sleep.",
+  "body": "But dreams can be experienced\nin all stages of sleep.",
+  "source": "Source: US National Institutes of Health",
+  "size": 112
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-21-1300-story-fun-longest-night.jpg",
+  "line1": "Longest night\nof the year.",
+  "line2": "Challenge\naccepted.",
+  "body": "Today is the winter solstice: the shortest day and the longest night of the year.",
+  "source": "Source: Royal Museums Greenwich",
+  "size": 116
+ },
+ {
+  "file": "2026-12-22-1300-story-quote-shakespeare-gentle-sleep.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "O sleep,\nO gentle sleep,\nNature's soft nurse…",
+  "author": "William Shakespeare",
+  "work": "Henry IV, Part 2"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-23-1300-story-fun-last-minute-gift.jpg",
+  "line1": "Last-minute\ngift idea:",
+  "line2": "an early night."
+ },
+ {
+  "file": "2026-12-24-1300-story-quote-young.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Tired Nature's\nsweet restorer,\nbalmy Sleep!",
+  "author": "Edward Young",
+  "work": "Night Thoughts"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-25-1300-story-fun-eat-nap-repeat.jpg",
+  "line1": "Today's plan:",
+  "line2": "eat, nap,\nrepeat."
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-26-1300-story-fun-boxing-day-dress-code.jpg",
+  "line1": "Boxing Day\ndress code:",
+  "line2": "pyjamas."
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-27-1300-story-fun-what-day-is-it.jpg",
+  "line1": "What day is it?",
+  "line2": "Doesn't matter.\nBack to bed.",
+  "size": 112
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-27-1800-story-tip-naps.jpg",
+  "eyebrow": "Sleep tip",
+  "line1": "Aim to keep naps",
+  "line2": "to about\n20 minutes.",
+  "body": "Short, planned daytime naps can help boost alertness and energy without disrupting your night's sleep.",
+  "source": "Source: The Sleep Charity",
+  "size": 100
+ },
+ {
+  "file": "2026-12-26-1900-grid-fun-boxing-day-dress-code.jpg",
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "line1": "Boxing Day\ndress code:",
+  "line2": "pyjamas."
+ },
+ {
+  "file": "2026-12-27-1900-grid-fact-dream-in-colour.jpg",
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "Some people\ndream in colour,",
+  "line2": "while others only\nrecall dreams in\nblack and white.",
+  "source": "Source: US National Institutes of Health",
+  "size": 84
+ }
+]
