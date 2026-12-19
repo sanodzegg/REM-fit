@@ -374,6 +374,107 @@
         "tp_count": "2,914+",
         "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
       }
+    },
+    "bed": {
+      "type": "rf-bed",
+      "blocks": {
+        "divans": {
+          "type": "category",
+          "settings": {
+            "title": "Divan beds",
+            "text": "3 headboard styles",
+            "products": [
+              "padded-luxury-divan-bed-chesterfield-headboard",
+              "rem-fit-divan-base",
+              "padded-luxury-divan-bed-modern-headboard"
+            ],
+            "image": "shopify://shop_images/Chesterfield-base-Natural-Drawers-closedcopy_1.jpg",
+            "badge": "Save £200 with a mattress",
+            "badge_orange": true,
+            "link_label": "Shop divans",
+            "link": "shopify://collections/divan-beds"
+          }
+        },
+        "frames": {
+          "type": "category",
+          "settings": {
+            "title": "Bed frames",
+            "text": "3 upholstered styles",
+            "products": [
+              "rem-fit-signature-unity-bed-frame",
+              "rem-fit-essence-unity-bed-frame",
+              "rem-fit-luxe-unity-bed-frame"
+            ],
+            "image": "shopify://shop_images/REM-FitSignatureBedFrame.jpg",
+            "badge": "Save £150 with a mattress",
+            "badge_orange": true,
+            "link_label": "Shop bed frames",
+            "link": "shopify://collections/bed-frames-1"
+          }
+        },
+        "pillows": {
+          "type": "category",
+          "settings": {
+            "title": "Pillows",
+            "text": "5 pillows",
+            "products": [
+              "rem-fit-500-cool-gel-pillow",
+              "rem-fit-deluxe-pocket-sprung-pillow",
+              "rem-fit-snow-pillow",
+              "rem-fit-bamboo-charcoal-pillow-choice-of-depths",
+              "400-memory-foam-crumbed-pillow"
+            ],
+            "image": "shopify://shop_images/rem-fit-500-cool-gel-memory-foam-pillow-white-background-ghi-award_fee89b1f-f3fe-4408-a3e4-544e0f545b8b.jpg",
+            "badge": "Up to 20% off 2+",
+            "badge_orange": false,
+            "link_label": "Shop pillows",
+            "link": "shopify://collections/rem-fit-pillows"
+          }
+        },
+        "protectors": {
+          "type": "category",
+          "settings": {
+            "title": "Protectors",
+            "text": "3 protectors",
+            "products": [
+              "rem-fit-500-silent-tencel-cool-mattress-protector",
+              "rem-fit-400-bamboo-mattress-protector",
+              "rem-fit-400-cotton-mattress-protector"
+            ],
+            "image": "shopify://shop_images/REMfit_tencel_cool_GHI-WINNER.jpg",
+            "badge": "Buy 2, save 10%",
+            "badge_orange": false,
+            "link_label": "Shop protectors",
+            "link": "shopify://collections/rem-fit-mattress-protectors"
+          }
+        },
+        "bedding": {
+          "type": "category",
+          "settings": {
+            "title": "Bedding",
+            "text": "Sheet sets",
+            "products": [
+              "rem-fit-luxury-bamboo-bedding-set"
+            ],
+            "image": "shopify://shop_images/bamboo-bed-sheet-04.jpg",
+            "badge": "Pure bamboo",
+            "badge_orange": false,
+            "link_label": "Shop bedding",
+            "link": "shopify://products/rem-fit-luxury-bamboo-bedding-set"
+          }
+        }
+      },
+      "block_order": [
+        "divans",
+        "frames",
+        "pillows",
+        "protectors",
+        "bedding"
+      ],
+      "settings": {
+        "heading": "Everything else your bed needs.",
+        "text": "Buy a base with your mattress and save up to £200. Pillows and protectors get cheaper the more you add."
+      }
     }
   },
   "order": [
@@ -381,6 +482,7 @@
     "awards",
     "range",
     "inside",
-    "reviews"
+    "reviews",
+    "bed"
   ]
 }

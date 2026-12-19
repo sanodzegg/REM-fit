@@ -1,0 +1,72 @@
+/* Complete the bed (sections/rf-bed.liquid). DESIGN.md 7 "Category rail" and the approved canvas board
+   "Complete the bed, Category rail" (BedRail.dc.html, bed.css). Needs redesign.tokens.css and rf-base.css first.
+   Class prefix: rf-bed. */
+
+.rf-bed { overflow: hidden; }
+
+/* ---------- Rail: rf-rail from rf-base.css under 1100px. The block padding leaves room for focus rings ---------- */
+.rf-bed__rail { margin-block: -6px; padding-block: 6px; }
+.rf-bed__item { display: flex; min-width: 0; }
+
+.rf-bed__card {
+  position: relative; isolation: isolate; overflow: hidden;
+  flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0;
+  aspect-ratio: 3 / 4; padding: 20px; border-radius: var(--rf-r-md);
+  background: var(--rf-purple-deep); color: var(--rf-white);
+}
+/* Image scrim. The middle stop keeps the text readable over white product photos. */
+.rf-bed__card::after {
+  content: ''; position: absolute; inset: 30% -1px -1px; z-index: -1;
+  background: linear-gradient(to top, rgba(43, 22, 64, .94), rgba(43, 22, 64, .8) 45%, rgba(43, 22, 64, 0));
+}
+.rf-bed__photo {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s var(--rf-ease);
+}
+.rf-bed__photo--ph { fill: var(--rf-on-dark-22); }
+
+.rf-bed__badge {
+  position: absolute; top: 16px; left: 16px; max-width: calc(100% - 32px);
+  padding: 7px 12px; border-radius: 17px;
+  background: var(--rf-orange); color: var(--rf-ink);
+  font-size: 13px; line-height: 1.4; font-weight: 900;
+}
+.rf-bed__badge--soft { background: var(--rf-white); color: var(--rf-purple); }
+
+.rf-bed__body { display: flex; flex-direction: column; gap: 6px; }
+.rf-bed__name { font-size: 22px; line-height: 1.1; font-weight: 900; letter-spacing: var(--rf-track-title); }
+.rf-bed__text { font-size: 14px; font-weight: 700; color: var(--rf-lav-text); font-variant-numeric: tabular-nums; }
+.rf-bed__price { white-space: nowrap; }
+.rf-bed__more {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+  font-size: 14px; font-weight: 900; color: var(--rf-peach);
+}
+.rf-bed__more svg { flex: none; width: 16px; height: 16px; transition: transform var(--rf-fast) var(--rf-ease); }
+
+@media (hover: hover) {
+  a.rf-bed__card:hover .rf-bed__photo { transform: scale(1.05); }
+  a.rf-bed__card:hover .rf-bed__more svg { transform: translateX(3px); }
+}
+
+/* Theme editor only: no cards yet */
+.rf-bed__note { font-size: 14px; font-weight: 700; color: var(--rf-peach); }
+
+/* ---------- Desktop 1100px+: one row of equal cards, the hovered or focused one grows ----------
+   --rf-bed-w is a card's width while a neighbour is grown. The text and badge keep that width, so they never
+   re-wrap as the cards change size. */
+@media (min-width: 1100px) {
+  .rf-bed__rail {
+    --rf-bed-w: calc((min(100vw, var(--rf-max)) - 2 * var(--rf-gutter) - (var(--rf-bed-n) - 1) * 14px) / (var(--rf-bed-n) + .6));
+    display: flex; gap: 14px; margin-block: 0; padding-block: 0;
+  }
+  .rf-bed__item { flex: 1 1 0; transition: flex-grow .5s var(--rf-ease); }
+  .rf-bed__card { height: 460px; aspect-ratio: auto; padding: 24px; }
+  .rf-bed__item:has(a:focus-visible) { flex-grow: 1.6; }
+  .rf-bed__badge { max-width: calc(var(--rf-bed-w) - 32px); }
+  .rf-bed__body { width: calc(var(--rf-bed-w) - 40px); }
+  .rf-bed__name { font-size: 24px; }
+  .rf-bed__name, .rf-bed__more { white-space: nowrap; }
+}
+@media (min-width: 1100px) and (hover: hover) {
+  .rf-bed__item:has(a:hover) { flex-grow: 1.6; }
+}

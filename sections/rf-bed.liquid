@@ -1,0 +1,238 @@
+{%- liquid
+  assign cards = section.blocks | where: 'type', 'category'
+  assign total = cards.size
+-%}
+
+{{ 'rf-bed.css' | asset_url | stylesheet_tag }}
+
+<section class="rf rf-bg-purple rf-section rf-bed" aria-labelledby="RfBedHeading-{{ section.id }}">
+  <div class="rf-wrap">
+    <div class="rf-head">
+      <h2 class="rf-h2" id="RfBedHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="rf-lead">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if total > 0 -%}
+      <ul class="rf-rail rf-bed__rail" role="list" style="--rf-bed-n: {{ total }}">
+        {%- for block in cards -%}
+          {%- liquid
+            assign b = block.settings
+            assign tag = 'div'
+            if b.link != blank
+              assign tag = 'a'
+            endif
+
+            assign from = nil
+            assign varies = false
+            for p in b.products
+              if from == nil
+                assign from = p.price_min
+              elsif p.price_min != from
+                assign varies = true
+              endif
+              if p.price_varies
+                assign varies = true
+              endif
+              if p.price_min < from
+                assign from = p.price_min
+              endif
+            endfor
+            assign price = ''
+            if from
+              assign price = from | money_without_trailing_zeros
+              if varies
+                assign price = 'from ' | append: price
+              endif
+            endif
+
+            assign image = b.image
+            if image == blank
+              assign image = b.products.first.featured_media.preview_image
+            endif
+          -%}
+          <li class="rf-bed__item" {{ block.shopify_attributes }}>
+            <{{ tag }} class="rf-bed__card"{% if tag == 'a' %} href="{{ b.link }}"{% endif %}>
+              {% if image != blank -%}
+                {%- liquid
+                  assign focal = image.presentation.focal_point | default: '50% 50%'
+                  assign focal = 'object-position: ' | append: focal
+                  assign ratio = image.aspect_ratio | at_least: 1.0
+                  assign w_desk = ratio | times: 460 | ceil
+                  if total < 4
+                    assign w_desk = w_desk | at_least: 820
+                  endif
+                  assign w_tab = ratio | times: 374 | ceil
+                  assign w_phone = ratio | times: 99 | ceil
+                  assign sizes = '(min-width: 1100px) ' | append: w_desk | append: 'px, (min-width: 700px) ' | append: w_tab | append: 'px, ' | append: w_phone | append: 'vw'
+                -%}
+                {{ image | image_url: width: 1400 | image_tag: widths: '300, 400, 500, 700, 900, 1100, 1400', sizes: sizes, loading: 'lazy', class: 'rf-bed__photo', style: focal, alt: '' }}
+              {% elsif request.design_mode -%}
+                {{ 'product-1' | placeholder_svg_tag: 'rf-bed__photo rf-bed__photo--ph' }}
+              {% endif -%}
+              {% if b.badge != blank -%}
+                <span class="rf-bed__badge{% unless b.badge_orange %} rf-bed__badge--soft{% endunless %}">{{ b.badge | escape }}</span>
+              {% endif -%}
+              <span class="rf-bed__body">
+                <span class="rf-bed__name">{{ b.title | escape }}</span>
+                {% if b.text != blank or price != blank -%}
+                  <span class="rf-bed__text">{{ b.text | escape }}{% if b.text != blank and price != blank %}, {% endif %}{% if price != blank %}<span class="rf-bed__price">{{ price }}</span>{% endif %}</span>
+                {% endif -%}
+                {% if tag == 'a' and b.link_label != blank -%}
+                  <span class="rf-bed__more">{{ b.link_label | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                {% endif -%}
+              </span>
+            </{{ tag }}>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif request.design_mode -%}
+      <p class="rf-bed__note" role="note">Add a Category block for each card.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Complete the bed",
+  "tag": "div",
+  "class": "rf-bed-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything else your bed needs."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Buy a base with your mattress and save up to £200. Pillows and protectors get cheaper the more you add."
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add a Category block for each card, up to six."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Category"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "info": "A few words under the name, like 3 headboard styles."
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "limit": 12,
+          "info": "The lowest price among these is added after the text. Leave empty for no price."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Leave empty to use the first product's main image. Set a focal point to keep the product in view."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "info": "A short offer in the top corner, like Buy 2, save 10%."
+        },
+        {
+          "type": "checkbox",
+          "id": "badge_orange",
+          "label": "Make the badge orange",
+          "default": false,
+          "info": "Best for your biggest offers. Other badges are white."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Complete the bed",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Divan beds",
+            "text": "3 headboard styles",
+            "badge": "Save £200 with a mattress",
+            "badge_orange": true,
+            "link_label": "Shop divans"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Bed frames",
+            "text": "3 upholstered styles",
+            "badge": "Save £150 with a mattress",
+            "badge_orange": true,
+            "link_label": "Shop bed frames"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Pillows",
+            "text": "5 pillows",
+            "badge": "Up to 20% off 2+",
+            "link_label": "Shop pillows"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Protectors",
+            "text": "3 protectors",
+            "badge": "Buy 2, save 10%",
+            "link_label": "Shop protectors"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Bedding",
+            "text": "Sheet sets",
+            "badge": "Pure bamboo",
+            "link_label": "Shop bedding"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
