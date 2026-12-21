@@ -31,10 +31,10 @@ Visual reference (the approved homepage canvas): https://claude.ai/artifact/NzKH
 | `--rf-purple` | #3F2155 | Brand. Dark section backgrounds, primary buttons, headings on light backgrounds |
 | `--rf-purple-deep` | #2B1640 | Topbar, footer, panels inside purple sections |
 | `--rf-purple-mid` | #58327A | Chip hover on purple, slider track |
-| `--rf-orange` | #F0602A | Accent fills only: main CTA, active tab, selected pin, highlighted bar, deal badge |
-| `--rf-orange-hover` | #FF7A47 | Hover state of orange fills |
-| `--rf-orange-text` | #C2410C | Orange as small text on white or lavender (eyebrows such as "Our pick for: side sleeper") |
-| `--rf-peach` | #FFB59A | Arrow links, highlighted words and counters on purple only |
+| `--rf-orange` | #D9A441 | Accent fills only: main CTA, active tab, selected pin, highlighted bar, deal badge. Gold since 21 Dec 2026 (was #F0602A); the token keeps its name |
+| `--rf-orange-hover` | #E8B85E | Hover and pressed state of orange fills (was #FF7A47) |
+| `--rf-orange-text` | #8A5D0F | Dark gold as small text on white or lavender (eyebrows such as "Our pick for: side sleeper"). Was #C2410C |
+| `--rf-peach` | #F1CB7E | Light gold for arrow links, highlighted words and counters on purple only. Was #FFB59A |
 | `--rf-lav-tint` | #F3EFF8 | Light section background, soft tiles, hover on white |
 | `--rf-ink` | #121317 | Default text on white, all text on orange |
 | `--rf-ink-2` | #4B4459 | Body copy on light backgrounds |
@@ -54,8 +54,8 @@ Visual reference (the approved homepage canvas): https://claude.ai/artifact/NzKH
 | `--rf-ink-strong` | #2E2838 | List items and bar labels on white |
 | `--rf-ink-muted` | #6B6378 | Captions, data sources, slider end labels |
 | `--rf-placeholder` | #8A8199 | Input placeholder |
-| `--rf-peach-soft` | #FFE7DB | Soft orange card surface (one review card style) |
-| `--rf-peach-tint` + `--rf-rust` | #FFF1EA / #9A3412 | Award pill: tint background, rust text |
+| `--rf-peach-soft` | #FBEDD0 | Soft cream card surface (one review card style). Was #FFE7DB |
+| `--rf-peach-tint` + `--rf-rust` | #FDF4E3 / #734A0D | Award pill: cream background, bronze text. Was #FFF1EA / #9A3412 |
  
 On purple, use white overlays: `--rf-on-dark-14` for dividers and chips, `--rf-on-dark-22` for outline pill borders, and `.08` to `.16` for tiles and their hover.
  

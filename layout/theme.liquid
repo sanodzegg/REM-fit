@@ -75,6 +75,11 @@ head.appendChild(script);
       {% render 'global-scss' %}
       {% render 'custom__unicons-css' %}
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    {{ 'redesign.tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'rf-base.css' | asset_url | stylesheet_tag }}
     {% unless settings.headHTML == blank %}
       {{ settings.headHTML }}
     {% endunless %}
@@ -158,28 +163,28 @@ head.appendChild(script);
       888   d88P Y88..88P Y88..88P      X88 Y88b. Y8b.     888     888     888  888 Y8b.     888  888  888 Y8b.
       8888888P"   "Y88P"   "Y88P"   88888P'  "Y888 "Y8888  888     888     888  888  "Y8888  888  888  888  "Y8888
     -->
+    {%- liquid
+      assign rf_landing = false
+      if template.suffix == 'no-header' or template.suffix == 'landing-no-header' or template.suffix == 'landing-alt-header'
+        assign rf_landing = true
+      endif
+    -%}
     <div class="container">
+      {% unless rf_landing %}
+        {% sections 'rf-header-group' %}
+      {% endunless %}
+
       <div class="container__top-part">
-        {% section 'bottom-info-bar' %}
-        {% section 'top-info-bar' %}
+        {% if rf_landing %}
+          {% section 'bottom-info-bar' %}
+          {% section 'top-info-bar' %}
+        {% endif %}
 
         <div id="booster__popup--holder" class="booster__popup--holder"></div>
 
-        {% if template.suffix == 'no-header' or template.suffix == 'landing-no-header' %}
-        {% elsif template.suffix == 'landing-alt-header' %}
+        {% if template.suffix == 'landing-alt-header' %}
           {% section 'header-alt' %}
-        {% else %}
-          {% case settings.headerType %}
-            {% when 'default' %}
-              {% section 'header--default' %}
-            {% when 'inline-search' %}
-              {% section 'header--inline-search' %}
-            {% when 'logo-top' %}
-              {% section 'header--logo-top' %}
-          {% endcase %}
         {% endif %}
-
-        {% comment %} {% section 'bottom-info-bar' %}  {% endcomment %}
       </div>
 
       <div id="quickbuy__modal" class="modal">
@@ -516,6 +521,7 @@ head.appendChild(script);
     {% render 'inject-js-after-scroll-or-click' %}
 
     <script>
+      {% if rf_landing %}
       var headerTopPart = document.querySelector('.container__top-part');
       $(window).scroll(function() {
         if ($(this).scrollTop() >= 120) {
@@ -531,6 +537,7 @@ head.appendChild(script);
           if (headerTopPart) headerTopPart.style.minHeight = '';
         }
       });
+      {% endif %}
       // Hide the Gorgias chat button on mobile. It can be injected after 2s on slow connections, so wait for it
       setTimeout(function() {
         if (window.innerWidth > 768) return;

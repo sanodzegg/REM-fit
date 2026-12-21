@@ -7,13 +7,13 @@
   --rf-purple-mid: #58327A;    /* chip hover on purple, slider track */
 
   /* Orange */
-  --rf-orange: #F0602A;        /* accent fills only: CTAs, active tabs, pins, bars, badges */
-  --rf-orange-hover: #FF7A47;  /* hover for orange fills */
-  --rf-orange-text: #C2410C;   /* orange as small text on light backgrounds (eyebrows) */
-  --rf-peach: #FFB59A;         /* links and highlights on purple backgrounds only */
-  --rf-peach-soft: #FFE7DB;    /* soft orange card surface */
-  --rf-peach-tint: #FFF1EA;    /* award pill surface */
-  --rf-rust: #9A3412;          /* text on peach-tint */
+  --rf-orange: #D9A441;        /* accent fills only: CTAs, active tabs, pins, bars, badges (gold since 21 Dec, was #F0602A) */
+  --rf-orange-hover: #E8B85E;  /* hover and pressed state for orange fills (was #FF7A47) */
+  --rf-orange-text: #8A5D0F;   /* dark gold as small text on light backgrounds (eyebrows) (was #C2410C) */
+  --rf-peach: #F1CB7E;         /* light gold for links and highlights on purple backgrounds only (was #FFB59A) */
+  --rf-peach-soft: #FBEDD0;    /* soft cream card surface (was #FFE7DB) */
+  --rf-peach-tint: #FDF4E3;    /* award pill surface (was #FFF1EA) */
+  --rf-rust: #734A0D;          /* bronze text on peach-tint (was #9A3412) */
 
   /* Lavender neutrals */
   --rf-lav-tint: #F3EFF8;      /* light section background, soft surfaces, hover on white */
