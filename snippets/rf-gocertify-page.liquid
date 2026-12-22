@@ -1,0 +1,10 @@
+{%- comment -%}
+  Pages whose content is a GoCertify frame (key-worker, senior-discount, student-youth-discounts).
+  GoCertify normally comes from Google Tag Manager, which waits for the first scroll or click, so these pages
+  stayed blank until then. Load it straight away here. Tag Manager's later copy does not duplicate the frame.
+{%- endcomment -%}
+{%- if template.name == 'page' and page.content contains '<gocertify-iframe' %}
+    <link rel="preconnect" href="https://secure.gocertify.me">
+    <script src="https://assets.gocertify.me/assets/gocertify.js" data-brand="rem-fit" defer></script>
+    <style>gocertify-iframe { display: block; min-height: 900px; }</style>
+{%- endif -%}

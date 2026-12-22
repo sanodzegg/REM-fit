@@ -239,8 +239,8 @@
         "show_account": true,
         "finance_from": 250,
         "show_trustpilot": true,
-        "tp_label": "Excellent",
-        "tp_rating": 4.2,
+        "tp_label": "Great",
+        "tp_rating": 4.1,
         "tp_count": "2,914+"
       }
     }
