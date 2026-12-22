@@ -9,6 +9,8 @@
 
 /* Page scroll is locked while a mega menu or the drawer is open */
 html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
+/* The old footer's phone bottom bar sits above the drawer, so hide it while the menu is open */
+html.rf-nav-lock .mobile-menu-bottom { display: none; }
 
 /* ---------- Bar ---------- */
 .rf-nav { display: block; position: relative; }
