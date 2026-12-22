@@ -1,0 +1,253 @@
+{{ 'rf-finance.css' | asset_url | stylesheet_tag }}
+
+<div class="rf rf-finance">
+  <section class="rf-bg-purple rf-section">
+    <div class="rf-wrap rf-finance__hero">
+      <h1 class="rf-finance__title">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="rf-lead">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="rf-btn rf-btn--orange" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.warning != blank -%}
+        <p class="rf-finance__warning">{{ section.settings.warning | escape }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="rf-bg-lav rf-section">
+    <div class="rf-wrap">
+      <div class="rf-head">
+        <h2 class="rf-h2">{{ section.settings.lenders_heading | escape }}</h2>
+        {%- if section.settings.lenders_text != blank -%}
+          <p class="rf-lead">{{ section.settings.lenders_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      <ul class="rf-finance__cards" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'lender' -%}
+            <li class="rf-finance__card" {{ block.shopify_attributes }}>
+              <h3 class="rf-finance__name">{{ block.settings.name | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+              {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                <a class="rf-link" href="{{ block.settings.link }}" target="_blank" rel="noopener">{{ block.settings.link_label | escape }}<span class="rf-visually-hidden"> (opens in a new tab)</span></a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rf-bg-white rf-section">
+    <div class="rf-wrap">
+      <div class="rf-head">
+        <h2 class="rf-h2">{{ section.settings.questions_heading | escape }}</h2>
+      </div>
+      <div class="rf-finance__questions">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'question' -%}
+            <div {{ block.shopify_attributes }}>
+              <h3 class="rf-finance__question">{{ block.settings.question | escape }}</h3>
+              <div class="rf-finance__answer">{{ block.settings.answer }}</div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.legal != blank -%}
+        <div class="rf-finance__legal">{{ section.settings.legal }}</div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Finance page",
+  "tag": "div",
+  "class": "rf-finance-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ways to pay."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Pay by card, or choose Zopa, Klarna, Clearpay or PayPal at the checkout."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Shop mattresses"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "textarea",
+      "id": "warning",
+      "label": "Credit warning",
+      "default": "Credit is subject to status. Borrowing more than you can afford or paying late may negatively impact your financial status and ability to obtain credit.",
+      "info": "Keep this next to any mention of credit."
+    },
+    {
+      "type": "text",
+      "id": "lenders_heading",
+      "label": "Lenders heading",
+      "default": "Choose your lender."
+    },
+    {
+      "type": "textarea",
+      "id": "lenders_text",
+      "label": "Lenders text",
+      "default": "Each lender sets its own terms, and you agree them with the lender when you apply."
+    },
+    {
+      "type": "text",
+      "id": "questions_heading",
+      "label": "Questions heading",
+      "default": "Good to know."
+    },
+    {
+      "type": "richtext",
+      "id": "legal",
+      "label": "Legal text",
+      "default": "<p>REM-Fit is a trading name of 365 Sleep Solutions Limited. We are not a lender. Credit is provided by the lender you choose, under its own terms.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "lender",
+      "name": "Lender",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Lender"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "info": "The lender must approve any wording about rates, instalments or interest."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Finance page",
+      "settings": {
+        "button_link": "/collections/mattresses"
+      },
+      "blocks": [
+        {
+          "type": "lender",
+          "settings": {
+            "name": "Zopa",
+            "text": "Choose Zopa at the checkout. Each product page shows whether it is available on that product.",
+            "link_label": "About Zopa",
+            "link": "https://www.zopa.com/retail-finance"
+          }
+        },
+        {
+          "type": "lender",
+          "settings": {
+            "name": "Klarna",
+            "text": "Choose Klarna at the checkout.",
+            "link_label": "About Klarna",
+            "link": "https://www.klarna.com/uk/"
+          }
+        },
+        {
+          "type": "lender",
+          "settings": {
+            "name": "Clearpay",
+            "text": "Choose Clearpay at the checkout.",
+            "link_label": "About Clearpay",
+            "link": "https://www.clearpay.co.uk/en-GB/how-it-works"
+          }
+        },
+        {
+          "type": "lender",
+          "settings": {
+            "name": "PayPal",
+            "text": "Choose PayPal at the checkout.",
+            "link_label": "About PayPal",
+            "link": "https://www.paypal.com/uk/webapps/mpp/digital-wallet/ways-to-pay/buy-now-pay-later"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How do I apply?",
+            "answer": "<p>Add your order to the basket, go to the checkout and choose how you want to pay. If you choose credit, you finish the application online with the lender.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Will I be accepted?",
+            "answer": "<p>That is the lender's decision, not ours. Each lender runs its own checks, and we can't change or explain the result.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do I still get the 100-night trial?",
+            "answer": "<p>Yes. If you return your mattress within the trial, we refund the instalments you have paid and your credit agreement is cancelled. <a href=\"/pages/terms-and-conditons#trial\">Trial terms</a> apply.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What if I can't make a payment?",
+            "answer": "<p>Contact your lender as soon as you can, before the payment is due if possible. For free, independent help with money, visit <a href=\"https://www.moneyhelper.org.uk\">MoneyHelper</a>.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
