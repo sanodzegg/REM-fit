@@ -154,464 +154,94 @@
         "lazy": true
       }
     },
-    "hero": {
-      "type": "custom-homepage-hero",
+    "rf_hero": {
+      "type": "rf-hero",
       "blocks": {
-        "slide_Hq4Vnd": {
-          "type": "slide",
+        "s3000": {
+          "type": "mattress",
           "settings": {
-            "title": "Black Friday",
-            "image": "shopify://shop_images/rem-fit-4000-christmas.jpg",
-            "image_alt": "A couple relaxes in bed on a gray upholstered platform bed with white bedding and a visible mattress. The room is bright and modern with a white rug, bedside lamp, wall art, and a plant."
+            "product": "rem-fit-3000-supreme-hybrid-mattress",
+            "note": "made for side sleepers"
           }
         },
-        "heading_Kq7Tzp": {
-          "type": "heading",
+        "p1000": {
+          "type": "mattress",
           "settings": {
-            "heading": "Award-Winning",
-            "accent": "Hybrid Mattresses",
-            "accent_new_line": true,
-            "heading_tag": "h1",
-            "size": 58,
-            "color": "#ffffff",
-            "accent_color": "#eddfb4"
+            "product": "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+            "note": "our best value hybrid"
           }
         },
-        "text_Vn3Rbx": {
-          "type": "text",
+        "nlux": {
+          "type": "mattress",
           "settings": {
-            "text": "<strong>Our Christmas gift to you. Order any mattress and we'll add two luxury memory foam pillows, free.&nbsp;(worth 99.98).</strong>",
-            "color": "#ffffff"
+            "product": "rem-fit-natural-lux-hybrid-mattress",
+            "note": ""
           }
         },
-        "text_mKntVh": {
-          "type": "text",
-          "disabled": true,
+        "l5000": {
+          "type": "mattress",
           "settings": {
-            "text": "",
-            "color": "#ffffff"
+            "product": "rem-fit-5000-lux-elite-hybrid-mattress",
+            "note": "luxe and cooling"
           }
         },
-        "text_kXgVJ4": {
-          "type": "text",
-          "disabled": true,
+        "o4000": {
+          "type": "mattress",
           "settings": {
-            "text": "<strong>While stocks last.</strong>",
-            "color": "#eddfb4"
+            "product": "rem-fit-4000-ortho-elite-hybrid-mattress",
+            "note": "made for back pain"
           }
         },
-        "button_tHamKi": {
-          "type": "button",
+        "trial": {
+          "type": "promise",
           "settings": {
-            "label": "Shop mattresses",
-            "link": "shopify://collections/rem-fit-hybrid-mattresses",
-            "style": "solid",
-            "shape": "rounded",
-            "icon": "arrow",
-            "button_color": "#ffffff",
-            "label_color": "#000000"
+            "text": "100-night trial"
           }
         },
-        "button_Hd2Qsj": {
-          "type": "button",
-          "disabled": true,
+        "guarantee": {
+          "type": "promise",
           "settings": {
-            "label": "Find my mattress",
-            "link": "/pages/mattress-finder",
-            "style": "outline",
-            "shape": "rounded",
-            "icon": "checklist",
-            "button_color": "#ffffff",
-            "label_color": "#ffffff"
+            "text": "15-year guarantee"
           }
         },
-        "rating_Zt6Ygf": {
-          "type": "rating",
+        "delivery": {
+          "type": "promise",
           "settings": {
-            "label": "Excellent",
-            "score": 4.2,
-            "text": "4.1 out of 5 from 2,914+ Trustpilot reviews",
-            "text_mobile": "2,914+ reviews",
-            "link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-            "label_color": "#ffffff",
-            "text_color": "#ffffff",
-            "star_color": "#00b67a",
-            "star_empty_color": "#8a7a9c",
-            "star_icon_color": "#ffffff"
-          }
-        },
-        "badge_Rm4Wkn": {
-          "type": "badge",
-          "settings": {
-            "image": "shopify://shop_images/GHI_APPROVED_2026_WEB.png",
-            "alt": "Good Housekeeping Institute Approved 2026",
-            "link": "",
-            "mobile_placement": "row"
-          }
-        },
-        "badge_Jc9Xvb": {
-          "type": "badge",
-          "settings": {
-            "image": "shopify://shop_images/GH_Sleep_awards_roundel_winner_776ff237-96e0-4a9c-a301-278904005390.png",
-            "alt": "Good Housekeeping Sleep Awards 2026 Winner",
-            "link": "",
-            "mobile_placement": "row"
-          }
-        },
-        "badge_eRixN6": {
-          "type": "badge",
-          "settings": {
-            "image": "shopify://shop_images/Exerpt-Reviews-REM-Fit-web.png",
-            "alt": "Expert Reviews 2026",
-            "link": "",
-            "mobile_placement": "row"
-          }
-        },
-        "small_print_7y67bm": {
-          "type": "small_print",
-          "settings": {
-            "text": "<strong>100-night trial · 15-year guarantee · free delivery</strong>",
-            "color": "#ffffff"
-          }
-        },
-        "pictured_ffcJTi": {
-          "type": "pictured",
-          "settings": {
-            "label": "Pictured",
-            "product": "",
-            "title": "4000 Ortho Elite Mattress",
-            "link": "shopify://products/rem-fit-4000-ortho-elite-hybrid-mattress",
-            "background": "#ffffff",
-            "label_color": "#5e5468",
-            "title_color": "#1e1428",
-            "arrow_background": "#3b2252",
-            "arrow_color": "#ffffff"
-          }
-        },
-        "small_print_UGM4n7": {
-          "type": "small_print",
-          "disabled": true,
-          "settings": {
-            "text": "while stocks last",
-            "color": "#a897bf"
-          }
-        },
-        "slide_bAh9XV": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "title": "100 Night Trial",
-            "image": "shopify://shop_images/ORTHO-JUMPING-BLUE-ROOM.jpg",
-            "image_alt": ""
-          }
-        },
-        "heading_LYwECn": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "100-Night",
-            "accent": "Sleep Trial",
-            "accent_new_line": true,
-            "heading_tag": "h1",
-            "size": 62,
-            "color": "#ffffff",
-            "accent_color": "#eddfb4"
-          }
-        },
-        "text_gwbUJ9": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<strong>Rest assured with our mattress sleep trial in your home, in partnership with The British Heart Foundation. Free returns on all mattress orders&nbsp;</strong>",
-            "color": "#ffffff"
-          }
-        },
-        "text_hi8fD8": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<strong>&nbsp;🎄Order by 16 December for guaranteed delivery before Christmas </strong>&nbsp;",
-            "color": "#ffffff"
-          }
-        },
-        "badge_37khbb": {
-          "type": "badge",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/British_Heart_Foundation.png",
-            "alt": "",
-            "link": "",
-            "mobile_placement": "image"
-          }
-        },
-        "button_qGCUTY": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "label": "Shop mattresses",
-            "link": "shopify://collections/rem-fit-hybrid-mattresses",
-            "style": "solid",
-            "shape": "rounded",
-            "icon": "arrow",
-            "button_color": "#ffffff",
-            "label_color": "#000000"
-          }
-        },
-        "rating_BPWLQX": {
-          "type": "rating",
-          "disabled": true,
-          "settings": {
-            "label": "Excellent",
-            "score": 4.2,
-            "text": "4.1 out of 5 from 2,745+ Trustpilot reviews",
-            "text_mobile": "2,745+ reviews",
-            "link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-            "label_color": "#ffffff",
-            "text_color": "#ffffff",
-            "star_color": "#00b67a",
-            "star_empty_color": "#8a7a9c",
-            "star_icon_color": "#ffffff"
-          }
-        },
-        "small_print_KgN9U7": {
-          "type": "small_print",
-          "disabled": true,
-          "settings": {
-            "text": "&nbsp;100-night trial · 15-year guarantee · free delivery&nbsp;",
-            "color": "#a897bf"
-          }
-        },
-        "slide_BMy8ht": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "title": "Bed bundle",
-            "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg",
-            "image_alt": ""
-          }
-        },
-        "heading_pwBdkj": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "Bed Bundles",
-            "accent": "Save £200.",
-            "accent_new_line": true,
-            "heading_tag": "h1",
-            "size": 62,
-            "color": "#ffffff",
-            "accent_color": "#eddfb4"
-          }
-        },
-        "text_nWzzVH": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<strong>£200 off divan sets or £150 off bed frames, when ordered with any mattress.</strong>&nbsp;",
-            "color": "#ffffff"
-          }
-        },
-        "button_Pw8Lmc": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "label": "Shop divan bases",
-            "link": "shopify://collections/divan-beds",
-            "style": "solid",
-            "shape": "rounded",
-            "icon": "arrow",
-            "button_color": "#ffffff",
-            "label_color": "#000000"
-          }
-        },
-        "rating_3J6hDf": {
-          "type": "rating",
-          "disabled": true,
-          "settings": {
-            "label": "Excellent",
-            "score": 4.2,
-            "text": "4.1 out of 5 from 2,745+ Trustpilot reviews",
-            "text_mobile": "2,745+ reviews",
-            "link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-            "label_color": "#ffffff",
-            "text_color": "#ffffff",
-            "star_color": "#00b67a",
-            "star_empty_color": "#8a7a9c",
-            "star_icon_color": "#ffffff"
-          }
-        },
-        "small_print_CXznBz": {
-          "type": "small_print",
-          "disabled": true,
-          "settings": {
-            "text": "<strong>Savings applied automatically at checkout&nbsp;</strong>",
-            "color": "#ffffff"
-          }
-        },
-        "button_6jpThr": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "label": "Find my mattress",
-            "link": "/pages/mattress-finder",
-            "style": "outline",
-            "shape": "rounded",
-            "icon": "checklist",
-            "button_color": "#ffffff",
-            "label_color": "#ffffff"
-          }
-        },
-        "pictured_Ls5Nde": {
-          "type": "pictured",
-          "disabled": true,
-          "settings": {
-            "label": "Pictured",
-            "product": "padded-luxury-divan-bed-modern-headboard",
-            "title": "Luxury Divan Base & Modern Headboard",
-            "link": "",
-            "background": "#ffffff",
-            "label_color": "#5e5468",
-            "title_color": "#1e1428",
-            "arrow_background": "#3b2252",
-            "arrow_color": "#ffffff"
-          }
-        },
-        "slide_dGfkAM": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "title": "",
-            "image": "shopify://shop_images/css-lady-sleeping-square.jpg",
-            "image_alt": ""
-          }
-        },
-        "heading_ezWCKz": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "Give The Gift",
-            "accent": "Of Sleep",
-            "accent_new_line": true,
-            "heading_tag": "h1",
-            "size": 68,
-            "color": "#ffffff",
-            "accent_color": "#eddfb4"
-          }
-        },
-        "text_Nd9tUw": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "This Christmas, give someone the thing they keep saying they need: a proper night’s sleep.&nbsp;",
-            "color": "#ffffff"
-          }
-        },
-        "button_cGNGHA": {
-          "type": "button",
-          "disabled": true,
-          "settings": {
-            "label": "Now 50% Off",
-            "link": "shopify://products/sleep-engine-sleep-pod",
-            "style": "solid",
-            "shape": "rounded",
-            "icon": "arrow",
-            "button_color": "#ffffff",
-            "label_color": "#3b2252"
-          }
-        },
-        "rating_GHxn3K": {
-          "type": "rating",
-          "disabled": true,
-          "settings": {
-            "label": "Excellent",
-            "score": 4.2,
-            "text": "4.2 out of 5 from 2,745+ Trustpilot reviews",
-            "text_mobile": "2,745+ reviews",
-            "link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-            "label_color": "#ffffff",
-            "text_color": "#ffffff",
-            "star_color": "#00b67a",
-            "star_empty_color": "#8a7a9c",
-            "star_icon_color": "#ffffff"
-          }
-        },
-        "small_print_HUNaMM": {
-          "type": "small_print",
-          "disabled": true,
-          "settings": {
-            "text": "<strong>Order by 1pm on Monday 21 December for guaranteed pre-Christmas delivery. Free next day UK delivery.</strong>&nbsp;",
-            "color": "#ffffff"
-          }
-        },
-        "pictured_B6gnU6": {
-          "type": "pictured",
-          "disabled": true,
-          "settings": {
-            "label": "Pictured",
-            "product": "sleep-engine-sleep-pod",
-            "title": "Sleep Pod",
-            "link": "shopify://products/sleep-engine-sleep-pod",
-            "background": "#ffffff",
-            "label_color": "#5e5468",
-            "title_color": "#1e1428",
-            "arrow_background": "#3b2252",
-            "arrow_color": "#ffffff"
+            "text": "Free UK delivery"
           }
         }
       },
       "block_order": [
-        "slide_Hq4Vnd",
-        "heading_Kq7Tzp",
-        "text_Vn3Rbx",
-        "text_mKntVh",
-        "text_kXgVJ4",
-        "button_tHamKi",
-        "button_Hd2Qsj",
-        "rating_Zt6Ygf",
-        "badge_Rm4Wkn",
-        "badge_Jc9Xvb",
-        "badge_eRixN6",
-        "small_print_7y67bm",
-        "pictured_ffcJTi",
-        "small_print_UGM4n7",
-        "slide_bAh9XV",
-        "heading_LYwECn",
-        "text_gwbUJ9",
-        "text_hi8fD8",
-        "badge_37khbb",
-        "button_qGCUTY",
-        "rating_BPWLQX",
-        "small_print_KgN9U7",
-        "slide_BMy8ht",
-        "heading_pwBdkj",
-        "text_nWzzVH",
-        "button_Pw8Lmc",
-        "rating_3J6hDf",
-        "small_print_CXznBz",
-        "button_6jpThr",
-        "pictured_Ls5Nde",
-        "slide_dGfkAM",
-        "heading_ezWCKz",
-        "text_Nd9tUw",
-        "button_cGNGHA",
-        "rating_GHxn3K",
-        "small_print_HUNaMM",
-        "pictured_B6gnU6"
+        "s3000",
+        "p1000",
+        "nlux",
+        "l5000",
+        "o4000",
+        "trial",
+        "guarantee",
+        "delivery"
       ],
       "settings": {
-        "transition": "slide",
-        "autoplay": true,
-        "autoplay_speed": 6,
-        "show_controls": false,
-        "controls_background": "#ffffff",
-        "controls_color": "#3b2252",
-        "image_position": "right",
-        "desktop_height": 640,
-        "stacked_image_size": "large",
-        "heading_font": "nunito_n9",
-        "body_font": "nunito_n5",
-        "panel_background": "#34224c",
-        "media_background": "#eeeaf2"
+        "heading": "Our Christmas gift to you",
+        "tag": "2 free pillows",
+        "text": "Order any mattress and we'll add two luxury memory foam pillows, <strong>worth £99.98.</strong>",
+        "button_label": "Shop mattresses",
+        "button_link": "/collections/mattresses",
+        "show_seal": true,
+        "seal_text": "Free gift worth",
+        "seal_value": "£99.98",
+        "tension_heading": "Find your tension.",
+        "tension_text": "Every hybrid is rated for firmness out of 10. Pick yours, with 2 free pillows.",
+        "tension_text_short": "Firmness out of 10. Pick yours.",
+        "start": 2,
+        "cta_label": "Shop the",
+        "quiz_label": "Not sure? Get matched in about a minute",
+        "quiz_link": "/pages/mattress-finder",
+        "awards": [],
+        "show_trustpilot": true,
+        "tp_label": "Great",
+        "tp_rating": 4.2,
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
       }
     },
     "ss_multicolumns_video_ANwRWC": {
@@ -2863,7 +2493,7 @@
   },
   "order": [
     "ss_multicolumns_video_KeXX9T",
-    "hero",
+    "rf_hero",
     "ss_multicolumns_video_ANwRWC",
     "16505245246c6a9608",
     "9e73a40b-8e0b-4414-9b6c-8ac60c158a9e",
