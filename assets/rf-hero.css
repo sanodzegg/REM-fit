@@ -30,7 +30,7 @@
 .rf-hero__pic { position: relative; margin-inline: calc(var(--rf-gutter) * -1); container-type: inline-size; }
 .rf-hero__photo { display: block; width: 100%; height: auto; aspect-ratio: 637 / 440; object-fit: cover; }
 .rf-hero__seal {
-  position: absolute; left: 87.9%; top: 16.4%; width: 24.5%; aspect-ratio: 1;
+  position: absolute; left: calc(87.75% - var(--rf-gutter)); top: 16.4%; width: 24.5%; aspect-ratio: 1;
   display: grid; place-content: center; justify-items: center; gap: 2px;
   border-radius: 50%; background: var(--rf-orange); color: var(--rf-ink); text-align: center;
   transform: translate(-50%, -50%) rotate(8deg);
@@ -97,6 +97,7 @@
   .rf-hero__p { font-size: 18px; }
   .rf-hero__btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
   .rf-hero__pic { margin-inline: 0; }
+  .rf-hero__seal { left: 87.9%; }
 
   .rf-hero__card { gap: 18px; padding: 24px; }
   .rf-hero__head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }

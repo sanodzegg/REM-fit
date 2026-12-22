@@ -200,7 +200,7 @@ Deliberate readings of DESIGN.md and the canvas:
 
 Layout:
 - Lav-tint, padding 24 / 32 / 36px top and 32 / 40 / 44px bottom (the canvas's, not the usual section padding).
-- Top: H1 (44 / 60 / 72px), the highlight in a tilted purple pill with peach text (46 / 60 / 76px), text, button. Then the gift photo, full bleed on phones, 11 : 10 beside the copy from 1100px. A gold seal sits over the photo's top-right corner, sized from the photo's width. On phones it runs a few pixels past the screen edge, so the hero clips sideways (`overflow-x: clip`), as the canvas frame does.
+- Top: H1 (44 / 60 / 72px), the highlight in a tilted purple pill with peach text (46 / 60 / 76px), text, button. Then the gift photo, full bleed on phones, 11 : 10 beside the copy from 1100px. A gold seal sits over the photo's top-right corner, sized from the photo's width. Under 700px, where the photo bleeds to the screen edge, the seal moves in so its right edge lines up with the content (user's request, 22 Dec).
 - Tension card: white, radius 24 / 24 / 26. Phones: one row per mattress (number, name, price) and a full-width button with the quiz link under it. From 700px the mattresses sit side by side (one column each), the heading and text share a line, and the button, the mattress's line and the quiz link share a row.
 - Trust line: award badges, Trustpilot, promises. Two columns on phones (badges full width), one centred wrapping row from 700px.
 
