@@ -1,0 +1,54 @@
+/* Redesign top links row (sections/rf-top-links.liquid), between the topbar and the nav.
+   Replaces the old grey top-info-bar. Desktop only, from 1024px where the nav shows its links.
+   Needs redesign.tokens.css and rf-base.css first. Class prefix: rf-tl. */
+.rf-tl { display: none; }
+
+@media (min-width: 1024px) {
+  .rf-tl {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+  }
+  .rf-tl__in {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    height: 36px;
+  }
+  .rf-tl__list { display: flex; gap: 8px; }
+  .rf-tl__list--end { margin-left: auto; }
+  .rf-tl__list li { display: flex; }
+
+  /* The link fills the row's height, so the whole strip is clickable; the focus ring sits inside it */
+  .rf-tl__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-inline: 6px;
+    border-radius: 8px;
+    color: var(--rf-purple);
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition: transform var(--rf-fast), text-decoration-color var(--rf-fast);
+  }
+  .rf-tl__link:hover,
+  .rf-tl__link[aria-current="page"] { text-decoration-color: currentColor; }
+  .rf-tl__link:hover { transform: translateY(-1px); }
+  .rf-tl__link:active { transform: translateY(1px); }
+  /* Keeps the hover area still while the link lifts, so its edge doesn't flicker (rf-base.css, Buttons) */
+  .rf-tl__link::after { content: ""; position: absolute; inset: -2px; }
+  .rf-tl__link:focus-visible { outline-offset: -3px; }
+}
+
+@media (min-width: 1280px) {
+  .rf-tl__list { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-tl__link { transition: none; }
+  .rf-tl__link:hover, .rf-tl__link:active { transform: none; }
+}

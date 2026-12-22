@@ -1,0 +1,61 @@
+{%- liquid
+  assign left_links = section.settings.menu_left.links
+  assign right_links = section.settings.menu_right.links
+-%}
+
+{%- if left_links.size > 0 or right_links.size > 0 -%}
+  {{ 'rf-top-links.css' | asset_url | stylesheet_tag }}
+
+  <nav class="rf rf-bg-lav rf-tl" aria-label="Quick links">
+    <div class="rf-wrap rf-tl__in">
+      {%- if left_links.size > 0 -%}
+        <ul class="rf-tl__list">
+          {%- for link in left_links -%}
+            <li><a class="rf-tl__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if right_links.size > 0 -%}
+        <ul class="rf-tl__list rf-tl__list--end">
+          {%- for link in right_links -%}
+            <li><a class="rf-tl__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Top links",
+  "tag": "div",
+  "class": "rf-tl-section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "A thin row of links above the menu, on desktop only. Edit the links in Content > Menus."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_left",
+      "label": "Left links"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_right",
+      "label": "Right links"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Top links"
+    }
+  ]
+}
+{% endschema %}

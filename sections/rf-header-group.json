@@ -56,6 +56,13 @@
         "speed": 4
       }
     },
+    "rf_top_links": {
+      "type": "rf-top-links",
+      "settings": {
+        "menu_left": "top-bar-menu",
+        "menu_right": "top-bar-menu-right-2"
+      }
+    },
     "rf_nav_main": {
       "type": "rf-nav",
       "blocks": {
@@ -240,6 +247,7 @@
   },
   "order": [
     "rf_announcement_bar_UKhxV7",
+    "rf_top_links",
     "rf_nav_main"
   ]
 }

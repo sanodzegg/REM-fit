@@ -49,6 +49,7 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 
 - Header: moved 21 Dec. In `theme.liquid`, `{% sections 'rf-header-group' %}` sits directly inside `.container`, not in `.container__top-part`, because the nav's sticky wrapper needs a tall parent. The landing templates (`no-header`, `landing-no-header`, `landing-alt-header`) keep the old info bars and no header, as before. The Mattress Finder's "hide theme chrome" also hides `.shopify-section-group-rf-header-group`.
 - Booster CSS leaks found and fixed in `rf-base.css`: global-scss sets `p, span { color: var(--textColor) }` and a 5px radius on `button`. The reset now has `.rf :where(p, span) { color: inherit }` and `border-radius: 0` on buttons.
+- Top links (22 Dec): the old grey `top-info-bar` is rebuilt as `rf-top-links`, between the announcement bar and the nav in the header group. It uses the same two menus (`top-bar-menu` left, `top-bar-menu-right-2` right), picked in the section settings.
 - The old footer's phone bottom bar (`mobile-bottom-navigation`, z-index 99) stays, without its Menu item (22 Dec), since the new nav has the menu. It covered the bottom of the drawer, so `rf-nav.css` hides it while the menu is open (`html.rf-nav-lock`).
 - Dropped with the old header: the Booster search pop-up (the new search icon goes to `/search` until the new search design is built, which can use Booster's search or Shopify's `/search/suggest` directly), and two extras already hidden on live (the product quick-nav bar and the homepage icon row).
 
@@ -135,6 +136,13 @@ The client must be able to run these sections from the theme editor, without bei
 | Navigation, Mega menu block (up to 8, shared with the quiz block) | Which menu item it belongs to (by title; the editor sidebar lists the block by it). Start open in the phone menu (drawer only; the first ticked wins). Intro line. Up to 5 products (else the item's collection). Shop all link text. One highlighted side link. Up to 3 quick links, each with an icon. Promo tile: image, heading, text, button. |
 
 ### Section notes
+
+**Top links.** Rebuilt from the old grey top bar on the user's request (22 Dec). It isn't in the canvas, so the styling follows DESIGN.md:
+- Lav-tint background, so it differs from the purple-deep topbar above and the white nav below.
+- 36px tall. Links are purple, 13/18px at weight 700, with a 2px underline on hover (and on the current page) and the 1px lift.
+- Each link fills the row's height. The focus ring sits inside the link (offset -3px), so the nav below doesn't cover it.
+- Desktop only, from 1024px, where the nav shows its links; under that the drawer has the menu. Gaps are 8px between links up to 1279px and 16px from 1280px, so all eight links fit at 1024.
+- No setting for colours or size. The two menus are the only settings.
 
 **Announcement bar.** Built from DESIGN.md 7 and the canvas topbar:
 - Purple-deep, 40px tall.
@@ -389,7 +397,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 7 | **GTM tag uses jQuery.** An old Magento-era Google Ads remarketing tag in GTM-NFT2J24 (it checks `body.catalog-product-view`) calls `jQuery`. It already fails on live because GTM runs before jQuery loads. Not a regression, but whoever owns GTM should rewrite or remove it. | GTM owner | Open |
 | 8 | **Klarna `remove:` filter no longer works.** Klarna's script URL has changed, so the filter on `content_for_header` strips nothing. `theme check` flags it as an error. Kept in both layouts for now. | Us | Later |
 | 9 | **Fonts.** Nunito loads from Google Fonts, as DESIGN.md says. Self-hosting it on the Shopify CDN would be faster (`theme check` warns about remote assets). | Us | Later |
-| 10 | **Old top bar links.** Today's desktop-only top bar (`top-info-bar`) shows two link menus, `top-bar-menu` and `top-bar-menu-right-2`. The new design has no place for them. Decide whether they move to the nav or the footer, or are dropped. | Laurie | Open |
+| 10 | **Old top bar links.** Today's desktop-only top bar (`top-info-bar`) shows two link menus, `top-bar-menu` and `top-bar-menu-right-2`. The new design has no place for them. Decide whether they move to the nav or the footer, or are dropped. | Laurie | Done 22 Dec: kept, as the `rf-top-links` row above the nav (user's call) |
 | 11 | **Announcement bar content.** It is seeded with the canvas's four evergreen messages, which match the facts in today's live bar. None has a link yet. Seasonal lines (Black Friday and similar) are added as message blocks in the editor. | Laurie | Add links if wanted |
 | 12 | **Quiz discount.** Decided 4 Dec: 10%, matching the old mega menu. DESIGN.md 6 updated. | Us | Done |
 | 13 | **Mega menu offers.** The blocks are seeded with the canvas copy: Save £200 on a divan, Save £150 on a bed frame (both with a mattress), Buy 2 protectors save 10% (15% on 3, 20% on 4), pillows save up to 20%. The old theme carries the same offers. Confirm they're still running. | Laurie | Open |
@@ -482,3 +490,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **21 Dec 2026, later.** Accent colour changed on the user's request: `--rf-orange` #F0602A → #D9A441 (gold), `--rf-orange-hover` #FF7A47 → #E8B85E (same hue, lighter, as the old hover was to the old orange). Token names unchanged; every fill, hover, pressed and selected state reads them, so no section CSS changed. DESIGN.md table updated. Ink text on gold is 8.25:1 (was 5.67:1). Gold against white is 2.25:1 and against lav-tint 1.98:1, under the 3:1 for non-text, which affects the focus ring and the gold bars and pins on light sections. `--rf-orange-text` and the peach tokens are still orange.
 - **21 Dec 2026, later still.** The rest of the orange set moved to gold, at the accent's hue (39°): `--rf-orange-text` #C2410C → #8A5D0F (5.75:1 on white, 5.07 on lav-tint), `--rf-peach` #FFB59A → #F1CB7E (8.71:1 on purple), `--rf-peach-soft` #FFE7DB → #FBEDD0, `--rf-peach-tint` #FFF1EA → #FDF4E3, `--rf-rust` #9A3412 → #734A0D (7.08:1 on the tint). Every pair meets or beats its old contrast; the eyebrow colour on the cream review card goes from 4.37:1 to 4.96:1. Token names unchanged, DESIGN.md table updated.
 - **22 Dec 2026.** The old phone bottom bar was removed, then brought back on request without its Menu item (the new nav has the menu). It now has Mattresses, Pillows, Extra Off, Cart and Chat, at 20% each. It still hides while the drawer is open.
+- **22 Dec 2026, later.** The old grey top bar came back on request, rebuilt in the new header as `rf-top-links` (lav-tint, purple 13px links) between the announcement bar and the nav, with the same two menus. Desktop only, from 1024px.
