@@ -76,7 +76,14 @@
             {%- if section.settings.nl_text != blank -%}
               <p class="rf-foot__nl-p">{{ section.settings.nl_text | escape }}</p>
             {%- endif -%}
-            {%- form 'customer', id: form_id -%}
+            {%- liquid
+              assign klaviyo_key = section.settings.klaviyo_key | strip | escape
+              assign klaviyo_list = section.settings.klaviyo_list | strip | escape
+              if klaviyo_key == blank
+                assign klaviyo_list = ''
+              endif
+            -%}
+            {%- form 'customer', id: form_id, data-rf-foot-klaviyo: klaviyo_list, data-rf-foot-key: klaviyo_key -%}
               <input type="hidden" name="contact[tags]" value="newsletter">
               <div class="rf-foot__field">
                 <label class="rf-visually-hidden" for="{{ input_id }}">Email address</label>
@@ -84,11 +91,13 @@
                   {%- if form.errors %} aria-invalid="true" aria-describedby="{{ form_id }}-msg"{% endif %}>
                 <button type="submit">{{ section.settings.nl_button | default: 'Subscribe' | escape }}</button>
               </div>
-              {%- if form.posted_successfully? -%}
-                <p class="rf-foot__msg" role="status">{{ section.settings.nl_success | default: 'Thanks for subscribing.' | escape }}</p>
-              {%- elsif form.errors -%}
-                <p class="rf-foot__msg" id="{{ form_id }}-msg" role="alert">{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</p>
-              {%- endif -%}
+              <p class="rf-foot__msg" id="{{ form_id }}-msg" role="status" data-rf-foot-msg data-ok="{{ section.settings.nl_success | default: 'Thanks for subscribing.' | escape }}" data-error="That didn't work. Check your email address and try again.">
+                {%- if form.posted_successfully? -%}
+                  {{ section.settings.nl_success | default: 'Thanks for subscribing.' | escape }}
+                {%- elsif form.errors -%}
+                  {{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}
+                {%- endif -%}
+              </p>
             {%- endform -%}
           </div>
         {%- endif -%}
@@ -243,8 +252,23 @@
       "type": "checkbox",
       "id": "show_newsletter",
       "label": "Show the newsletter sign-up",
-      "default": true,
-      "info": "Emails are saved as subscribers in Shopify, Customers."
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list",
+      "label": "Klaviyo list ID",
+      "default": "VWv26x",
+      "info": "Emails go straight to this Klaviyo list. Leave empty to save them in Shopify, Customers, instead.",
+      "visible_if": "{{ section.settings.show_newsletter }}"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_key",
+      "label": "Klaviyo public API key",
+      "default": "Tk5uDL",
+      "info": "In Klaviyo, Settings, API keys. Six characters.",
+      "visible_if": "{{ section.settings.show_newsletter }}"
     },
     {
       "type": "text",

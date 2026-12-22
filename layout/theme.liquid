@@ -226,13 +226,14 @@ head.appendChild(script);
       <div id="submenu_display"></div>
       <main role="main">
         {{ content_for_layout }}
-
-        <div class="wrapper--bottom">
-          {% section 'info-badges' %}
-          {% section 'footer' %}
-          {% section 'subfooter' %}
-        </div>
       </main>
+
+      <div class="wrapper--bottom">
+        {% section 'info-badges' %}
+        {% sections 'rf-footer-group' %}
+      </div>
+      {% render 'mobile-bottom-navigation' %}
+      {% render 'layout__saving-badge-tooltip' %}
     </div>
 
     {% render 'layout__app--code' %}

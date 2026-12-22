@@ -686,7 +686,7 @@ div.rfg {
   display: none;
 }
 
-#shopify-section-footer {
+.shopify-section-group-rf-footer-group {
   margin-top: 26px;
 }
 
@@ -1075,7 +1075,7 @@ div.rfg {
     font-size: 11px;
   }
 
-  #shopify-section-footer {
+  .shopify-section-group-rf-footer-group {
     margin-top: 40px;
   }
 
@@ -1313,7 +1313,7 @@ div.rfg {
     border-color: var(--ink);
   }
 
-  #shopify-section-footer {
+  .shopify-section-group-rf-footer-group {
     margin-top: 56px;
   }
 

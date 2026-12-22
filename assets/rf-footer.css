@@ -4,6 +4,8 @@
    Class prefix: rf-foot. */
 
 .rf-foot { padding-block: 24px; }
+/* Booster's fixed 55px phone bar (snippets/mobile-bottom-navigation) would cover the end of the footer. */
+@media (max-width: 767px) { body:has(.mobile-menu-bottom) .rf-foot { padding-bottom: calc(24px + 55px); } }
 .rf-foot__in { display: flex; flex-direction: column; gap: 32px; }
 .rf-foot a { transition: color var(--rf-fast); }
 
@@ -32,6 +34,7 @@
 }
 @media (hover: hover) { .rf-foot__field button:hover { background: var(--rf-orange-hover); } }
 .rf-foot__field button:active { background: var(--rf-orange-hover); }
+.rf-foot__msg:empty { display: none; }
 .rf-foot__msg { margin-top: 10px; font-size: 14px; line-height: 1.4; font-weight: 800; color: var(--rf-peach); }
 
 /* ---------- Logo, payment, social, awards ---------- */
