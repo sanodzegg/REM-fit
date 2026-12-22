@@ -68,6 +68,7 @@ UPDATE (18 Dec 2026): Buffer now takes media as an uploaded asset rather than a 
 ## 7. Promotion
 - `promo.json` lists the current promotion, its approved images and captions. Use only those for promo slots. The images are JPEGs committed under `social-media/promo/` and are referenced by raw GitHub URL pinned to the commit in `promo.json` (`commit`), exactly like the weekly images.
 - Before using it, check the offer is still live on the store (Shopify: the products, discounts or the home page). If it has ended, or `promo.json` has an `ends` date that has passed, post NO promo: fill those slots with non-promo content and say so in the push.
+- `promo.json` may also carry `videos` (mp4s in `social-media/promo/`, same commit), `store_check` (what counts as the offer being live), `wording_rules` and `schedule_guidance`. Follow them. Upload promo videos with `upload_asset` from the raw GitHub URL like any reel.
 - New promotional artwork is made with Laurie in chat and then added to `promo.json`. A scheduled run does not invent offer artwork, prices or end dates.
 
 ## 8. Record and report

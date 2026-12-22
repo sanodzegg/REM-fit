@@ -149,3 +149,10 @@ Images in `social-media/xmas-2026/`, commit 033b36c7686e9f9e62c43baa594dd330ed27
 Notes for the next weekly build
 - The Boxing Day Sale runs 25 to 30 December. `promo.json` still holds the pre-sale "free pillows" Christmas promo only; the sale artwork has not been added to it. Do not invent sale artwork.
 - 1 January 10:00 to 10:15 is taken on both channels. Plan around it; do not add a second New Year greeting that day.
+
+## Promo changed to the Boxing Day Sale, 22 Dec 2026 (with Laurie in chat)
+
+- `promo.json` now describes the Boxing Day Sale (15% off all mattresses + 2 free luxury memory foam pillows worth £99.98, 25 to 30 December). 9 story designs, 9 feed designs (1080x1350) and 4 videos in `social-media/promo/`, commit eceee6c54527da3b0d3bf2b545467a56c9531a0d. The free-pillows Christmas promo file is archived in `social-media/promo-archive/`.
+- Laurie's instruction: promo posts state the full sale, never the pillows alone.
+- Replaced in Buffer (same slots, same post ids): Sat 26 Dec 18:00/18:05 story, was the "Our Christmas Gift to You" video, now `bds-video-5000.mp4`. Sun 27 Dec 19:00/19:05 reel, was the same video with the free-pillows caption, now `bds-video-all-mattresses.mp4` with the all-mattresses caption.
+- Shopify on 22 Dec 16:20: no 15% mattress discount scheduled yet; Laurie told. The build must run `store_check` before using the promo.

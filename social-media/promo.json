@@ -1,0 +1,121 @@
+{
+  "name": "Boxing Day Sale: 15% off all mattresses, plus 2 FREE luxury memory foam pillows (worth £99.98) with every mattress",
+  "set_by": "Laurie, in chat, 22 Dec 2026. He asked that promo posts state the FULL Boxing Day Sale (15% off + the pillows), never the pillows alone.",
+  "started": "2026-12-25",
+  "ends": "2026-12-30",
+  "ends_note": "The last day of the sale is Wednesday 30 December 2026. Nothing from this file may be scheduled to publish after 30 Dec 2026 23:59 Europe/London. From 31 December there is NO confirmed promotion: schedule no promo (fill those slots with non-promo content) until Laurie adds a new one here. The earlier 'Christmas gift: free pillows' promo is retired (archived at social-media/promo-archive/2026-12-christmas-free-pillows.json); do not use its artwork or captions.",
+  "store_check": "Before using this file, confirm the sale is live on the store (rem-fit-uk). It counts as live if ANY of these is true on the day of the run: an active Shopify discount gives 15% off mattresses; the three hybrid mattresses (5000 Lux Elite, 4000 Ortho Elite, 3000 Supreme) show sale prices about 15% below their compare-at prices; or the home page or announcement bar of www.rem-fit.co.uk shows the Boxing Day Sale. On 22 Dec 2026 no 15% discount had been scheduled in Shopify yet (Laurie sets the sale up himself; only the 'Free Gift' pillow discounts were active). If none of the three is true on the day of the run, schedule NO promo and say so in the push.",
+  "commit": "eceee6c54527da3b0d3bf2b545467a56c9531a0d",
+  "path": "social-media/promo/",
+  "url_form": "https://raw.githubusercontent.com/sanodzegg/REM-fit/<commit>/social-media/promo/<file>",
+  "what_may_be_said": [
+    "Boxing Day Sale",
+    "15% off all mattresses",
+    "2 free luxury memory foam pillows worth £99.98 with every mattress",
+    "Ends 30 December",
+    "100-night trial, 15-year guarantee, free delivery"
+  ],
+  "wording_rules": [
+    "Every promo caption states both parts of the offer (15% off all mattresses AND the 2 free pillows) and the end date. Use the captions below as written.",
+    "Do not say '10th anniversary' in a caption (it is on some artwork; leave it there, do not add to it).",
+    "Do not say 'while stocks last', 'biggest ever', 'lowest price' or any price in pounds other than £99.98 for the pillows.",
+    "Never call the 5000 Lux Elite 'firm'. No 'back pain', 'orthopaedic benefit' or other health claim for any model.",
+    "Feed captions end with a blank line then 'rem-fit.co.uk' on Facebook and 'Link in bio.' on Instagram. Stories carry no caption; Instagram stories take the link https://www.rem-fit.co.uk."
+  ],
+  "schedule_guidance": {
+    "while_live": "On every day up to and including 30 December: the 18:00 story is a sale design or sale video, and the 19:00 feed item is a sale post (a grid image or a reel). Use a different design for the story and the feed on the same day, and do not repeat a design on the same channel within about a day (Buffer refuses it). Rotate across the three models.",
+    "last_day": "On 30 December only, start the feed caption with 'Last day. ' and then the caption as written.",
+    "after": "31 December onwards: no promo. Laurie's New Year's Day greeting is already scheduled on both channels for 1 January 10:00 to 10:15; do not add another New Year greeting that day.",
+    "already_scheduled_by_hand": "25 Dec 16:00 launch post and stories; 26 Dec 18:00 story = bds-video-5000.mp4; 27 Dec 19:00 reel = bds-video-all-mattresses.mp4. Plan round these."
+  },
+  "designs": {
+    "5000-golden": {
+      "story": "bds-story-5000-golden.jpg",
+      "feed": "bds-feed-5000-golden.jpg",
+      "alt": "Boxing Day Sale: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98, ends 30 December. A REM-Fit 5000 Lux Elite mattress in a warm bedroom with a Christmas tree.",
+      "caption": "The Boxing Day Sale is on. 15% off all mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "5000-blush": {
+      "story": "bds-story-5000-blush.jpg",
+      "feed": "bds-feed-5000-blush.jpg",
+      "alt": "Boxing Day Sale: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98, ends 30 December. A REM-Fit 5000 Lux Elite mattress in a blush pink bedroom decorated for Christmas.",
+      "caption": "15% off the 5000 Lux Elite, and every other REM-Fit mattress, in our Boxing Day Sale. Plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "4000-pale-blue": {
+      "story": "bds-story-4000-pale-blue.jpg",
+      "feed": "bds-feed-4000-pale-blue.jpg",
+      "alt": "Boxing Day Sale: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98, ends 30 December. A REM-Fit 4000 Ortho Elite mattress on a pale blue bed beside a small Christmas tree.",
+      "caption": "Boxing Day Sale: 15% off the 4000 Ortho Elite and all REM-Fit mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "4000-sparkle": {
+      "story": "bds-story-4000-sparkle.jpg",
+      "feed": "bds-feed-4000-sparkle.jpg",
+      "alt": "Boxing Day Sale: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98, ends 30 December. A REM-Fit 4000 Ortho Elite mattress on a blue bed beneath hanging silver baubles.",
+      "caption": "Thinking about a new mattress for the new year? Our Boxing Day Sale has 15% off all mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "3000-silver-angled": {
+      "story": "bds-story-3000-silver-angled.jpg",
+      "feed": "bds-feed-3000-silver-angled.jpg",
+      "alt": "Boxing Day Sale: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98, ends 30 December. A REM-Fit 3000 Supreme mattress on a grey bed with silver Christmas decorations.",
+      "caption": "Boxing Day Sale: 15% off the 3000 Supreme and all REM-Fit mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "3000-silver-front": {
+      "story": "bds-story-3000-silver-front.jpg",
+      "feed": "bds-feed-3000-silver-front.jpg",
+      "alt": "Boxing Day Sale: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98, ends 30 December. A REM-Fit 3000 Supreme mattress seen from the front with silver Christmas decorations.",
+      "caption": "15% off all mattresses. 2 free luxury memory foam pillows worth £99.98 with every one. That's our Boxing Day Sale, and it ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "tension-5000": {
+      "story": "bds-story-tension-5000.jpg",
+      "feed": "bds-feed-tension-5000.jpg",
+      "alt": "Boxing Day Sale, ends 30 December: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98. The 5000 Lux Elite: medium-firm tension, 7.5 out of 10. Balanced support with deep pressure relief. 5000 pocket springs, suits all sleeping positions.",
+      "caption": "The 5000 Lux Elite: medium-firm, with 5000 pocket springs and balanced support. Suits all sleeping positions. Now 15% off in our Boxing Day Sale, with 2 free luxury memory foam pillows worth £99.98. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "tension-4000": {
+      "story": "bds-story-tension-4000.jpg",
+      "feed": "bds-feed-tension-4000.jpg",
+      "alt": "Boxing Day Sale, ends 30 December: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98. The 4000 Ortho Elite: firm tension, 9 out of 10. Firm, stable support with minimal sink. 4000 pocket springs, suits back and front sleepers.",
+      "caption": "The 4000 Ortho Elite: firm, with 4000 pocket springs and stable support with minimal sink. Suits back and front sleepers. Now 15% off in our Boxing Day Sale, with 2 free luxury memory foam pillows worth £99.98. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "tension-3000": {
+      "story": "bds-story-tension-3000.jpg",
+      "feed": "bds-feed-tension-3000.jpg",
+      "alt": "Boxing Day Sale, ends 30 December: 15% off all mattresses plus 2 free luxury memory foam pillows worth £99.98. The 3000 Supreme: medium tension, 6 out of 10. Cushions your shoulders and hips. 3000 pocket springs, suits side and lighter sleepers.",
+      "caption": "The 3000 Supreme: medium, with 3000 pocket springs and cushioning for your shoulders and hips. Suits side and lighter sleepers. Now 15% off in our Boxing Day Sale, with 2 free luxury memory foam pillows worth £99.98. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    }
+  },
+  "videos": {
+    "note": "All 1080x1920 mp4, h264 + aac, in social-media/promo/ at the same commit. Upload to Buffer with upload_asset from the raw GitHub URL (pass name = the file name), exactly like a weekly reel. Use as a reel at 19:00 (Instagram type reel, shouldShareToFeed true; Facebook type reel) or as a story at 18:00. The music was added by Laurie. If a channel refuses or mutes a video for its audio, use the '-silent' file of the same model once and report it; the all-mattresses film has no silent copy here.",
+    "all-mattresses": {
+      "file": "bds-video-all-mattresses.mp4",
+      "seconds": 23,
+      "title": "Boxing Day Sale: 15% off all mattresses",
+      "thumbnail_offset_ms": 5000,
+      "caption": "The Boxing Day Sale is on. 15% off all mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Meet the range: the 5000 Lux Elite, 4000 Ortho Elite and 3000 Supreme. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "5000": {
+      "file": "bds-video-5000.mp4",
+      "silent": "bds-video-5000-silent.mp4",
+      "seconds": 16,
+      "title": "Boxing Day Sale: 5000 Lux Elite",
+      "thumbnail_offset_ms": 5000,
+      "caption": "15% off the 5000 Lux Elite, and every other REM-Fit mattress, in our Boxing Day Sale. Plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "4000": {
+      "file": "bds-video-4000.mp4",
+      "silent": "bds-video-4000-silent.mp4",
+      "seconds": 16,
+      "title": "Boxing Day Sale: 4000 Ortho Elite",
+      "thumbnail_offset_ms": 5000,
+      "caption": "Boxing Day Sale: 15% off the 4000 Ortho Elite and all REM-Fit mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    },
+    "3000": {
+      "file": "bds-video-3000.mp4",
+      "silent": "bds-video-3000-silent.mp4",
+      "seconds": 16,
+      "title": "Boxing Day Sale: 3000 Supreme",
+      "thumbnail_offset_ms": 5000,
+      "caption": "Boxing Day Sale: 15% off the 3000 Supreme and all REM-Fit mattresses, plus 2 free luxury memory foam pillows worth £99.98 with every mattress. Ends 30 December. 100-night trial, 15-year guarantee, free delivery."
+    }
+  }
+}
