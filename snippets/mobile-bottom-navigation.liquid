@@ -13,7 +13,7 @@
       </a>
     </li>
       <li class="menu-item-bottom">
-      <a href="javascript:void(0)" id="gocertify-footer-popup" onclick="gocertify.popup(); return false;">
+      <a href="javascript:void(0)" id="gocertify-footer-popup" onclick="rfOpenGocertify(); return false;">
         <div class="btmenu-img discount-btmenu-img">{{ 'discount-tag.svg' | asset_url | img_tag: 'Discounts', 'discounts' }}</div> 
         <span class="span-text">Extra Off</span>
       </a>
@@ -56,3 +56,34 @@
     </li>
   </ul>
 </div>
+
+{%- comment -%}
+  Extra Off opens the GoCertify pop-up.
+  1. Rebuy leaves an empty, invisible 40px box (#rebuy-bubble-global-alert-modal) fixed at the bottom centre
+     of the screen. With five items in this bar it sits on Extra Off and swallows the tap, so let taps through it.
+  2. GoCertify comes from Google Tag Manager, which only starts after the first scroll or click. If it is not
+     there yet when Extra Off is tapped, load it straight away and then open the pop-up.
+{%- endcomment -%}
+<style>
+  #rebuy-bubble-global-alert-modal:empty { pointer-events: none !important; }
+</style>
+<script>
+  window.rfOpenGocertify = function () {
+    var ready = function () { return window.gocertify && typeof window.gocertify.popup === 'function'; };
+    if (ready()) { window.gocertify.popup(); return; }
+    if (window.rfGocertifyLoading) return;
+    window.rfGocertifyLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://assets.gocertify.me/assets/gocertify.js';
+    s.setAttribute('data-brand', 'rem-fit');
+    s.onload = function () {
+      window.rfGocertifyLoading = false;
+      if (ready()) window.gocertify.popup();
+    };
+    s.onerror = function () {
+      window.rfGocertifyLoading = false;
+      window.location.href = '/pages/key-worker';
+    };
+    document.body.appendChild(s);
+  };
+</script>
