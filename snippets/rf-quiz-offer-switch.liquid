@@ -1,0 +1,33 @@
+{%- comment -%}
+  Quiz offer switch (added 22 Dec 2026).
+  From 00:00 UK time on 25 Dec 2026 the Mattress Finder offer is 5% (QUIZ5), not 10% (QUIZ10).
+  Changes "10% off" (and the old "7% off") to "5% off" only inside sections that link to the
+  Mattress Finder. Runs in the browser so a cached page cannot show the old offer.
+  The quiz itself is switched in assets/mattress-finder.js.
+  Preview: add ?rf_today=2026-12-25 to any page.
+  Remove once the theme settings themselves say 5%.
+{%- endcomment -%}
+<script>
+(function () {
+  var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  var now = d ? Date.parse(d[1] + 'T12:00:00Z') : Date.now();
+  if (now < Date.UTC(2026, 11, 25)) return;
+  var re = /\b(?:10|7)% off\b/g;
+  var seen = [];
+  document.querySelectorAll('a[href*="/pages/mattress-finder"]').forEach(function (a) {
+    var box = a.closest('.shopify-section') || a;
+    if (seen.indexOf(box) > -1) return;
+    seen.push(box);
+    var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var tag = n.parentNode && n.parentNode.nodeName;
+      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+      var v = n.nodeValue.replace(re, '5% off');
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+    box.querySelectorAll('[aria-label*="% off"]').forEach(function (e) {
+      e.setAttribute('aria-label', e.getAttribute('aria-label').replace(re, '5% off'));
+    });
+  });
+})();
+</script>

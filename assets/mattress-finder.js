@@ -644,6 +644,20 @@
       return;
     }
 
+    /* Quiz offer switch (added 22 Dec 2026): QUIZ10 / 10% becomes QUIZ5 / 5%
+       from 00:00 UK time on 25 Dec 2026. Preview with ?rf_today=2026-12-25.
+       Remove once the section settings themselves say QUIZ5 / 5%. */
+    var rfDay = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(window.location.search);
+    var rfNow = rfDay ? Date.parse(rfDay[1] + 'T12:00:00Z') : Date.now();
+    if (rfNow >= Date.UTC(2026, 11, 25)) {
+      config = JSON.parse(
+        JSON.stringify(config)
+          .replace(/QUIZ10\b/g, 'QUIZ5')
+          .replace(/\b10% off\b/g, '5% off')
+          .replace(/\b10% OFF\b/g, '5% OFF')
+      );
+    }
+
     var stage = root.querySelector('[data-rf-stage]');
     if (!stage || !(config.steps || []).length) return;
 
