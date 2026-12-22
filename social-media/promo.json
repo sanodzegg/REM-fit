@@ -3,8 +3,35 @@
   "set_by": "Laurie, in chat, 22 Dec 2026. He asked that promo posts state the FULL Boxing Day Sale (15% off + the pillows), never the pillows alone.",
   "started": "2026-12-25",
   "ends": "2026-12-30",
-  "ends_note": "The last day of the sale is Wednesday 30 December 2026. Nothing from this file may be scheduled to publish after 30 Dec 2026 23:59 Europe/London. From 31 December there is NO confirmed promotion: schedule no promo (fill those slots with non-promo content) until Laurie adds a new one here. The earlier 'Christmas gift: free pillows' promo is retired (archived at social-media/promo-archive/2026-12-christmas-free-pillows.json); do not use its artwork or captions.",
-  "store_check": "Before using this file, confirm the sale is live on the store (rem-fit-uk). It counts as live if ANY of these is true on the day of the run: an active Shopify discount gives 15% off mattresses; the three hybrid mattresses (5000 Lux Elite, 4000 Ortho Elite, 3000 Supreme) show sale prices about 15% below their compare-at prices; or the home page or announcement bar of www.rem-fit.co.uk shows the Boxing Day Sale. On 22 Dec 2026 no 15% discount had been scheduled in Shopify yet (Laurie sets the sale up himself; only the 'Free Gift' pillow discounts were active). If none of the three is true on the day of the run, schedule NO promo and say so in the push.",
+  "ends_note": "The last day of the sale is Wednesday 30 December 2026. Nothing from this file may be scheduled to publish after 30 Dec 2026 23:59 Europe/London. From 31 December there is NO confirmed promotion: schedule no promo (fill those slots with non-promo content) until Laurie adds a new one here (on 22 Dec he said he will confirm what runs from 31 December nearer the time). The earlier 'Christmas gift: free pillows' promo is retired (archived at social-media/promo-archive/2026-12-christmas-free-pillows.json); do not use its artwork or captions.",
+  "store_check": "Before using this file, confirm the sale is live on the store (rem-fit-uk). Laurie said on 22 Dec 2026 that he will update the PRICES on the site on the morning of 25 December (not a Shopify discount). It counts as live if ANY of these is true on the day of the run: (1) the current prices of the three hybrid mattresses are about 15% below the full prices in `full_prices_22_dec` (within about £2 a size; check at least UK Double and UK King on each); (2) their prices are about 15% below their compare-at prices; (3) an active Shopify discount gives 15% off mattresses; (4) the home page or announcement bar of www.rem-fit.co.uk shows the Boxing Day Sale. If none is true, schedule NO promo and say so in the push.",
+  "full_prices_22_dec": {
+    "note": "Read from Shopify on 22 Dec 2026, before the sale. No compare-at prices were set on that date. 15% off these is the expected sale price.",
+    "rem-fit-5000-lux-elite-hybrid-mattress": {
+      "UK Double": "799.99",
+      "UK King Size": "849.99",
+      "expected_sale": {
+        "UK Double": "679.99",
+        "UK King Size": "722.49"
+      }
+    },
+    "rem-fit-4000-ortho-elite-hybrid-mattress": {
+      "UK Double": "649.99",
+      "UK King Size": "699.99",
+      "expected_sale": {
+        "UK Double": "552.49",
+        "UK King Size": "594.99"
+      }
+    },
+    "rem-fit-3000-supreme-hybrid-mattress": {
+      "UK Double": "549.99",
+      "UK King Size": "599.99",
+      "expected_sale": {
+        "UK Double": "467.49",
+        "UK King Size": "509.99"
+      }
+    }
+  },
   "commit": "eceee6c54527da3b0d3bf2b545467a56c9531a0d",
   "path": "social-media/promo/",
   "url_form": "https://raw.githubusercontent.com/sanodzegg/REM-fit/<commit>/social-media/promo/<file>",
