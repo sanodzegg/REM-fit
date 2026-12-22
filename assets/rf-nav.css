@@ -6,6 +6,8 @@
 /* ---------- Section wrapper and sticky ---------- */
 .rf-nav-section { position: relative; z-index: 40; }
 .rf-nav-section:has(> .rf-nav[data-sticky]) { position: sticky; top: 0; }
+/* Terms page sections stop below the sticky bar when a link jumps to them. */
+.rf-legal .rf-block { scroll-margin-top: 96px; }
 
 /* Page scroll is locked while a mega menu or the drawer is open */
 html.rf-nav-lock { overflow: hidden; scrollbar-gutter: stable; }
