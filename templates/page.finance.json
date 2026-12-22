@@ -9,34 +9,38 @@
             "name": "Zopa",
             "text": "0% APR representative for up to 12 months. How long you can spread the cost depends on the price of your order. Each product page shows what is available and what you would pay each month.",
             "link_label": "About Zopa",
-            "link": "https://www.zopa.com/retail-finance"
+            "link": "https://www.zopa.com/retail-finance",
+            "warning": "Credit subject to status and a credit check. UK residents aged 18 or over. Missing payments could affect your credit record and make it harder to borrow. T&Cs apply."
           }
         },
         "lender_2": {
           "type": "lender",
           "settings": {
             "name": "Klarna",
-            "text": "Choose Klarna at the checkout.",
+            "text": "Split your purchase into 3 interest-free instalments with Klarna, taken 30 days apart. Or get 30 days to pay.",
             "link_label": "About Klarna",
-            "link": "https://www.klarna.com/uk/"
+            "link": "https://www.klarna.com/uk/",
+            "warning": "Borrowing more than you can afford or paying late may negatively impact your financial status and ability to obtain credit. Credit subject to status. Ts&Cs and late fees apply."
           }
         },
         "lender_3": {
           "type": "lender",
           "settings": {
             "name": "Clearpay",
-            "text": "Choose Clearpay at the checkout.",
+            "text": "Pay in 4 interest-free instalments over 6 weeks. The first is due when you order, then one every 2 weeks.",
             "link_label": "About Clearpay",
-            "link": "https://www.clearpay.co.uk/en-GB/how-it-works"
+            "link": "https://www.clearpay.co.uk/en-GB/how-it-works",
+            "warning": "Credit subject to status. UK residents aged 18 or over, excluding the Channel Islands. A late payment costs £6, plus £6 more if it is still unpaid 7 days later. On orders over £24, late fees are capped at £24 or 25% of the order, whichever is lower. Missed payments may affect your access to credit. T&Cs apply."
           }
         },
         "lender_4": {
           "type": "lender",
           "settings": {
-            "name": "PayPal",
-            "text": "Choose PayPal at the checkout.",
+            "name": "PayPal Pay in 3",
+            "text": "Pay in 3 interest-free payments. The first is due when you order, then one a month for two months. For orders from £20 to £3,000.",
             "link_label": "About PayPal",
-            "link": "https://www.paypal.com/uk/webapps/mpp/digital-wallet/ways-to-pay/buy-now-pay-later"
+            "link": "https://www.paypal.com/uk/webapps/mpp/digital-wallet/ways-to-pay/buy-now-pay-later",
+            "warning": "Credit subject to status and approval. UK residents aged 18 or over. PayPal charges no late fees, but missing payments may make other borrowing more difficult or more expensive. T&Cs apply."
           }
         },
         "question_5": {
@@ -80,9 +84,9 @@
       ],
       "settings": {
         "heading": "0% finance for up to 12 months.",
-        "text": "Spread the cost of your order with Zopa at 0% APR. Or choose Klarna, Clearpay or PayPal at the checkout.",
+        "text": "Spread the cost of your order with Zopa at 0% APR. Or choose a shorter interest-free plan with Klarna, Clearpay or PayPal.",
         "button_label": "Shop mattresses",
-        "warning": "Credit is subject to status. Borrowing more than you can afford or paying late may negatively impact your financial status and ability to obtain credit.",
+        "warning": "Credit is subject to status. Borrowing more than you can afford or paying late may negatively impact your financial status and ability to obtain credit. Late fees may apply.",
         "lenders_heading": "Choose your lender.",
         "lenders_text": "Each lender sets its own terms, and you agree them with the lender when you apply.",
         "questions_heading": "Good to know.",
