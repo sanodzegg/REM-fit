@@ -261,12 +261,12 @@
         "delivery": {
           "type": "promise",
           "settings": {
-            "figure": "£0",
+            "figure": "Free",
             "unit": "delivery",
             "title": "Two-person, room of choice",
             "text": "Carried to the room you want, old mattress removal available.",
             "link_label": "Delivery details",
-            "link": "/policies/shipping-policy"
+            "link": "/pages/terms-and-conditons#delivery"
           }
         },
         "finance": {
@@ -277,7 +277,7 @@
             "title": "Finance up to 12 months",
             "text": "Klarna, Zopa or Clearpay. 9.9% APR up to 36 months.",
             "link_label": "Finance options",
-            "link": "/pages/klarna"
+            "link": "/pages/terms-and-conditons#klarna"
           }
         },
         "awards": {

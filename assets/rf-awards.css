@@ -24,6 +24,9 @@ a.rf-awards__tile::after { content: ''; position: absolute; inset: -4px; border-
 .rf-awards__fig { display: flex; align-items: baseline; gap: 6px; line-height: .85; white-space: nowrap; }
 .rf-awards__fig b { font-size: 48px; font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .rf-awards__fig span { font-size: 14px; line-height: 1.1; font-weight: 900; }
+/* A word such as Free: smaller so it fits beside its unit, in a row as tall as the numbers' */
+.rf-awards__fig--word { flex-wrap: wrap; column-gap: 5px; }
+.rf-awards__fig--word b { font-size: 36px; line-height: 41px; letter-spacing: -.03em; }
 .rf-awards__title { font-size: 16px; line-height: 1.25; font-weight: 900; }
 .rf-awards__text { font-size: 14px; line-height: 1.5; font-weight: 600; }
 .rf-awards__more {
@@ -85,9 +88,6 @@ a.rf-awards__tile::after { content: ''; position: absolute; inset: -4px; border-
 .rf-awards__badge { width: auto; max-width: 100%; max-height: 60px; transition: transform .3s var(--rf-ease-spring); }
 @media (hover: hover) { .rf-awards__badge:hover { transform: rotate(-4deg) scale(1.06); } }
 
-/* Theme editor only: no badges picked yet */
-.rf-awards__note { font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
-
 /* ---------- Phones: the badges tile and an unpaired last promise span the row ---------- */
 @media (max-width: 699px) {
   .rf-awards__tile--badges, .rf-awards__tile--full-phone { grid-column: 1 / -1; }
@@ -103,6 +103,7 @@ a.rf-awards__tile::after { content: ''; position: absolute; inset: -4px; border-
   .rf-awards__tile { padding: 26px; }
   .rf-awards__fig { gap: 8px; }
   .rf-awards__fig b { font-size: 72px; }
+  .rf-awards__fig--word b { font-size: 60px; line-height: 61px; }
   .rf-awards__fig span { font-size: 18px; }
   .rf-awards__title { font-size: 17px; }
   .rf-awards__more { padding-top: 6px; }
@@ -124,6 +125,7 @@ a.rf-awards__tile::after { content: ''; position: absolute; inset: -4px; border-
   .rf-awards__grid { grid-auto-rows: minmax(300px, auto); }
   .rf-awards__tile { padding: 30px; }
   .rf-awards__fig b { font-size: 88px; }
+  .rf-awards__fig--word b { font-size: 52px; line-height: 75px; }
   .rf-awards__fig span { font-size: 20px; }
   .rf-awards__title { font-size: 18px; }
   .rf-awards__text { font-size: 15px; }
@@ -137,5 +139,6 @@ a.rf-awards__tile::after { content: ''; position: absolute; inset: -4px; border-
   .rf-awards__logo { height: 34px; }
   .rf-awards__badges { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; padding-block: 0 4px; }
   .rf-awards__badge { max-height: 58px; }
+  .rf-awards__badges:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
   .rf-awards__tile--badges .rf-awards__title { font-size: 16px; }
 }
