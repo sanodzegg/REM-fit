@@ -478,6 +478,7 @@
         },
         "slide_dGfkAM": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "title": "",
             "image": "shopify://shop_images/css-lady-sleeping-square.jpg",
@@ -486,6 +487,7 @@
         },
         "heading_ezWCKz": {
           "type": "heading",
+          "disabled": true,
           "settings": {
             "heading": "Give The Gift",
             "accent": "Of Sleep",
@@ -493,18 +495,20 @@
             "heading_tag": "h1",
             "size": 68,
             "color": "#ffffff",
-            "accent_color": "#EDDFB4"
+            "accent_color": "#eddfb4"
           }
         },
         "text_Nd9tUw": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "This Christmas, give someone the thing they keep saying they need: a proper night’s sleep.&nbsp;",
-            "color": "#FFFFFF"
+            "color": "#ffffff"
           }
         },
         "button_cGNGHA": {
           "type": "button",
+          "disabled": true,
           "settings": {
             "label": "Now 50% Off",
             "link": "shopify://products/sleep-engine-sleep-pod",
@@ -517,6 +521,7 @@
         },
         "rating_GHxn3K": {
           "type": "rating",
+          "disabled": true,
           "settings": {
             "label": "Excellent",
             "score": 4.2,
@@ -532,6 +537,7 @@
         },
         "small_print_HUNaMM": {
           "type": "small_print",
+          "disabled": true,
           "settings": {
             "text": "<strong>Order by 1pm on Monday 21 December for guaranteed pre-Christmas delivery. Free next day UK delivery.</strong>&nbsp;",
             "color": "#ffffff"
@@ -539,6 +545,7 @@
         },
         "pictured_B6gnU6": {
           "type": "pictured",
+          "disabled": true,
           "settings": {
             "label": "Pictured",
             "product": "sleep-engine-sleep-pod",
