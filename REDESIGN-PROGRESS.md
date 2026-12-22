@@ -426,6 +426,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 35 | **Links the new footer dropped.** Good Housekeeping, Spin and Win, Compare Hub, Sleep Hub and My Account are back, in the "Footer menus" tables. | Giorgi | Decided 19 Dec |
 | 36 | **"Compare all" went to the wrong page.** The hero and shop the range linked to `/pages/compare-mattresses`, which compares other brands (Emma vs Simba). Both now go to `/pages/mattress-comparison-page`, our five hybrids. | Giorgi | Done 19 Dec |
 | 37 | **Canvas copy against live copy.** The old SEO text also promised free next-day delivery and a 200-night trial; the canvas drops that paragraph. Footer links and the rest of the redesign say 100 nights. Confirm. | Laurie | Open |
+| 38 | **Old finance wording outside the theme and in unused templates.** The basket (Rebuy Smart Cart) still says "0% credit with PayPal, Klarna & Dividebuy"; change it in Rebuy to "0% credit with Zopa, Klarna, Clearpay & PayPal". The templates `product.info-prioritized`, `mattress-bundle`, `hukd-special` and `reworked` still say DivideBuy, but no live product uses them. Zopa's own product page widget links its T&Cs to an old DivideBuy address. | Laurie | Open |
 
 ## Switch-over checklist (after approval)
 
@@ -515,3 +516,5 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **22 Dec 2026, plans on the finance page.** Laurie confirmed the other three lenders have approved too. Added their interest-free plans and a Credit warning setting to the Lender block. Cards are two by two from 700px, since they hold more text.
 - **22 Dec 2026, finance tiles.** Laurie asked for no warning text in the tiles, only a link to the full terms. Removed the Lender block's Credit warning setting. The Zopa tile links to its retail finance page, since Zopa has no public finance terms page. The warning in the page intro stays.
 - **22 Dec 2026, Natural Lux finance text.** "DivideBuy" is now "Zopa" in the Natural Lux page's finance accordion, at Laurie's request. The basket's "Dividebuy" line isn't in the theme.
+- **22 Dec 2026, terms page Klarna link.** In the page content (Shopify admin, not the theme), the Klarna section's link to Klarna's terms was a 404. It now goes to `https://www.klarna.com/uk/terms-and-conditions/`.
+- **22 Dec 2026, DivideBuy line removed.** The "0 Finance" columns block in 20 product and collection templates said "Finance your REM-Fit with DivideBuy. 0% APR financing as low as £31/month", with the £31 typed in. It now says "Spread the cost with 0% finance. See your options.", linked to `/pages/finance`, and its heading reads "0% Finance". Laurie's request.
