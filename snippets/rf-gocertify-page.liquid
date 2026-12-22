@@ -5,6 +5,6 @@
 {%- endcomment -%}
 {%- if template.name == 'page' and page.content contains '<gocertify-iframe' %}
     <link rel="preconnect" href="https://secure.gocertify.me">
-    <script src="https://assets.gocertify.me/assets/gocertify.js" data-brand="rem-fit" async></script>
+    <script src="https://assets.gocertify.me/assets/gocertify.js" data-brand="rem-fit" defer></script>
     <style>gocertify-iframe { display: block; min-height: 900px; }</style>
 {%- endif -%}
