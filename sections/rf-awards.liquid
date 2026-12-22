@@ -102,7 +102,7 @@
               <{{ tag }} class="{{ cls }}"{% if tag == 'a' %} href="{{ b.link }}"{% endif %} {{ block.shopify_attributes }}>
                 {% if block.type == 'promise' -%}
                   {% if b.figure != blank -%}
-                    <span class="rf-awards__fig"><b>{{ b.figure | escape }}</b>{% if b.unit != blank %} <span>{{ b.unit | escape }}</span>{% endif %}</span>
+                    <span class="rf-awards__fig{% if b.figure.size > 3 %} rf-awards__fig--word{% endif %}"><b>{{ b.figure | escape }}</b>{% if b.unit != blank %} <span>{{ b.unit | escape }}</span>{% endif %}</span>
                   {% endif -%}
                   {% if b.title != blank -%}
                     <span class="rf-awards__title">{{ b.title | escape }}</span>
@@ -111,8 +111,8 @@
                     <span class="rf-awards__text">{{ b.text | escape }}</span>
                   {% endif -%}
                 {% else -%}
-                  {% if b.awards != blank -%}
-                    <span class="rf-awards__badges">
+                  <span class="rf-awards__badges">
+                    {% if b.awards != blank -%}
                       {% for award in b.awards limit: 4 -%}
                         {%- assign badge = award.badge.value -%}
                         {% if badge != blank -%}
@@ -120,10 +120,18 @@
                           {{ badge | image_url: height: 180 | image_tag: height: 60, loading: 'lazy', alt: award_alt, class: 'rf-awards__badge' }}
                         {% endif -%}
                       {% endfor -%}
-                    </span>
-                  {% elsif request.design_mode -%}
-                    <span class="rf-awards__note" role="note">Pick the award badges in this block's settings.</span>
-                  {% endif -%}
+                    {% else -%}
+                      {%- assign handles = 'gh-sleep-awards-winner-2026,ghi-approved-2026,expert-reviews-best-mattress-2026' | split: ',' -%}
+                      {% for handle in handles -%}
+                        {%- assign award = shop.metaobjects.award[handle] -%}
+                        {%- assign badge = award.badge.value -%}
+                        {% if badge != blank -%}
+                          {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+                          {{ badge | image_url: height: 180 | image_tag: height: 60, loading: 'lazy', alt: award_alt, class: 'rf-awards__badge' }}
+                        {% endif -%}
+                      {% endfor -%}
+                    {% endif -%}
+                  </span>
                   {% if b.title != blank -%}
                     <span class="rf-awards__title">{{ b.title | escape }}</span>
                   {% endif -%}
@@ -230,7 +238,7 @@
           "type": "text",
           "id": "figure",
           "label": "Big number",
-          "info": "Keep it short, like 15 or £0."
+          "info": "Keep it short, like 15 or Free."
         },
         {
           "type": "text",
@@ -269,7 +277,8 @@
           "id": "awards",
           "label": "Award badges",
           "metaobject_type": "award",
-          "limit": 4
+          "limit": 4,
+          "info": "Leave empty to show the Good Housekeeping and Expert Reviews 2026 badges."
         },
         {
           "type": "text",
@@ -309,7 +318,7 @@
         {
           "type": "promise",
           "settings": {
-            "figure": "£0",
+            "figure": "Free",
             "unit": "delivery",
             "title": "Two-person, room of choice",
             "text": "Carried to the room you want, old mattress removal available.",
