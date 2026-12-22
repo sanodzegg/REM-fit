@@ -49,10 +49,11 @@
         "message_DaiAE4",
         "message_LaLQwq"
       ],
+      "custom_css": [],
       "name": "Announcement bar",
       "settings": {
         "autoplay": true,
-        "speed": 5
+        "speed": 4
       }
     },
     "rf_nav_main": {
