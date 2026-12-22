@@ -1,0 +1,97 @@
+{
+  "sections": {
+    "finance": {
+      "type": "rf-finance",
+      "blocks": {
+        "lender_1": {
+          "type": "lender",
+          "settings": {
+            "name": "Zopa",
+            "text": "Choose Zopa at the checkout. Each product page shows whether it is available on that product.",
+            "link_label": "About Zopa",
+            "link": "https://www.zopa.com/retail-finance"
+          }
+        },
+        "lender_2": {
+          "type": "lender",
+          "settings": {
+            "name": "Klarna",
+            "text": "Choose Klarna at the checkout.",
+            "link_label": "About Klarna",
+            "link": "https://www.klarna.com/uk/"
+          }
+        },
+        "lender_3": {
+          "type": "lender",
+          "settings": {
+            "name": "Clearpay",
+            "text": "Choose Clearpay at the checkout.",
+            "link_label": "About Clearpay",
+            "link": "https://www.clearpay.co.uk/en-GB/how-it-works"
+          }
+        },
+        "lender_4": {
+          "type": "lender",
+          "settings": {
+            "name": "PayPal",
+            "text": "Choose PayPal at the checkout.",
+            "link_label": "About PayPal",
+            "link": "https://www.paypal.com/uk/webapps/mpp/digital-wallet/ways-to-pay/buy-now-pay-later"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I apply?",
+            "answer": "<p>Add your order to the basket, go to the checkout and choose how you want to pay. If you choose credit, you finish the application online with the lender.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Will I be accepted?",
+            "answer": "<p>That is the lender's decision, not ours. Each lender runs its own checks, and we can't change or explain the result.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Do I still get the 100-night trial?",
+            "answer": "<p>Yes. If you return your mattress within the trial, we refund the instalments you have paid and your credit agreement is cancelled. <a href=\"/pages/terms-and-conditons#trial\">Trial terms</a> apply.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if I can't make a payment?",
+            "answer": "<p>Contact your lender as soon as you can, before the payment is due if possible. For free, independent help with money, visit <a href=\"https://www.moneyhelper.org.uk\">MoneyHelper</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "lender_1",
+        "lender_2",
+        "lender_3",
+        "lender_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8"
+      ],
+      "settings": {
+        "heading": "Ways to pay.",
+        "text": "Pay by card, or choose Zopa, Klarna, Clearpay or PayPal at the checkout.",
+        "button_label": "Shop mattresses",
+        "warning": "Credit is subject to status. Borrowing more than you can afford or paying late may negatively impact your financial status and ability to obtain credit.",
+        "lenders_heading": "Choose your lender.",
+        "lenders_text": "Each lender sets its own terms, and you agree them with the lender when you apply.",
+        "questions_heading": "Good to know.",
+        "legal": "<p>REM-Fit is a trading name of 365 Sleep Solutions Limited. We are not a lender. Credit is provided by the lender you choose, under its own terms.</p>",
+        "button_link": "/collections/mattresses"
+      }
+    }
+  },
+  "order": [
+    "finance"
+  ]
+}
