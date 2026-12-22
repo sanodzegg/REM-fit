@@ -4,7 +4,6 @@
 .rf-finance__warning { max-width: 42em; font-size: 16px; color: var(--rf-white); }
 .rf-finance__cards { display: grid; gap: 12px; }
 .rf-finance__card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; border-radius: var(--rf-r-md); background: var(--rf-white); color: var(--rf-ink-2); }
-.rf-finance__terms { width: 100%; padding-top: 12px; border-top: 1px solid var(--rf-lav-line); font-size: 15px; color: var(--rf-ink-strong); }
 .rf-finance__card .rf-link { margin-top: auto; padding-block: 10px; color: var(--rf-purple); }
 .rf-finance__name { font-size: 24px; line-height: 1.1; letter-spacing: var(--rf-track-title); color: var(--rf-purple); }
 .rf-finance__questions { display: grid; gap: 28px; color: var(--rf-ink-2); }
