@@ -29,7 +29,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 0 | Structure (layout, template, groups, base CSS) | Done, 2 Dec | Checked on the development theme |
 | 1a | Header: announcement bar (topbar) | Done, 4 Dec | `rf-announcement-bar`, added through the theme editor (df4f668). Checked at 390 and 1440 |
 | 1b | Header: nav, mega menu, mobile drawer | Built, 5 Dec. Main menu and metafields set up 5 Dec, drawer links menu 6 Dec | `rf-nav`. Checked on the development theme at 390, 768, 1023, 1024, 1100, 1279, 1280, 1400 and 1440, with a 17px Windows scrollbar from 1023 up |
-| 2 | Hero | Built 6 Dec, rebuilt 12 Dec | `rf-hero`, the canvas "C. Collage" hero: firmness chips, quiz card and photo slider, in `index.redesign.json` with the four hybrids and three photos. Auto-advance for the mattresses and the photos. Checked at 768, 1100, 1280 and 1440. Award badges still to pick in the editor (open item 20) |
+| 2 | Hero | Built 6 Dec, rebuilt 12 Dec, rebuilt 22 Dec | `rf-hero`, the canvas "Hero, stakeholder request (Christmas gift)": gift copy and photo with a seal, tension card with five mattresses, trust line. In `index.redesign.json` with the five hybrids and three promises. The 12 Dec "C. Collage" version is saved on the canvas as "Hero, live version saved 22 Dec (backup)". Award badges still to pick in the editor (open item 20) |
 | 3 | Awards and promises | Built, 10 Dec | `rf-awards`, in `index.redesign.json` after the hero. Checked at 390, 768 and 1440. Award badges and the BHF logo still to pick in the editor (open items 22 and 23) |
 | 4 | Shop the range (shop by sleeper) | Built, 10 Dec | `rf-range`, in `index.redesign.json` after the awards with the five hybrids. Checked at 390, 768 and 1440. Best value photo still to pick (open item 25) |
 | 5 | What's inside | Built, 11 Dec | `rf-inside`, in `index.redesign.json` after shop the range with the canvas parts and facts. Checked at 390, 768, 1100, 1280 and 1440. Sharper cutaway photo still to upload (open item 28) |
@@ -39,7 +39,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 9 | Footer with SEO text | Built, 19 Dec | `rf-footer`, in `rf-footer-group.json`. Checked at 320, 390, 768, 1100 and 1440. Menu links still to add: open item 33 |
 | 10 | Switch over to live | Header done 21 Dec (live once pushed) | Sections move one by one into `theme.liquid`. See the checklist below |
 
-Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav white, hero purple, awards white, shop by sleeper purple, look inside white, reviews lav-tint, complete the bed purple, research lav-tint, footer purple-deep.
+Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav white, hero lav-tint (purple until the 22 Dec gift hero), awards white, shop by sleeper purple, look inside white, reviews lav-tint, complete the bed purple, research lav-tint, footer purple-deep.
 
 ## How it is built
 
@@ -63,8 +63,9 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [sections/rf-nav.liquid](sections/rf-nav.liquid) | Nav bar, desktop mega menus and the phone and tablet drawer. Class prefixes `rf-nav`, `rf-mm`, `rf-dr`. |
 | [snippets/rf-nav-product.liquid](snippets/rf-nav-product.liquid) | One product as a mega menu card or a drawer row: short name, firmness gauge, price and monthly price. |
 | [assets/rf-nav.css](assets/rf-nav.css) / [.js](assets/rf-nav.js) | Nav styles, and the `<rf-nav>` custom element (open and close, scroll lock, Rebuy basket, editor block selection). |
-| [sections/rf-hero.liquid](sections/rf-hero.liquid) | Hero, "Find your tension". Class prefix `rf-hero`. |
-| [assets/rf-hero.css](assets/rf-hero.css) / [.js](assets/rf-hero.js) | Hero styles and background animation. Two custom elements: `<rf-hero>` runs the firmness chips and auto-advance; `<rf-hero-slides>` runs the photo dots and auto-slide. |
+| [sections/rf-hero.liquid](sections/rf-hero.liquid) | Hero, the Christmas gift version with "Find your tension" below. Class prefix `rf-hero`. |
+| [assets/rf-hero.css](assets/rf-hero.css) / [.js](assets/rf-hero.js) | Hero styles, and the `<rf-hero>` custom element (picks a mattress and points the button and its line at it). |
+| `assets/rf-hero-gift.jpg` | The canvas gift photo (bed, tree, two pillows on lavender), used when no photo is picked. |
 | [sections/rf-awards.liquid](sections/rf-awards.liquid) | Awards and promises, the bento. Class prefix `rf-awards`. |
 | [assets/rf-awards.css](assets/rf-awards.css) | Awards and promises styles. No JavaScript. |
 | [sections/rf-range.liquid](sections/rf-range.liquid) | Shop the range, "Tell us how you sleep": sleeper tabs, spotlight card and the rest of the range. Class prefix `rf-range`. |
@@ -125,7 +126,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Announcement bar | Messages, up to 6 blocks, each with text and an optional link. Auto-rotate on or off. Time per message, 3 to 10 seconds (default 5). |
 | Navigation | Logo (falls back to the Theme settings logo). Main menu and drawer links menu (Shopify menus). Sticky on or off. Search, help (with link) and account icons on or off. The account setting also adds a My account link at the end of the drawer's extra links, and both show only while customer accounts are turned on in Settings, Customer accounts. Price from which cards show a monthly price (default £250). Trustpilot line: on or off, score word, rating, review count. |
 | Navigation, Quiz button block (one) | The Find my mattress button in the bar and the drawer card: title, small line, link. Remove the block to hide it. |
-| Hero | Highlight badge and text above the heading. Heading and text. Up to 4 mattresses (product picker, softest to firmest) and which starts selected. Button text before the mattress name ("Shop the"). Monthly price on or off. Link text and link ("Compare all"). Auto-advance through the mattresses on or off, and seconds per mattress (3 to 10). Trustpilot line: on or off, score word, rating, review count, link. Photos as Photo blocks (up to 6), each with a focal point and caption; two or more slide. Auto-slide on or off, and seconds per photo (3 to 10). Up to 3 award badges picked from the store's Award entries. Quiz card: on or off, small heading, offer, heading, text, button text and link, up to 3 example answers. |
+| Hero | Heading, tilted highlight ("2 free pillows"), text (bold allowed), button text and link. Photo (else the built-in gift photo). Gift seal on or off, its text and amount. Tension card: heading, text, shorter text for phones, which mattress starts selected, button text before the mattress name ("Shop the"), quiz link text and link. Up to 5 Mattress blocks (product, line after the feel). Trust line: up to 3 award badges from the store's Award entries, Trustpilot on or off with score word, rating and link, up to 4 Promise blocks. |
 | Awards and promises | Heading and text. Big tile: photo (with focal point), partner logo, big number and the word after it, title, text, link text and link. Up to 4 tiles as blocks: Promise (big number, word after it, title, text, link text, link) and one Award badges block (up to 4 badges picked from the store's Award entries, title, link text, link). Promise colours follow their order (orange, lavender, purple); the badges tile is always lavender. |
 | What's inside | Heading and text, cutaway photo (else the built-in one) and its label. Part blocks: name, label, text, and the pin's place on the photo (across and down, in %). Fact blocks: bold text and text. |
 | Reviews | Heading and text. Trustpilot line: on or off, score word, rating, review count, link. Up to 8 Review blocks: big quote, review, name and the line under the name. Card colours follow their order (orange, white, purple, peach). |
@@ -195,39 +196,28 @@ Deliberate readings of DESIGN.md and the canvas:
 - **Drawer shows products, not the nested links**, as on the canvas. Links like Kids mattress go in the drawer links menu if they're needed on phones. An item that has nested links but no products lists its nested links in the drawer instead.
 - **Panel shadows are clipped above** so they don't cast a grey band onto the white bar.
 
-**Hero.** First built on the 6 Dec prompt from the old `.ha` hero. Rebuilt on 12 Dec from the redesigned canvas hero "C. Collage" (`HeroCollage.dc.html`, `hero.css` `.xc`, now also on the Homepage board), with DESIGN.md 7 ("Award plate", "Trustpilot line", "Dot pager").
+**Hero.** First built on the 6 Dec prompt from the old `.ha` hero, rebuilt on 12 Dec from "C. Collage" and rebuilt again on 22 Dec from the stakeholder request on the canvas page "Hero (Stakeholder request)", board "Hero, stakeholder request (Christmas gift)" (`HeroGift.dc.html`). The 12 Dec version is on the canvas as "Hero, live version saved 22 Dec (backup)" and in git before this change.
 
 Layout:
-- Purple, with a decorative background: a dark circle that shrinks from full size into the bottom-left corner, a soft lavender shine top-right, and eight small dots and rings that scatter in and drift slowly (three of them only from 700px). Copy, quiz card and photo rise in one after another.
-- Phones: copy (highlight pill, H1, text, chips, details, Trustpilot), then the quiz card, then the photo (220px). From 700px the quiz card and photo sit side by side (7 : 5). From 1100px a 6 : 5 grid, at least 720px tall: copy on the left, quiz card over a 250px photo on the right.
-- H1 44 / 60 / 80px (the canvas's 80, not DESIGN.md's 84). Subcopy weight 400.
-- Quiz card: orange, ink text, a lighter orange circle that grows in bottom-right. Its three example answers are white tags under the button; from 1360px they stack tilted in the top-right corner.
-- Photos are blocks. With two or more they sit in a sideways scroll-snap reel with a dot pager bottom-left, caption above it. Award plate top-left.
-- Without a quiz card the photo takes the whole right column; without photos the quiz card does; with neither the copy runs alone.
+- Lav-tint, padding 24 / 32 / 36px top and 32 / 40 / 44px bottom (the canvas's, not the usual section padding).
+- Top: H1 (44 / 60 / 72px), the highlight in a tilted purple pill with peach text (46 / 60 / 76px), text, button. Then the gift photo, full bleed on phones, 11 : 10 beside the copy from 1100px. A gold seal sits over the photo's top-right corner, sized from the photo's width. On phones it runs a few pixels past the screen edge, so the hero clips sideways (`overflow-x: clip`), as the canvas frame does.
+- Tension card: white, radius 24 / 24 / 26. Phones: one row per mattress (number, name, price) and a full-width button with the quiz link under it. From 700px the mattresses sit side by side (one column each), the heading and text share a line, and the button, the mattress's line and the quiz link share a row.
+- Trust line: award badges, Trustpilot, promises. Two columns on phones (badges full width), one centred wrapping row from 700px.
 
-Where the content comes from (the same fields and bands as the nav cards):
-- Chips: `custom.firmness`. Mattresses without one are left out, and the editor lists them.
-- Name: `custom.short_name`. Chips and the button drop " Hybrid" ("Shop the Pocket 1000").
-- Feel label from the number. Lowest price, "from" when sizes differ in price. Monthly price with the product card bands.
-- Award badges: the store's Award entries (the same ones as the product page awards strip). Alt text is the award's title and awarding body.
-- Quiz card: section settings. It shows once it has a heading and a button link. Seeded with the nav's Typeform link.
+Where the content comes from:
+- Mattresses: Mattress blocks, softest to firmest. Number from `custom.firmness`, name from `custom.short_name` without " Hybrid", lowest price with "from" when sizes differ. Mattresses without a firmness are left out, and the editor lists them.
+- The line next to the button is the feel from the number (same bands as before) plus the block's "Line after the feel".
+- Photo: the section's photo, else `assets/rf-hero-gift.jpg`. The seal is placed for the gift photo; turn it off for a photo that has something in that corner.
 
 Behaviour:
-- Tapping a chip shows that mattress's name, price and button. Every mattress's details are in the page; only the chosen one shows. The details share one grid cell, so the area keeps the tallest one's height and nothing below jumps; the shown one sits at the top of it.
-- The name and price sit above the buttons for every mattress at every width (user's request, 19 Dec). From 700px they used to share a row, and only wrapped for the longer ones.
-- Auto-advance (mattresses and photos, each with its own on/off and speed) pauses while hovered or off screen, stops for good on a tap, swipe, dot or tab, and never runs with reduced motion. While the mattresses auto-advance the live region is off.
-- Every animated piece rests in its final state, so with reduced motion (rf-base.css turns all animation off) everything simply shows.
-- Theme editor: selecting a Photo block in the sidebar slides to that photo.
+- Tapping a mattress marks it and points the button ("Shop the …") and its line at it. Every option carries its link, button text and line. Without JavaScript the starting mattress's button still works.
+- Theme editor: selecting a Mattress block selects it.
+- No auto-advance, photo slider, quiz card or background animation: the new board has none.
 
 Deliberate readings of DESIGN.md and the canvas:
-- **The gauge and its drag are gone**, because the new canvas hero has no gauge.
-- **Decorative gradients and the card shadow are kept** (the shrinking circle, the shine and the quiz card's shadow). DESIGN.md 1 and 5 rule them out, but they are in the approved canvas the user sent.
-- **Quiz card text is ink.** The canvas has purple for "Not sure which one?" and ink-strong for the paragraph; both are under 4.5:1 on orange (about 4.1 and 4.3), and DESIGN.md 1 says orange fills take ink text.
-- **10% off, not the canvas's 5%**, as decided on 4 Dec for the nav quiz pill.
-- **Trustpilot count is 2,914+**, the figure DESIGN.md and the nav use. The canvas says 2,745+.
-- **Award plate has the plate shadow** (`--rf-shadow-plate`).
-- **Dots are 24 x 44px buttons**, not 44 x 44, so the pager doesn't crowd the caption.
-- **Tags stay in the flow below 1360px.** Tilted in the corner they run over the quiz heading at 1280px; the canvas only shows 1440.
+- **Lav-tint hero**, not DESIGN.md's purple, as on the stakeholder board. Its neighbours (white nav, white awards) still differ.
+- **Trustpilot says "Great, 4.2 out of 5"**, as on the board (Trustpilot's word for 4.2), with no review count. The score word is a setting.
+- **Option borders** (2px lav-line, lav-300 on hover) are kept from the board, though DESIGN.md 5 separates cards by colour.
 
 **Awards and promises.** Built from DESIGN.md 7 ("Bento tile", "Award plate") and the canvas board "Awards and promises, Bento" (`ProofBento.dc.html`, `proof.css`; the Homepage board uses the same markup), on the 10 Dec prompt. Structure and styling follow the hero.
 
@@ -408,7 +398,7 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 | 18 | **Customer accounts are off.** The store's sign-in links setting (Settings, Customer accounts) is off, so `shop.customer_accounts_enabled` is false. The current header already hides its account button for this reason, and the redesign nav hides the account icon and the drawer's My account link the same way. Turn it on if the redesign should show them. | Giorgi | Open |
 | 19 | **Remove the dev-only editor link at go-live.** The "Dev only" link at the top of `layout/redesign.liquid` (development themes only). | Giorgi | Open |
 | 20 | **Hero award badges.** Pick them in the theme editor (Hero, Award badges): Good Housekeeping Institute approved 2026, Good Housekeeping Sleep Awards 2026 winner, Expert Reviews best mattress 2026, as on the canvas. Section settings can't be pre-filled with Award entries from code. | Giorgi | Open |
-| 21 | **Hero photo alt text.** The hero photos may have no alt text in Files (`5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg` has none), so screen readers skip them. Add one per photo in Content, Files, for example "Two people lifting a REM-Fit 4000 Ortho Elite mattress onto a grey divan base". | Giorgi | Open |
+| 21 | **Hero photo alt text.** The hero photos may have no alt text in Files (`5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg` has none), so screen readers skip them. Add one per photo in Content, Files, for example "Two people lifting a REM-Fit 4000 Ortho Elite mattress onto a grey divan base". | Giorgi | Dropped 22 Dec: the gift hero has one photo, with its own alt text |
 | 22 | **BHF logo for the trial tile.** Upload the wide British Heart Foundation logo (heart and words side by side, as on the canvas) to Files and pick it in Awards and promises, Partner logo. The store only has the stacked one. | Giorgi | Open |
 | 23 | **Awards and promises badges.** Pick them in the theme editor (Awards and promises, Award badges block): Good Housekeeping Institute approved 2026, Good Housekeeping Sleep Awards 2026 winner, Expert Reviews best mattress 2026 and T3 Platinum Award, as on the canvas. Add a T3 Award entry if there isn't one. Until then the tile shows only its title and link. | Giorgi | Open |
 | 24 | **Awards and promises copy and links.** The copy is the canvas's. Confirm: "triple winner" at the Good Housekeeping Sleep Awards 2026, 15-year guarantee on every mattress, free two-person delivery to the room of choice with old mattress removal, 0% APR up to 12 months and 9.9% up to 36 with Klarna, Zopa or Clearpay. "Delivery details" links to the shipping policy and "Finance options" to the Klarna page, as there's no delivery or finance page. | Laurie | Open |
@@ -491,3 +481,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **21 Dec 2026, later still.** The rest of the orange set moved to gold, at the accent's hue (39°): `--rf-orange-text` #C2410C → #8A5D0F (5.75:1 on white, 5.07 on lav-tint), `--rf-peach` #FFB59A → #F1CB7E (8.71:1 on purple), `--rf-peach-soft` #FFE7DB → #FBEDD0, `--rf-peach-tint` #FFF1EA → #FDF4E3, `--rf-rust` #9A3412 → #734A0D (7.08:1 on the tint). Every pair meets or beats its old contrast; the eyebrow colour on the cream review card goes from 4.37:1 to 4.96:1. Token names unchanged, DESIGN.md table updated.
 - **22 Dec 2026.** The old phone bottom bar was removed, then brought back on request without its Menu item (the new nav has the menu). It now has Mattresses, Pillows, Extra Off, Cart and Chat, at 20% each. It still hides while the drawer is open.
 - **22 Dec 2026, later.** The old grey top bar came back on request, rebuilt in the new header as `rf-top-links` (lav-tint, purple 13px links) between the announcement bar and the nav, with the same two menus. Desktop only, from 1024px.
+- **22 Dec 2026, night.** Hero rebuilt to the stakeholder request on the canvas (user's prompt: "Hero, stakeholder request (Christmas gift)"). Gift copy, tilted "2 free pillows", gift photo with seal (`assets/rf-hero-gift.jpg` from the canvas), tension card with five Mattress blocks (Natural Lux added) and a trust line with Promise blocks. Photo slider, quiz card, monthly price, auto-advance and the animated background removed. `rf-trustpilot` gained `stars_only`. `index.redesign.json` reseeded. Checked at 390 (device emulation), 768 and 1440: no sideways scroll, picking a mattress updates the button, its link and its line. Theme check clean for the hero.

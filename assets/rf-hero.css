@@ -1,267 +1,147 @@
-/* Redesign hero (sections/rf-hero.liquid). The approved canvas hero "C. Collage" (Main.dc.html and
-   HeroCollage.dc.html, .xc in hero.css), with DESIGN.md 7 "Award plate", "Trustpilot line" and "Dot pager".
-   Needs redesign.tokens.css and rf-base.css first; rf-base.css turns animations and transitions off for reduced
-   motion and rf-hero.js skips auto-advance. Every animated thing rests in its final state, so with animations off
-   it simply shows. Values without a token are the canvas values.
-   Class prefix: rf-hero. */
+/* Redesign hero (sections/rf-hero.liquid): the canvas board "Hero, stakeholder request (Christmas gift)"
+   (HeroGift.dc.html, .gh / .gt / .gtr). Needs redesign.tokens.css and rf-base.css first.
+   Values without a token are the canvas values. Class prefix: rf-hero. */
 
-.rf-hero { position: relative; isolation: isolate; overflow: hidden; }
-.rf-hero, .rf-hero__picker { -webkit-tap-highlight-color: transparent; }
+.rf-hero { padding-block: 24px 32px; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+.rf-hero__in { display: flex; flex-direction: column; gap: 24px; }
+.rf-hero__top { display: flex; flex-direction: column; gap: 22px; }
 
-/* ---------- Background: a dark circle shrinks into the corner, then the bits scatter in and drift ---------- */
-.rf-hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.rf-hero__blob {
-  position: absolute; left: -200px; bottom: -300px; width: 600px; height: 600px; border-radius: 50%;
-  background: radial-gradient(circle at 62% 30%, #3A1D52 0%, var(--rf-purple-deep) 55%, #24123A 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
-  animation: rf-hero-shrink 1.7s cubic-bezier(.7, 0, .2, 1) .25s both;
-}
-.rf-hero__shine {
-  position: absolute; right: -10%; top: -30%; width: 70%; height: 90%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(168, 151, 191, .22), rgba(168, 151, 191, 0));
-  animation: rf-hero-fade 1.4s ease 1.2s both;
-}
-.rf-hero__bit {
-  position: absolute; display: block; border-radius: 50%;
-  animation: rf-hero-scatter 1.2s var(--rf-ease) both, rf-hero-drift 7s ease-in-out infinite alternate;
-}
-.rf-hero__bit--dot { background: var(--rf-purple-mid); }
-.rf-hero__bit--ring { border: 2px solid rgba(255, 255, 255, .12); }
-.rf-hero__bit--orange { background: var(--rf-orange); }
-.rf-hero__bit--wide { display: none; }
-.rf-hero__b1 { left: 22%; bottom: 30%; width: 64px; height: 64px; --dx: -140px; --dy: 180px; animation-delay: 1.2s, 2.4s; }
-.rf-hero__b2 { left: 8%; top: 14%; width: 22px; height: 22px; --dx: -40px; --dy: 420px; animation-delay: 1.28s, 2.5s; }
-.rf-hero__b3 { left: 40%; top: 8%; width: 12px; height: 12px; --dx: -360px; --dy: 520px; animation-delay: 1.34s, 2.6s; }
-.rf-hero__b4 { left: 46%; bottom: 12%; width: 120px; height: 120px; --dx: -420px; --dy: 60px; animation-delay: 1.22s, 2.45s; }
-.rf-hero__b5 { right: 6%; top: 6%; width: 90px; height: 90px; --dx: -900px; --dy: 520px; animation-delay: 1.4s, 2.7s; }
-.rf-hero__b6 { right: 28%; bottom: 4%; width: 40px; height: 40px; --dx: -640px; --dy: 0px; animation-delay: 1.36s, 2.65s; }
-.rf-hero__b7 { left: 30%; top: 22%; width: 10px; height: 10px; --dx: -260px; --dy: 400px; animation-delay: 1.46s, 2.8s; }
-.rf-hero__b8 { right: 44%; top: 3%; width: 16px; height: 16px; --dx: -500px; --dy: 560px; animation-delay: 1.3s, 2.55s; }
-
-@keyframes rf-hero-shrink { from { transform: scale(7); } }
-@keyframes rf-hero-fade { from { opacity: 0; } }
-@keyframes rf-hero-scatter { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.2); } }
-@keyframes rf-hero-drift { to { transform: translate(6px, -10px); } }
-@keyframes rf-hero-rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes rf-hero-pop { from { transform: scale(.4); } }
-@keyframes rf-hero-tag { from { opacity: 0; transform: scale(.6); } }
-
-/* Copy, quiz card and photo rise in one after another */
-.rf-hero__rise { animation: rf-hero-rise .7s var(--rf-ease) both; }
-.rf-hero__rise--2 { animation-delay: .12s; }
-.rf-hero__rise--3 { animation-delay: .24s; }
-
-/* ---------- Layout ---------- */
-.rf-hero__in { position: relative; display: flex; flex-direction: column; gap: 28px; padding-block: 28px 32px; }
-.rf-hero__copy { display: flex; flex-direction: column; gap: 22px; }
-.rf-hero__head { display: flex; flex-direction: column; gap: 10px; }
-.rf-hero__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-
-/* ---------- Copy ---------- */
-.rf-hero__k {
-  display: inline-flex; align-self: flex-start; align-items: center; gap: 8px;
-  padding: 6px 12px 6px 6px; border-radius: var(--rf-r-pill);
-  background: var(--rf-on-dark-10); color: var(--rf-lav-tint);
-  font-size: 13px; font-weight: 800;
-}
-.rf-hero__k b { padding: 3px 8px; border-radius: var(--rf-r-pill); background: var(--rf-orange); color: var(--rf-ink); font-weight: 900; }
-.rf-hero__k--plain { padding-left: 12px; }
+/* ---------- Gift copy ---------- */
+.rf-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .rf-hero__h {
   font-size: 44px; line-height: 1; font-weight: 900;
-  letter-spacing: var(--rf-track-display); color: var(--rf-white); text-wrap: balance;
+  letter-spacing: var(--rf-track-display); color: var(--rf-purple); text-wrap: balance;
 }
-.rf-hero__sub { max-width: 30em; font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--rf-lav-hero); }
-
-/* ---------- Firmness picker ---------- */
-.rf-hero__picker { display: flex; flex-direction: column; gap: inherit; touch-action: manipulation; }
-.rf-hero__chips { display: grid; grid-template-columns: repeat(var(--rf-hero-n, 4), minmax(0, 1fr)); gap: 6px; }
-.rf-hero__chip {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 52px; padding: 6px 8px; border-radius: var(--rf-r-xs);
-  background: var(--rf-on-dark-10); color: var(--rf-white); text-align: left;
-  transition: background-color var(--rf-fast), color var(--rf-fast), transform var(--rf-fast);
-}
-@media (hover: hover) { .rf-hero__chip:hover { background: rgba(255, 255, 255, .18); } }
-.rf-hero__chip:active { transform: translateY(1px); }
-.rf-hero__chip[aria-pressed="true"] { background: var(--rf-white); color: var(--rf-purple); }
-.rf-hero__chip-n { font-size: 21px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; }
-.rf-hero__chip-l { display: none; font-size: 13px; line-height: 1.2; font-weight: 800; }
-
-/* All the details share one grid cell, so the area keeps the tallest one's height and nothing below jumps when
-   the mattress changes. */
-.rf-hero__reads { display: grid; }
-.rf-hero__read { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 14px; }
-.rf-hero__read[hidden] { visibility: hidden; }
-.rf-hero__id { display: flex; flex-direction: column; gap: 4px; }
-.rf-hero__name { font-size: 22px; line-height: 1.15; font-weight: 900; letter-spacing: var(--rf-track-title); }
-.rf-hero__meta { font-size: 15px; font-weight: 600; color: var(--rf-lav-soft); }
-.rf-hero__meta strong { font-size: 17px; font-weight: 900; color: var(--rf-white); font-variant-numeric: tabular-nums; }
-.rf-hero__meta strong * { font: inherit; color: inherit; }
-.rf-hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
-.rf-hero__cta { min-height: 52px; }
-.rf-hero__lnk { font-size: 15px; color: var(--rf-white); }
-
-/* Theme editor only: why the picker or the quiz card is missing */
-.rf-hero__note { font-size: 14px; font-weight: 700; color: var(--rf-peach); }
-
-/* ---------- Trustpilot line ---------- */
-.rf-hero__tp {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
-  font-size: 14px; font-weight: 600; color: var(--rf-lav-hero);
-}
-.rf-hero__tp b { font-weight: 900; color: var(--rf-white); }
-@media (hover: hover) {
-  a.rf-hero__tp:hover .rf-tp-text { text-decoration: underline; text-underline-offset: 3px; }
-}
-
-/* ---------- Quiz card ----------
-   Text on the orange card is ink (DESIGN.md 1: orange fills take ink text). */
-.rf-hero__quiz {
-  position: relative; display: flex; flex-direction: column; gap: 12px;
-  min-height: 320px; padding: 24px 20px; border-radius: var(--rf-r-md);
-  background: var(--rf-orange); color: var(--rf-ink); overflow: hidden;
-  box-shadow: 0 24px 50px rgba(18, 19, 23, .35);
-}
-.rf-hero__quiz::before {
-  content: ''; position: absolute; right: -90px; bottom: -130px; width: 320px; height: 320px; border-radius: 50%;
-  background: var(--rf-orange-hover);
-  animation: rf-hero-pop 1s var(--rf-ease) 1.5s both;
-}
-.rf-hero__quiz > * { position: relative; z-index: 1; }
-.rf-hero__qk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; font-weight: 900; }
-.rf-hero__qk span { padding: 4px 10px; border-radius: var(--rf-r-pill); background: var(--rf-ink); color: var(--rf-white); font-size: 13px; }
-.rf-hero__qh { max-width: 9em; font-size: 32px; line-height: 1.02; font-weight: 900; letter-spacing: var(--rf-track-display); }
-.rf-hero__qp { max-width: 19em; font-size: 15px; line-height: 1.5; font-weight: 700; }
-.rf-btn.rf-hero__qbtn {
-  align-self: flex-start; min-height: 56px; margin-top: 6px; padding: 0 26px;
-  background: var(--rf-ink); color: var(--rf-white); font-size: 17px;
-}
-.rf-btn.rf-hero__qbtn:hover { background: var(--rf-purple); }
-.rf-hero__qbtn svg { flex: none; transition: transform var(--rf-fast); }
-.rf-hero__qbtn:hover svg { transform: translateX(3px); }
-
-.rf-hero__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 .rf-hero__tag {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 8px;
-  border-radius: var(--rf-r-pill); background: var(--rf-white); color: var(--rf-purple);
-  font-size: 13px; font-weight: 900; white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(43, 22, 64, .16);
-  animation: rf-hero-tag .5s var(--rf-ease-spring) both;
+  display: inline-block; margin: 2px 0 4px -4px; padding: 4px 18px 10px;
+  border-radius: var(--rf-r-xs); background: var(--rf-purple); color: var(--rf-peach);
+  font-size: 46px; line-height: 1.05; font-weight: 900; letter-spacing: var(--rf-track-display);
+  transform: rotate(-2deg); transform-origin: 0 50%;
 }
-.rf-hero__tag svg { flex: none; width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--rf-purple); color: var(--rf-white); }
-.rf-hero__tag:nth-child(1) { animation-delay: 1.7s; }
-.rf-hero__tag:nth-child(2) { animation-delay: 1.85s; }
-.rf-hero__tag:nth-child(3) { animation-delay: 2s; }
+.rf-hero__p { max-width: 30em; font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--rf-ink-2); }
+.rf-hero__p :where(strong, b) { font-weight: 900; color: var(--rf-purple); }
+.rf-hero__p :where(em, i) { font-style: normal; }
+.rf-hero__p a { color: var(--rf-purple); text-decoration: underline; text-underline-offset: 3px; }
+.rf-hero__btn { padding: 0 26px; }
 
-/* ---------- Photos ----------
-   One slide per Photo block. Two or more scroll sideways with snap (swipe on touch); rf-hero.js drives the dots
-   and auto-slide. The award plate (top-left) and the dots (bottom-left, under the caption) stay put. */
-.rf-hero__pic {
-  display: block; position: relative; min-height: 220px;
-  border-radius: var(--rf-r-md); overflow: hidden; background: var(--rf-purple-deep);
+/* ---------- Photo and seal ----------
+   The photo's lavender edges are part of the image, so it bleeds to the screen edge on phones. The seal is sized
+   from the photo's width (cqi) and placed over its top-right corner. */
+.rf-hero__pic { position: relative; margin-inline: calc(var(--rf-gutter) * -1); container-type: inline-size; }
+.rf-hero__photo { display: block; width: 100%; height: auto; aspect-ratio: 637 / 440; object-fit: cover; }
+.rf-hero__seal {
+  position: absolute; left: 87.9%; top: 16.4%; width: 24.5%; aspect-ratio: 1;
+  display: grid; place-content: center; justify-items: center; gap: 2px;
+  border-radius: 50%; background: var(--rf-orange); color: var(--rf-ink); text-align: center;
+  transform: translate(-50%, -50%) rotate(8deg);
 }
-.rf-hero--no-quiz .rf-hero__pic { min-height: 260px; }
-.rf-hero__reel {
-  position: absolute; inset: 0; display: flex;
-  overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
+.rf-hero__seal span { max-width: 6em; font-size: max(11px, 2.7cqi); line-height: 1.1; font-weight: 900; }
+.rf-hero__seal b {
+  font-size: max(17px, 5.3cqi); line-height: 1; font-weight: 900;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums;
 }
-.rf-hero__reel::-webkit-scrollbar { display: none; }
-.rf-hero__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
-.rf-hero__photo {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
-  transition: transform .8s var(--rf-ease);
-}
-@media (hover: hover) { .rf-hero__pic:hover .rf-hero__photo { transform: scale(1.04); } }
-.rf-hero__photo--ph { fill: var(--rf-on-dark-22); }
-.rf-hero__slide figcaption {
-  position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px);
-  padding: 5px 10px; border-radius: var(--rf-r-pill);
-  background: rgba(18, 19, 23, .6); color: var(--rf-white);
-  font-size: 12px; line-height: 16px; font-weight: 700;
-}
-/* With dots, the caption sits on top of them */
-.rf-hero__pic--multi .rf-hero__slide figcaption { bottom: 46px; }
 
-/* Dot pager on a caption-style pill. Each dot is a 24 x 44px button; the visible dot is ::before. */
-.rf-hero__pager {
-  position: absolute; left: 12px; bottom: 12px;
-  display: flex; align-items: center; height: 26px; padding-inline: 4px;
-  border-radius: var(--rf-r-pill); background: rgba(18, 19, 23, .6);
+/* ---------- Tension card ---------- */
+.rf-hero__card {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 20px 16px; border-radius: var(--rf-r-md); background: var(--rf-white);
 }
-.rf-hero__dot { display: flex; align-items: center; height: 44px; margin-block: -9px; padding-inline: 8px; }
-.rf-hero__dot::before {
-  content: ''; width: 8px; height: 8px; border-radius: var(--rf-r-pill); background: var(--rf-on-dark-28);
-  transition: width .25s var(--rf-ease), background-color var(--rf-fast);
-}
-@media (hover: hover) { .rf-hero__dot:hover::before { background: var(--rf-lav-soft); } }
-.rf-hero__dot[aria-current="true"]::before { width: 22px; background: var(--rf-orange); }
+.rf-hero__head { display: flex; flex-direction: column; gap: 4px; }
+.rf-hero__ch { font-size: 24px; line-height: 1.1; font-weight: 900; letter-spacing: -.02em; color: var(--rf-purple); }
+.rf-hero__sub { font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--rf-ink-2); }
+.rf-hero__sub-l { display: none; }
 
-.rf-hero__awards {
-  position: absolute; top: 12px; left: 12px;
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 9px; border-radius: var(--rf-r-xs);
-  background: rgba(255, 255, 255, .96); box-shadow: var(--rf-shadow-plate);
+.rf-hero__opts { display: flex; flex-direction: column; gap: 8px; touch-action: manipulation; }
+.rf-hero__opt {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  min-height: 52px; padding: 6px 14px;
+  border: 2px solid var(--rf-lav-line); border-radius: var(--rf-r-xs);
+  background: var(--rf-white); color: var(--rf-ink); text-align: left;
+  transition: border-color var(--rf-fast), background-color var(--rf-fast), color var(--rf-fast), transform var(--rf-fast);
 }
-.rf-hero__award { height: 32px; width: auto; }
+@media (hover: hover) { .rf-hero__opt:hover { border-color: var(--rf-lav-300); } }
+.rf-hero__opt:active { transform: translateY(1px); }
+.rf-hero__n { font-size: 22px; line-height: 1; font-weight: 900; color: var(--rf-purple); font-variant-numeric: tabular-nums; }
+.rf-hero__n small { display: none; font-size: 14px; font-weight: 800; }
+.rf-hero__nm { font-size: 15px; line-height: 1.2; font-weight: 800; }
+.rf-hero__pr { font-size: 13px; font-weight: 700; color: var(--rf-ink-2); white-space: nowrap; }
+.rf-hero__pr b { font-size: 15px; font-weight: 900; color: var(--rf-purple); font-variant-numeric: tabular-nums; }
+.rf-hero__pr b * { font: inherit; color: inherit; }
+.rf-hero__opt[aria-pressed="true"] { border-color: var(--rf-purple); background: var(--rf-purple); color: var(--rf-white); }
+.rf-hero__opt[aria-pressed="true"] .rf-hero__n { color: var(--rf-white); }
+.rf-hero__opt[aria-pressed="true"] .rf-hero__pr,
+.rf-hero__opt[aria-pressed="true"] .rf-hero__pr b { color: var(--rf-peach); }
+
+.rf-hero__foot { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.rf-hero__note { display: none; font-size: 15px; font-weight: 700; color: var(--rf-ink-2); }
+.rf-hero__quiz { align-self: center; font-size: 15px; color: var(--rf-purple); text-align: center; }
+@media (hover: hover) { .rf-hero__quiz:hover { color: var(--rf-ink); } }
+
+/* Theme editor only: why the picker is missing or short */
+.rf-hero__edit { font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
+
+/* ---------- Trust line ---------- */
+.rf-hero__trust { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px 16px; }
+.rf-hero__awards { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+.rf-hero__award { width: auto; height: 40px; }
+.rf-hero__ti { font-size: 14px; line-height: 1.3; font-weight: 800; color: var(--rf-purple); }
+.rf-hero__tp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+@media (hover: hover) { a.rf-hero__tp:hover span { text-decoration: underline; text-underline-offset: 3px; } }
 
 /* ---------- Tablet 700px+ ---------- */
 @media (min-width: 700px) {
-  .rf-hero__bit--wide { display: block; }
-  .rf-hero__in { gap: 36px; padding-block: 44px 48px; }
+  .rf-hero { padding-block: 32px 40px; }
+  .rf-hero__in { gap: 28px; }
   .rf-hero__h { font-size: 60px; }
-  .rf-hero__sub { font-size: 18px; }
-  .rf-hero__chip { align-items: flex-start; min-height: 64px; padding: 10px 14px; }
-  .rf-hero__chip-l { display: block; }
-  .rf-hero__read { gap: 16px; }
+  .rf-hero__tag { padding: 6px 22px 12px; font-size: 60px; }
+  .rf-hero__p { font-size: 18px; }
+  .rf-hero__btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
+  .rf-hero__pic { margin-inline: 0; }
 
-  .rf-hero__side { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
-  .rf-hero--no-quiz .rf-hero__side, .rf-hero--no-pic .rf-hero__side { grid-template-columns: minmax(0, 1fr); }
-  .rf-hero__quiz { padding: 30px; }
-  .rf-hero__qh { font-size: 38px; }
-  .rf-hero__pic { min-height: 0; }
-  .rf-hero--no-quiz .rf-hero__pic { min-height: 360px; }
-  .rf-hero__slide figcaption { left: 16px; bottom: 16px; max-width: calc(100% - 32px); }
-  .rf-hero__pic--multi .rf-hero__slide figcaption { bottom: 50px; }
-  .rf-hero__pager { left: 16px; bottom: 16px; }
-  .rf-hero__awards { top: 16px; left: 16px; gap: 10px; padding: 8px 12px; }
-  .rf-hero__award { height: 42px; }
+  .rf-hero__card { gap: 18px; padding: 24px; }
+  .rf-hero__head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .rf-hero__ch { font-size: 28px; }
+  .rf-hero__sub-l { display: inline; }
+  .rf-hero__sub-s { display: none; }
+  .rf-hero__opts { display: grid; grid-template-columns: repeat(var(--rf-hero-n, 5), minmax(0, 1fr)); gap: 8px; }
+  .rf-hero__opt {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px;
+    padding: 12px 12px 14px; border-radius: var(--rf-r-sm);
+  }
+  .rf-hero__n { font-size: 26px; }
+  .rf-hero__n small { display: inline; }
+  .rf-hero__nm { margin-top: 4px; font-size: 14px; }
+  .rf-hero__pr b { font-size: 14px; }
+  .rf-hero__foot { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .rf-hero__note { display: block; }
+  .rf-hero__quiz { margin-left: auto; align-self: auto; text-align: left; }
+
+  .rf-hero__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; }
+  .rf-hero__award { height: 44px; }
+  .rf-hero__ti { font-size: 15px; }
 }
 
 /* ---------- Desktop 1100px+ ---------- */
 @media (min-width: 1100px) {
-  .rf-hero__in {
-    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center;
-    gap: 64px; min-height: 720px; padding-block: 56px 64px;
-  }
-  .rf-hero--solo .rf-hero__in { grid-template-columns: minmax(0, 1fr); }
-  .rf-hero--solo .rf-hero__copy { max-width: 760px; }
-  .rf-hero__copy { gap: 28px; }
-  .rf-hero__h { font-size: 80px; line-height: .95; }
-  .rf-hero__sub { font-size: 19px; }
-  .rf-hero__name { font-size: 24px; }
-  .rf-hero__blob { left: -160px; bottom: -320px; width: 760px; height: 760px; }
+  .rf-hero { padding-block: 36px 44px; }
+  .rf-hero__in { gap: 32px; }
+  .rf-hero__top { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); align-items: center; gap: 48px; }
+  .rf-hero__copy { gap: 18px; }
+  .rf-hero__h { font-size: 72px; line-height: .98; }
+  .rf-hero__tag { padding: 6px 26px 14px; border-radius: var(--rf-r-sm); font-size: 76px; }
+  .rf-hero__p { font-size: 20px; }
+  .rf-hero__pic { margin: 0 -24px 0 -40px; }
 
-  .rf-hero__side { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 250px; gap: 14px; }
-  .rf-hero--no-quiz .rf-hero__side { grid-template-rows: 520px; }
-  .rf-hero--no-pic .rf-hero__side { grid-template-rows: auto; }
-  .rf-hero__quiz { min-height: 350px; padding: 36px 38px; border-radius: var(--rf-r-xl); }
-  .rf-hero__qh { font-size: 46px; }
-  .rf-hero__qp { font-size: 16px; }
-  .rf-hero__tag { font-size: 14px; }
-  .rf-hero__pic { border-radius: var(--rf-r-xl); }
-  .rf-hero__slide figcaption { left: 20px; bottom: 20px; max-width: calc(100% - 40px); font-size: 13px; }
-  .rf-hero__pic--multi .rf-hero__slide figcaption { bottom: 54px; }
-  .rf-hero__pager { left: 20px; bottom: 20px; }
-  .rf-hero__awards { top: 20px; left: 20px; gap: 12px; padding: 10px 14px; border-radius: var(--rf-r-sm); }
-  .rf-hero__award { height: 50px; }
-}
-
-/* Wide desktop: the tags leave the flow and stack top-right of the quiz card, tilted. Below 1360px they would run
-   over the heading. */
-@media (min-width: 1360px) {
-  .rf-hero__tags { position: absolute; right: 28px; top: 36px; flex-direction: column; align-items: flex-end; gap: 10px; margin: 0; }
-  .rf-hero__tag:nth-child(1) { rotate: 3deg; }
-  .rf-hero__tag:nth-child(2) { rotate: -2deg; translate: -18px 0; }
-  .rf-hero__tag:nth-child(3) { rotate: 2deg; translate: -6px 0; }
+  .rf-hero__card { padding: 26px 28px 28px; border-radius: var(--rf-r-lg); }
+  .rf-hero__ch { font-size: 30px; }
+  .rf-hero__opts { gap: 12px; }
+  .rf-hero__opt { padding: 14px 16px 16px; }
+  .rf-hero__n { font-size: 28px; }
+  .rf-hero__nm { font-size: 16px; }
+  .rf-hero__pr { font-size: 14px; }
+  .rf-hero__pr b { font-size: 15px; }
+  .rf-hero__cta { min-height: 56px; padding: 0 28px; font-size: 17px; }
+  .rf-hero__note { font-size: 16px; }
+  .rf-hero__quiz { font-size: 16px; }
+  .rf-hero__award { height: 48px; }
 }

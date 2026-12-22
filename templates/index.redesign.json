@@ -13,67 +13,91 @@
     "hero": {
       "type": "rf-hero",
       "blocks": {
-        "photo_1": {
-          "type": "photo",
+        "s3000": {
+          "type": "mattress",
           "settings": {
-            "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg",
-            "caption": "Pictured: 4000 Ortho Elite on a padded divan"
+            "product": "rem-fit-3000-supreme-hybrid-mattress",
+            "note": "made for side sleepers"
           }
         },
-        "photo_2": {
-          "type": "photo",
+        "p1000": {
+          "type": "mattress",
           "settings": {
-            "image": "shopify://shop_images/RF-Firm-Hybrid-Mattress-UK.jpg",
-            "caption": "Pictured: 4000 Ortho Elite"
+            "product": "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+            "note": "our best value hybrid"
           }
         },
-        "photo_3": {
-          "type": "photo",
+        "nlux": {
+          "type": "mattress",
           "settings": {
-            "image": "shopify://shop_images/Best-Mattress-for-Night-Sweats-in-the-UK_79a1d771-40d5-44e7-a8ac-956ae4b57a12.jpg",
-            "caption": "Pictured: 5000 Lux Elite"
+            "product": "rem-fit-natural-lux-hybrid-mattress",
+            "note": ""
+          }
+        },
+        "l5000": {
+          "type": "mattress",
+          "settings": {
+            "product": "rem-fit-5000-lux-elite-hybrid-mattress",
+            "note": "luxe and cooling"
+          }
+        },
+        "o4000": {
+          "type": "mattress",
+          "settings": {
+            "product": "rem-fit-4000-ortho-elite-hybrid-mattress",
+            "note": "made for back pain"
+          }
+        },
+        "trial": {
+          "type": "promise",
+          "settings": {
+            "text": "100-night trial"
+          }
+        },
+        "guarantee": {
+          "type": "promise",
+          "settings": {
+            "text": "15-year guarantee"
+          }
+        },
+        "delivery": {
+          "type": "promise",
+          "settings": {
+            "text": "Free UK delivery"
           }
         }
       },
       "block_order": [
-        "photo_1",
-        "photo_2",
-        "photo_3"
+        "s3000",
+        "p1000",
+        "nlux",
+        "l5000",
+        "o4000",
+        "trial",
+        "guarantee",
+        "delivery"
       ],
       "settings": {
-        "kicker_badge": "8 years",
-        "kicker_text": "Good Housekeeping approved",
-        "heading": "Find your tension.",
-        "text": "Every REM-Fit hybrid is rated for firmness out of 10. Pick yours.",
-        "products": [
-          "rem-fit-3000-supreme-hybrid-mattress",
-          "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
-          "rem-fit-5000-lux-elite-hybrid-mattress",
-          "rem-fit-4000-ortho-elite-hybrid-mattress"
-        ],
+        "heading": "Our Christmas gift to you",
+        "tag": "2 free pillows",
+        "text": "Order any mattress and we'll add two luxury memory foam pillows, <strong>worth £99.98.</strong>",
+        "button_label": "Shop mattresses",
+        "button_link": "/collections/mattresses",
+        "show_seal": true,
+        "seal_text": "Free gift worth",
+        "seal_value": "£99.98",
+        "tension_heading": "Find your tension.",
+        "tension_text": "Every hybrid is rated for firmness out of 10. Pick yours, with 2 free pillows.",
+        "tension_text_short": "Firmness out of 10. Pick yours.",
         "start": 2,
-        "autoplay": true,
-        "autoplay_speed": 5,
-        "button_label": "Shop the",
-        "show_monthly": true,
-        "link_label": "Compare all",
-        "link_url": "/pages/mattress-comparison-page",
-        "show_trustpilot": true,
-        "tp_label": "Excellent",
-        "tp_rating": 4.2,
-        "tp_count": "2,914+",
-        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk",
-        "show_quiz": true,
-        "quiz_kicker": "Not sure which one?",
-        "quiz_badge": "10% off",
-        "quiz_heading": "Get matched in about a minute.",
-        "quiz_text": "7 quick questions about how you sleep. Your match comes with 10% off.",
-        "quiz_button": "Find my mattress",
+        "cta_label": "Shop the",
+        "quiz_label": "Not sure? Get matched in about a minute",
         "quiz_link": "/pages/mattress-finder",
-        "quiz_tags": "Side sleeper, Medium-firm, King size",
-        "slide_autoplay": true,
-        "slide_speed": 6,
-        "awards": []
+        "awards": [],
+        "show_trustpilot": true,
+        "tp_label": "Great",
+        "tp_rating": 4.2,
+        "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
       }
     },
     "awards": {

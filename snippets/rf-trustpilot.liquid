@@ -20,7 +20,9 @@
     {%- endfor -%}
   </g>
 </svg>
+{%- unless stars_only %}
 <span>
   {%- unless tp_suffix contains 'Trustpilot' -%}<span class="rf-visually-hidden">Trustpilot: </span>{%- endunless -%}
   <b>{{ label | escape }}</b> <span class="rf-tp-text">{{ tp_rating }} out of 5 from {{ count | escape }} {{ tp_suffix | escape }}</span>
 </span>
+{%- endunless -%}

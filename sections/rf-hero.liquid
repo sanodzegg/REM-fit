@@ -1,12 +1,24 @@
 {%- liquid
   assign valid = 0
   assign missing = ''
-  for p in section.settings.products limit: 4
-    if p.metafields.custom.firmness.value != blank
-      assign valid = valid | plus: 1
-    else
-      assign missing = missing | append: p.title | append: '|'
-    endif
+  assign promises = 0
+  for block in section.blocks
+    case block.type
+      when 'mattress'
+        assign p = block.settings.product
+        if p == blank
+          continue
+        endif
+        if p.metafields.custom.firmness.value != blank
+          assign valid = valid | plus: 1
+        else
+          assign missing = missing | append: p.title | append: '|'
+        endif
+      when 'promise'
+        if block.settings.text != blank
+          assign promises = promises | plus: 1
+        endif
+    endcase
   endfor
 
   assign start = section.settings.start
@@ -14,39 +26,16 @@
     assign start = 1
   endif
 
-  assign photos = 0
-  for block in section.blocks
-    if block.settings.image != blank or request.design_mode
-      assign photos = photos | plus: 1
-    endif
-  endfor
-  assign show_pic = false
-  if photos > 0 or request.design_mode
-    assign show_pic = true
-  endif
-
-  assign show_quiz = false
-  if section.settings.show_quiz and section.settings.quiz_heading != blank and section.settings.quiz_link != blank
-    assign show_quiz = true
-  endif
-
-  assign hero_class = ''
-  if show_quiz == false and show_pic == false
-    assign hero_class = ' rf-hero--solo'
-  elsif show_quiz == false
-    assign hero_class = ' rf-hero--no-quiz'
-  elsif show_pic == false
-    assign hero_class = ' rf-hero--no-pic'
-  endif
-
-  assign link_label = section.settings.link_label
-  assign link_url = section.settings.link_url
-
-  assign chips = ''
-  assign reads = ''
+  assign opts = ''
+  assign start_url = ''
+  assign start_cta = ''
+  assign start_note = ''
   assign n = 0
 -%}
-{%- for p in section.settings.products limit: 4 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type != 'mattress' -%}{%- continue -%}{%- endif -%}
+  {%- assign p = block.settings.product -%}
+  {%- if p == blank -%}{%- continue -%}{%- endif -%}
   {%- assign t = p.metafields.custom.firmness.value -%}
   {%- if t == blank -%}{%- continue -%}{%- endif -%}
   {%- liquid
@@ -73,201 +62,137 @@
     else
       assign feel = 'Firm'
     endif
-
-    assign price = p.price_min
-    if price <= 5000
-      assign months = 3
-    elsif price <= 25000
-      assign months = 6
-    elsif price <= 45000
-      assign months = 9
-    else
-      assign months = 12
+    assign note = feel
+    if block.settings.note != blank
+      assign note = note | append: ', ' | append: block.settings.note
     endif
-    assign monthly = price | times: 1.0 | divided_by: months | divided_by: 100 | round | times: 100 | money_without_trailing_zeros
-    assign cta = section.settings.button_label | append: ' ' | append: short | strip
+
+    assign from = ''
+    if p.price_varies
+      assign from = 'from '
+    endif
+    assign cta = section.settings.cta_label | append: ' ' | append: short | strip
+
+    if on
+      assign start_url = p.url
+      assign start_cta = cta
+      assign start_note = note
+    endif
   -%}
-  {%- capture chip -%}
-    <button type="button" class="rf-hero__chip" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10" data-rf-hero-chip data-index="{{ n }}">
-      <span class="rf-hero__chip-n">{{ t_text }}</span>
-      <span class="rf-hero__chip-l">{{ short | escape }}</span>
+  {%- capture opt -%}
+    <button type="button" class="rf-hero__opt" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10, {{ from }}{{ p.price_min | money | strip_html }}" data-rf-hero-opt data-url="{{ p.url }}" data-cta="{{ cta | escape }}" data-note="{{ note | escape }}" {{ block.shopify_attributes }}>
+      <span class="rf-hero__n">{{ t_text }}<small>/10</small></span>
+      <span class="rf-hero__nm">{{ short | escape }}</span>
+      <span class="rf-hero__pr">{{ from }}<b>{{ p.price_min | money }}</b></span>
     </button>
   {%- endcapture -%}
-  {%- capture read -%}
-    <div class="rf-hero__read" data-rf-hero-read data-index="{{ n }}"{% unless on %} hidden{% endunless %}>
-      <div class="rf-hero__id">
-        <p class="rf-hero__name">{{ name | escape }}</p>
-        <p class="rf-hero__meta">
-          {{- feel }}, {% if p.price_varies %}from {% endif %}<strong>{{ price | money }}</strong>
-          {%- if section.settings.show_monthly %} or {{ monthly }} a month{% endif -%}
-        </p>
-      </div>
-      <div class="rf-hero__ctas">
-        <a class="rf-btn rf-btn--light rf-hero__cta" href="{{ p.url }}">{{ cta | escape }}</a>
-        {%- if link_label != blank and link_url != blank -%}
-          <a class="rf-link rf-hero__lnk" href="{{ link_url }}">{{ link_label | escape }}</a>
-        {%- endif -%}
-      </div>
-    </div>
-  {%- endcapture -%}
-  {%- assign chips = chips | append: chip -%}
-  {%- assign reads = reads | append: read -%}
+  {%- assign opts = opts | append: opt -%}
 {%- endfor -%}
 
 {{ 'rf-hero.css' | asset_url | stylesheet_tag }}
 
-<section class="rf rf-bg-purple rf-hero{{ hero_class }}" aria-labelledby="RfHeroHeading-{{ section.id }}">
-  <div class="rf-hero__bg" aria-hidden="true">
-    <span class="rf-hero__blob"></span>
-    <span class="rf-hero__shine"></span>
-    <i class="rf-hero__bit rf-hero__b1 rf-hero__bit--ring"></i>
-    <i class="rf-hero__bit rf-hero__b2 rf-hero__bit--dot"></i>
-    <i class="rf-hero__bit rf-hero__b3 rf-hero__bit--dot rf-hero__bit--wide"></i>
-    <i class="rf-hero__bit rf-hero__b4 rf-hero__bit--ring rf-hero__bit--wide"></i>
-    <i class="rf-hero__bit rf-hero__b5 rf-hero__bit--dot"></i>
-    <i class="rf-hero__bit rf-hero__b6 rf-hero__bit--ring"></i>
-    <i class="rf-hero__bit rf-hero__b7 rf-hero__bit--orange"></i>
-    <i class="rf-hero__bit rf-hero__b8 rf-hero__bit--dot rf-hero__bit--wide"></i>
-  </div>
-
+<section class="rf rf-bg-lav rf-hero" aria-labelledby="RfHeroHeading-{{ section.id }}">
   <div class="rf-wrap rf-hero__in">
-    <div class="rf-hero__copy rf-hero__rise">
-      <div class="rf-hero__head">
-        {%- if section.settings.kicker_badge != blank or section.settings.kicker_text != blank -%}
-          <p class="rf-hero__k{% if section.settings.kicker_badge == blank %} rf-hero__k--plain{% endif %}">
-            {%- if section.settings.kicker_badge != blank %}<b>{{ section.settings.kicker_badge | escape }}</b> {% endif -%}
-            {{- section.settings.kicker_text | escape -}}
-          </p>
-        {%- endif -%}
+    <div class="rf-hero__top">
+      <div class="rf-hero__copy">
         <h1 class="rf-hero__h" id="RfHeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+        {%- if section.settings.tag != blank -%}
+          <p class="rf-hero__tag">{{ section.settings.tag | escape }}</p>
+        {%- endif -%}
         {%- if section.settings.text != blank -%}
-          <p class="rf-hero__sub">{{ section.settings.text | escape }}</p>
+          <p class="rf-hero__p">{{ section.settings.text }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a class="rf-btn rf-btn--primary rf-hero__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
         {%- endif -%}
       </div>
 
-      {%- if valid > 0 -%}
-        <rf-hero class="rf-hero__picker" role="group" aria-label="Choose a mattress by tension" style="--rf-hero-n: {{ valid }}"
-          {%- if section.settings.autoplay and valid > 1 %} data-autoplay="{{ section.settings.autoplay_speed }}"{% endif %}>
-          <div class="rf-hero__chips">{{ chips }}</div>
-          <div class="rf-hero__reads" aria-live="polite" data-rf-hero-reads>{{ reads }}</div>
-        </rf-hero>
-      {%- elsif request.design_mode -%}
-        <p class="rf-hero__note" role="note">Pick up to four mattresses in the sidebar to show the firmness picker.</p>
-      {%- endif -%}
-
-      {%- if request.design_mode and missing != blank -%}
-        <p class="rf-hero__note" role="note">Left out because they have no firmness set: {{ missing | split: '|' | join: ', ' | escape }}.</p>
-      {%- endif -%}
-
-      {%- if request.design_mode and section.settings.show_quiz and show_quiz == false -%}
-        <p class="rf-hero__note" role="note">The quiz card isn’t shown until it has a heading and a button link.</p>
-      {%- endif -%}
-
-      {%- if section.settings.show_trustpilot and section.settings.tp_count != blank -%}
-        {%- capture tp -%}
-          {%- render 'rf-trustpilot', label: section.settings.tp_label, rating: section.settings.tp_rating, count: section.settings.tp_count, suffix: 'Trustpilot reviews', width: 104, height: 18 -%}
-        {%- endcapture -%}
-        {%- if section.settings.tp_link != blank -%}
-          <a class="rf-hero__tp" href="{{ section.settings.tp_link }}">{{ tp }}</a>
+      <figure class="rf-hero__pic">
+        {%- assign image = section.settings.image -%}
+        {%- if image != blank -%}
+          {%- assign focal = 'object-position: ' | append: image.presentation.focal_point -%}
+          {{ image | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1440px) 680px, (min-width: 1100px) 48vw, (min-width: 700px) calc(100vw - 64px), 100vw', loading: 'eager', fetchpriority: 'high', class: 'rf-hero__photo', style: focal, alt: image.alt }}
         {%- else -%}
-          <p class="rf-hero__tp">{{ tp }}</p>
+          <img class="rf-hero__photo" src="{{ 'rf-hero-gift.jpg' | asset_url }}" width="1274" height="880" loading="eager" fetchpriority="high" alt="REM-Fit 4000 Ortho Elite on a grey bed beside a small Christmas tree, with two free memory foam pillows in front">
         {%- endif -%}
-      {%- endif -%}
+        {%- if section.settings.show_seal and section.settings.seal_value != blank -%}
+          <p class="rf-hero__seal">
+            {%- if section.settings.seal_text != blank %}<span>{{ section.settings.seal_text | escape }}</span>{% endif -%}
+            <b>{{ section.settings.seal_value | escape }}</b>
+          </p>
+        {%- endif -%}
+      </figure>
     </div>
 
-    {%- if show_quiz or show_pic -%}
-      <div class="rf-hero__side">
-        {%- if show_quiz -%}
-          {%- assign quiz_tags = section.settings.quiz_tags | split: ',' -%}
-          <div class="rf-hero__quiz rf-hero__rise rf-hero__rise--2">
-            {%- if section.settings.quiz_kicker != blank or section.settings.quiz_badge != blank -%}
-              <p class="rf-hero__qk">
-                {{- section.settings.quiz_kicker | escape -}}
-                {%- if section.settings.quiz_badge != blank %} <span>{{ section.settings.quiz_badge | escape }}</span>{% endif -%}
-              </p>
-            {%- endif -%}
-            <h2 class="rf-hero__qh">{{ section.settings.quiz_heading | escape }}</h2>
-            {%- if section.settings.quiz_text != blank -%}
-              <p class="rf-hero__qp">{{ section.settings.quiz_text | escape }}</p>
-            {%- endif -%}
-            <a class="rf-btn rf-hero__qbtn" href="{{ section.settings.quiz_link }}">
-              {{- section.settings.quiz_button | default: 'Find my mattress' | escape -}}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            {%- if section.settings.quiz_tags != blank -%}
-              <div class="rf-hero__tags" aria-hidden="true">
-                {%- for tag in quiz_tags limit: 3 -%}
-                  {%- assign tag = tag | strip -%}
-                  {%- if tag == blank -%}{%- continue -%}{%- endif -%}
-                  <span class="rf-hero__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{{ tag | escape }}</span>
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
+    {%- if valid > 0 -%}
+      <rf-hero class="rf-hero__card" style="--rf-hero-n: {{ valid }}">
+        <div class="rf-hero__head">
+          <h2 class="rf-hero__ch">{{ section.settings.tension_heading | escape }}</h2>
+          {%- if section.settings.tension_text != blank -%}
+            <p class="rf-hero__sub">
+              {%- if section.settings.tension_text_short != blank -%}
+                <span class="rf-hero__sub-l">{{ section.settings.tension_text | escape }}</span>
+                <span class="rf-hero__sub-s">{{ section.settings.tension_text_short | escape }}</span>
+              {%- else -%}
+                {{ section.settings.tension_text | escape }}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+        <div class="rf-hero__opts" role="group" aria-label="Choose a mattress by tension">{{ opts }}</div>
+        <div class="rf-hero__foot">
+          <a class="rf-btn rf-btn--primary rf-hero__cta" href="{{ start_url }}" data-rf-hero-cta>{{ start_cta | escape }}</a>
+          <p class="rf-hero__note" aria-live="polite" data-rf-hero-note>{{ start_note | escape }}</p>
+          {%- if section.settings.quiz_label != blank and section.settings.quiz_link != blank -%}
+            <a class="rf-link rf-hero__quiz" href="{{ section.settings.quiz_link }}">{{ section.settings.quiz_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </rf-hero>
+    {%- elsif request.design_mode -%}
+      <p class="rf-hero__edit" role="note">Add Mattress blocks to show the firmness picker.</p>
+    {%- endif -%}
+
+    {%- if request.design_mode and missing != blank -%}
+      <p class="rf-hero__edit" role="note">Left out because they have no firmness set: {{ missing | split: '|' | join: ', ' | escape }}.</p>
+    {%- endif -%}
+
+    {%- assign show_tp = false -%}
+    {%- if section.settings.show_trustpilot and section.settings.tp_label != blank -%}{%- assign show_tp = true -%}{%- endif -%}
+    {%- if section.settings.awards != blank or show_tp or promises > 0 -%}
+      <div class="rf-hero__trust">
+        {%- if section.settings.awards != blank -%}
+          <div class="rf-hero__awards">
+            {%- for award in section.settings.awards limit: 3 -%}
+              {%- assign badge = award.badge.value -%}
+              {%- if badge != blank -%}
+                {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+                {{ badge | image_url: height: 144 | image_tag: height: 48, alt: award_alt, class: 'rf-hero__award' }}
+              {%- endif -%}
+            {%- endfor -%}
           </div>
         {%- endif -%}
-
-        {%- if show_pic -%}
-          <rf-hero-slides class="rf-hero__pic rf-hero__rise rf-hero__rise--3{% if photos > 1 %} rf-hero__pic--multi{% endif %}"
-            {%- if photos > 1 %} role="region" aria-roledescription="carousel" aria-label="Photos"
-              {%- if section.settings.slide_autoplay %} data-autoplay="{{ section.settings.slide_speed }}"{% endif -%}
-            {%- endif %}>
-            <div class="rf-hero__reel" data-rf-hero-reel>
-              {%- assign i = 0 -%}
-              {%- for block in section.blocks -%}
-                {%- assign image = block.settings.image -%}
-                {%- if image == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
-                {%- assign i = i | plus: 1 -%}
-                <figure class="rf-hero__slide"
-                  {%- if photos > 1 %} role="group" aria-roledescription="slide" aria-label="{{ i }} of {{ photos }}"{% endif %} {{ block.shopify_attributes }}>
-                  {%- if image != blank -%}
-                    {%- liquid
-                      assign focal = 'object-position: ' | append: image.presentation.focal_point
-                      if i == 1
-                        assign load = 'eager'
-                      else
-                        assign load = 'lazy'
-                      endif
-                    -%}
-                    {{ image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1000, 1200, 1500', sizes: '(min-width: 1440px) 580px, (min-width: 1100px) 40vw, (min-width: 700px) 42vw, calc(100vw - 32px)', loading: load, class: 'rf-hero__photo', style: focal, alt: image.alt }}
-                  {%- else -%}
-                    {{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}
-                  {%- endif -%}
-                  {%- if block.settings.caption != blank -%}
-                    <figcaption>{{ block.settings.caption | escape }}</figcaption>
-                  {%- endif -%}
-                </figure>
-              {%- else -%}
-                <figure class="rf-hero__slide">{{ 'lifestyle-1' | placeholder_svg_tag: 'rf-hero__photo rf-hero__photo--ph' }}</figure>
-              {%- endfor -%}
-            </div>
-
-            {%- if photos > 1 -%}
-              <div class="rf-hero__pager">
-                {%- for n in (1..photos) -%}
-                  <button type="button" class="rf-hero__dot" aria-label="Show photo {{ n }} of {{ photos }}" data-rf-hero-dot{% if forloop.first %} aria-current="true"{% endif %}></button>
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-
-            {%- if section.settings.awards != blank -%}
-              <div class="rf-hero__awards">
-                {%- for award in section.settings.awards limit: 3 -%}
-                  {%- assign badge = award.badge.value -%}
-                  {%- if badge != blank -%}
-                    {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
-                    {{ badge | image_url: height: 150 | image_tag: height: 50, loading: 'eager', alt: award_alt, class: 'rf-hero__award' }}
-                  {%- endif -%}
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-          </rf-hero-slides>
+        {%- if show_tp -%}
+          {%- capture tp -%}
+            {%- render 'rf-trustpilot', rating: section.settings.tp_rating, stars_only: true, width: 78, height: 14 -%}
+            <span>Trustpilot: {{ section.settings.tp_label | escape }}, {{ section.settings.tp_rating }} out of 5</span>
+          {%- endcapture -%}
+          {%- if section.settings.tp_link != blank -%}
+            <a class="rf-hero__ti rf-hero__tp" href="{{ section.settings.tp_link }}">{{ tp }}</a>
+          {%- else -%}
+            <p class="rf-hero__ti rf-hero__tp">{{ tp }}</p>
+          {%- endif -%}
         {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'promise' and block.settings.text != blank -%}
+            <p class="rf-hero__ti" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        {%- endfor -%}
       </div>
     {%- endif -%}
   </div>
 </section>
 
-{%- if valid > 1 or photos > 1 -%}
+{%- if valid > 1 -%}
   <script src="{{ 'rf-hero.js' | asset_url }}" defer></script>
 {%- endif -%}
 
@@ -282,106 +207,137 @@
   "settings": [
     {
       "type": "text",
-      "id": "kicker_badge",
-      "label": "Highlight badge",
-      "default": "8 years",
-      "info": "Shown above the heading, before the highlight text."
-    },
-    {
-      "type": "text",
-      "id": "kicker_text",
-      "label": "Highlight text",
-      "default": "Good Housekeeping approved"
-    },
-    {
-      "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Find your tension."
+      "default": "Our Christmas gift to you"
     },
     {
       "type": "text",
+      "id": "tag",
+      "label": "Highlight",
+      "default": "2 free pillows",
+      "info": "Shown tilted under the heading."
+    },
+    {
+      "type": "inline_richtext",
       "id": "text",
       "label": "Text",
-      "default": "Every REM-Fit hybrid is rated for firmness out of 10. Pick yours."
+      "default": "Order any mattress and we'll add two luxury memory foam pillows, <strong>worth £99.98.</strong>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Shop mattresses"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Leave empty to use the Christmas photo."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seal",
+      "label": "Show the gift seal on the photo",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "seal_text",
+      "label": "Seal text",
+      "default": "Free gift worth",
+      "visible_if": "{{ section.settings.show_seal }}"
+    },
+    {
+      "type": "text",
+      "id": "seal_value",
+      "label": "Seal amount",
+      "default": "£99.98",
+      "visible_if": "{{ section.settings.show_seal }}"
     },
     {
       "type": "header",
       "content": "Firmness picker"
     },
     {
-      "type": "product_list",
-      "id": "products",
-      "label": "Mattresses",
-      "limit": 4,
-      "info": "Pick them softest to firmest. Each needs a firmness in its product fields."
+      "type": "paragraph",
+      "content": "Add mattresses as Mattress blocks, softest to firmest."
+    },
+    {
+      "type": "text",
+      "id": "tension_heading",
+      "label": "Heading",
+      "default": "Find your tension."
+    },
+    {
+      "type": "text",
+      "id": "tension_text",
+      "label": "Text",
+      "default": "Every hybrid is rated for firmness out of 10. Pick yours, with 2 free pillows."
+    },
+    {
+      "type": "text",
+      "id": "tension_text_short",
+      "label": "Shorter text for phones",
+      "default": "Firmness out of 10. Pick yours.",
+      "info": "Leave empty to use the text above."
     },
     {
       "type": "range",
       "id": "start",
       "label": "Selected at first",
       "min": 1,
-      "max": 4,
+      "max": 5,
       "step": 1,
       "default": 2
     },
     {
-      "type": "checkbox",
-      "id": "autoplay",
-      "label": "Move through the mattresses automatically",
-      "default": false,
-      "info": "Stops when a visitor picks one."
-    },
-    {
-      "type": "range",
-      "id": "autoplay_speed",
-      "label": "Seconds per mattress",
-      "min": 3,
-      "max": 10,
-      "step": 1,
-      "unit": "s",
-      "default": 5,
-      "visible_if": "{{ section.settings.autoplay }}"
-    },
-    {
       "type": "text",
-      "id": "button_label",
+      "id": "cta_label",
       "label": "Button text",
       "default": "Shop the",
       "info": "The mattress name follows it."
     },
     {
-      "type": "checkbox",
-      "id": "show_monthly",
-      "label": "Show the monthly price",
-      "default": true
-    },
-    {
       "type": "text",
-      "id": "link_label",
-      "label": "Link text",
-      "default": "Compare all"
+      "id": "quiz_label",
+      "label": "Quiz link text",
+      "default": "Not sure? Get matched in about a minute"
     },
     {
       "type": "url",
-      "id": "link_url",
-      "label": "Link"
+      "id": "quiz_link",
+      "label": "Quiz link"
     },
     {
       "type": "header",
-      "content": "Trustpilot line"
+      "content": "Trust line"
+    },
+    {
+      "type": "metaobject_list",
+      "id": "awards",
+      "label": "Award badges",
+      "metaobject_type": "award",
+      "limit": 3
     },
     {
       "type": "checkbox",
       "id": "show_trustpilot",
-      "label": "Show the Trustpilot line",
+      "label": "Show the Trustpilot score",
       "default": true
     },
     {
       "type": "text",
       "id": "tp_label",
       "label": "Score word",
-      "default": "Excellent",
+      "default": "Great",
       "visible_if": "{{ section.settings.show_trustpilot }}"
     },
     {
@@ -392,14 +348,7 @@
       "max": 5,
       "step": 0.1,
       "default": 4.2,
-      "visible_if": "{{ section.settings.show_trustpilot }}"
-    },
-    {
-      "type": "text",
-      "id": "tp_count",
-      "label": "Number of reviews",
-      "default": "2,914+",
-      "info": "Copy the current score and count from Trustpilot.",
+      "info": "Copy the current score from Trustpilot.",
       "visible_if": "{{ section.settings.show_trustpilot }}"
     },
     {
@@ -409,124 +358,57 @@
       "visible_if": "{{ section.settings.show_trustpilot }}"
     },
     {
-      "type": "header",
-      "content": "Quiz card"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_quiz",
-      "label": "Show the quiz card",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "quiz_kicker",
-      "label": "Small heading",
-      "default": "Not sure which one?",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "text",
-      "id": "quiz_badge",
-      "label": "Offer",
-      "default": "10% off",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "text",
-      "id": "quiz_heading",
-      "label": "Heading",
-      "default": "Get matched in about a minute.",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "text",
-      "id": "quiz_text",
-      "label": "Text",
-      "default": "7 quick questions about how you sleep. Your match comes with 10% off.",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "text",
-      "id": "quiz_button",
-      "label": "Button text",
-      "default": "Find my mattress",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "url",
-      "id": "quiz_link",
-      "label": "Button link",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "text",
-      "id": "quiz_tags",
-      "label": "Example answers",
-      "default": "Side sleeper, Medium-firm, King size",
-      "info": "Up to 3, separated by commas.",
-      "visible_if": "{{ section.settings.show_quiz }}"
-    },
-    {
-      "type": "header",
-      "content": "Photos"
-    },
-    {
       "type": "paragraph",
-      "content": "Add photos as Photo blocks. Two or more slide."
-    },
-    {
-      "type": "checkbox",
-      "id": "slide_autoplay",
-      "label": "Slide the photos automatically",
-      "default": true,
-      "info": "Stops when a visitor swipes or picks a dot."
-    },
-    {
-      "type": "range",
-      "id": "slide_speed",
-      "label": "Seconds per photo",
-      "min": 3,
-      "max": 10,
-      "step": 1,
-      "unit": "s",
-      "default": 6,
-      "visible_if": "{{ section.settings.slide_autoplay }}"
-    },
-    {
-      "type": "metaobject_list",
-      "id": "awards",
-      "label": "Award badges",
-      "metaobject_type": "award",
-      "limit": 3
+      "content": "Add short promises as Promise blocks."
     }
   ],
   "blocks": [
     {
-      "type": "photo",
-      "name": "Photo",
+      "type": "mattress",
+      "name": "Mattress",
+      "limit": 5,
       "settings": [
         {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Photo",
-          "info": "Set a focal point to keep the mattress in view when the photo is cropped."
+          "type": "product",
+          "id": "product",
+          "label": "Mattress",
+          "info": "Needs a firmness in its product fields."
         },
         {
           "type": "text",
-          "id": "caption",
-          "label": "Caption",
-          "info": "Shown on the photo, for example which mattress is pictured."
+          "id": "note",
+          "label": "Line after the feel",
+          "info": "For example \"our best value hybrid\", shown as \"Medium-firm, our best value hybrid\"."
+        }
+      ]
+    },
+    {
+      "type": "promise",
+      "name": "Promise",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "100-night trial"
         }
       ]
     }
   ],
-  "max_blocks": 6,
+  "max_blocks": 9,
   "presets": [
     {
       "name": "Hero",
       "blocks": [
-        { "type": "photo" }
+        { "type": "mattress" },
+        { "type": "mattress" },
+        { "type": "mattress" },
+        { "type": "mattress" },
+        { "type": "mattress" },
+        { "type": "promise", "settings": { "text": "100-night trial" } },
+        { "type": "promise", "settings": { "text": "15-year guarantee" } },
+        { "type": "promise", "settings": { "text": "Free UK delivery" } }
       ]
     }
   ]
