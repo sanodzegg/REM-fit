@@ -136,3 +136,16 @@ Notes
 - Offer checked live on 19 Dec: the live theme (updated 17 Dec) shows "Free Luxury Pillows (worth £99.98)" in the announcement bar and the Christmas gift hero; no end date set and no scheduled discount in Shopify. The storefront itself could not be opened from the cloud run.
 - Promo stills still not usable (PNG on the Shopify CDN only, which the cloud run cannot reach). Promo ran from the approved video, uploaded to Buffer from its Shopify CDN URL (came back ready, video/mp4, 1080x1920, 15 s).
 - Scheduled 19 Dec: 36 posts (18 Facebook, 18 Instagram), all from commit 2fc15b35b5a77d02814e08dfd60aee0a1b0ea003 via Buffer upload_asset. Buffer listed 66 scheduled posts for the week afterwards, none in error. The spare dream-in-colour grid was not needed and is unused.
+
+## Organic posts made with Laurie in chat, scheduled 22 Dec 2026 (outside the weekly build)
+
+Images in `social-media/xmas-2026/`, commit 033b36c7686e9f9e62c43baa594dd330ed2777e1, via Buffer upload_asset. Square (1080x1080) feed posts and 1080x1920 stories. Laurie approved designs, captions and times.
+
+- Thu 24 Dec: "Happy Christmas, thank you for all your support this year". Feed 16:00 FB / 16:05 IG, story 16:10 FB / 16:15 IG. No link (not promotional).
+- Fri 25 Dec: the existing "Merry Christmas from all of us" feed post moved from 19:00/19:05 to 09:00/09:05, at Laurie's request, so the greeting comes before the sale post.
+- Fri 25 Dec: "Boxing Day Sale starts today" (15% off all mattresses + 2 free luxury memory foam pillows worth £99.98, ends 30 December). Feed 16:00 FB / 16:05 IG, story 16:10 FB / 16:15 IG, repeat story 20:05 IG only. Facebook refused the 20:00 repeat story (same content within 24 hours); not retried, the 16:10 Facebook story is still live at 20:00.
+- Fri 1 Jan 2027: "Happy New Year, here's to better sleep in 2027". Feed 10:00 FB / 10:05 IG, story 10:10 FB / 10:15 IG. No link.
+
+Notes for the next weekly build
+- The Boxing Day Sale runs 25 to 30 December. `promo.json` still holds the pre-sale "free pillows" Christmas promo only; the sale artwork has not been added to it. Do not invent sale artwork.
+- 1 January 10:00 to 10:15 is taken on both channels. Plan around it; do not add a second New Year greeting that day.
