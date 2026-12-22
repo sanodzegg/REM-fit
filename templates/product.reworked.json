@@ -294,9 +294,9 @@
         "product_page_discount_fnK9Aw": {
           "type": "productPageDiscount",
           "settings": {
-            "percent": "8%",
+            "percent": "10%",
             "title": "Student, key worker and senior discounts",
-            "subtitle": "Save 8% on this mattress",
+            "subtitle": "Save 10% on this mattress",
             "code": ""
           }
         },
