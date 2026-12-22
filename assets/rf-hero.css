@@ -81,11 +81,11 @@
 .rf-hero__edit { font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
 
 /* ---------- Trust line ---------- */
-.rf-hero__trust { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px 16px; }
-.rf-hero__awards { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+.rf-hero__trust { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px clamp(8px, calc((100vw - 342px) / 2), 20px); }
+.rf-hero__awards { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .rf-hero__award { width: auto; height: 40px; }
-.rf-hero__ti { font-size: 14px; line-height: 1.3; font-weight: 800; color: var(--rf-purple); }
-.rf-hero__tp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.rf-hero__ti { font-size: 13px; line-height: 1.3; font-weight: 800; white-space: nowrap; color: var(--rf-purple); }
+.rf-hero__tp { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 14px; }
 @media (hover: hover) { a.rf-hero__tp:hover span { text-decoration: underline; text-underline-offset: 3px; } }
 
 /* ---------- Tablet 700px+ ---------- */
@@ -117,7 +117,8 @@
   .rf-hero__note { display: block; }
   .rf-hero__quiz { margin-left: auto; align-self: auto; text-align: left; }
 
-  .rf-hero__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; }
+  .rf-hero__trust { gap: 12px 26px; }
+  .rf-hero__awards, .rf-hero__tp { flex: 0 0 auto; }
   .rf-hero__award { height: 44px; }
   .rf-hero__ti { font-size: 15px; }
 }

@@ -240,7 +240,7 @@
         "awards": [],
         "show_trustpilot": true,
         "tp_label": "Great",
-        "tp_rating": 4.2,
+        "tp_rating": 4.1,
         "tp_link": "https://www.trustpilot.com/review/shop.rem-fit.co.uk"
       }
     },
@@ -1155,7 +1155,7 @@
         "heading_size_mobile": 20,
         "heading_height": 120,
         "heading_align": "center",
-        "rating_text": "Excellent (4.2/5)",
+        "rating_text": "Excellent (4.1/5)",
         "rating_text_custom": false,
         "rating_text_font": "nunito_n4",
         "rating_text_size": 16,
