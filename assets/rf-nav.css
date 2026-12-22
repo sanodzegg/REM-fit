@@ -209,7 +209,7 @@ html.rf-nav-lock .mobile-menu-bottom { display: none; }
 .rf-mm__pill:hover { background: var(--rf-purple); color: var(--rf-white); }
 .rf-mm__ico { display: grid; place-items: center; width: 20px; height: 20px; }
 
-.rf-mm__cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.rf-mm__cards { display: grid; grid-template-columns: repeat(var(--rf-mm-cols, 5), minmax(0, 1fr)); gap: 16px; }
 .rf-mm__cell { display: flex; }
 .rf-mm__card {
   flex: 1; display: flex; flex-direction: column; overflow: hidden;
@@ -235,9 +235,9 @@ html.rf-nav-lock .mobile-menu-bottom { display: none; }
 .rf-mm__price strong * { font: inherit; color: inherit; }
 .rf-mm__price > span { font-size: 12px; font-weight: 600; color: var(--rf-ink-2); font-variant-numeric: tabular-nums; }
 
-/* Promo tile: purple, or a photo under a purple-deep scrim. Spans the columns the cards leave empty. */
+/* Promo tile: purple, or a photo under a purple-deep scrim. One column, like a card: with a promo the row has
+   one column per card plus one, at least four (rf-nav.liquid sets --rf-mm-cols). */
 .rf-mm__promo {
-  grid-column: span var(--rf-mm-span, 1);
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
   padding: 24px; border-radius: 20px;
@@ -417,14 +417,14 @@ html.rf-nav-lock .mobile-menu-bottom { display: none; }
 
 /* Mega menu under 1400px: a narrower side column, so five cards are about 168px wide at 1280px rather than 150.
    From 1024 to 1279px: four card columns. Cards past the fourth column's worth (rf-mm__cell--wide, set in
-   rf-nav.liquid) hide, and the promo takes the columns left over. */
+   rf-nav.liquid) hide; with a promo, three cards and the promo show. */
 @media (min-width: 1024px) and (max-width: 1399px) {
   .rf-mm__in { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .rf-mm__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .rf-mm__cell--wide { display: none; }
-  .rf-mm__promo { grid-column: span var(--rf-mm-span-c, 1); padding: 18px; }
+  .rf-mm__promo { padding: 18px; }
   .rf-mm__promo-h { font-size: 30px; }
 }
 @media (max-width: 1023px) {

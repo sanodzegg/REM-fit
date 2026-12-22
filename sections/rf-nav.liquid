@@ -78,11 +78,11 @@
 
     assign has_promo = false
     assign compact_cards = 4
+    assign mm_cols = 5
     if mm and mm.settings.promo_heading != blank and card_count < 5
       assign has_promo = true
-      assign promo_span = 5 | minus: card_count
-      assign compact_span = 4 | minus: card_count | at_least: 1
-      assign compact_cards = 4 | minus: compact_span
+      assign compact_cards = 3
+      assign mm_cols = card_count | plus: 1 | at_least: 4
     endif
 
     assign panel_id = 'RfMm-' | append: section.id | append: '-' | append: forloop.index
@@ -165,14 +165,14 @@
               </div>
 
               {%- if card_count > 0 or has_promo -%}
-                <ul class="rf-mm__cards">
+                <ul class="rf-mm__cards" style="--rf-mm-cols: {{ mm_cols }}">
                   {%- if card_count > 0 -%}
                     {%- for p in products limit: 5 -%}
                       <li class="rf-mm__cell{% if forloop.index > compact_cards %} rf-mm__cell--wide{% endif %}">{% render 'rf-nav-product', product: p, layout: 'card', finance_min: finance_min %}</li>
                     {%- endfor -%}
                   {%- endif -%}
                   {%- if has_promo -%}
-                    <li class="rf-mm__promo{% if mm.settings.promo_image %} rf-mm__promo--img{% endif %}" style="--rf-mm-span: {{ promo_span }}; --rf-mm-span-c: {{ compact_span }}">
+                    <li class="rf-mm__promo{% if mm.settings.promo_image %} rf-mm__promo--img{% endif %}">
                       {%- if mm.settings.promo_image -%}
                         {{ mm.settings.promo_image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 1440px) 560px, 40vw', loading: 'lazy', alt: '', class: 'rf-mm__promo-img' }}
                       {%- endif -%}
