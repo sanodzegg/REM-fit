@@ -19,6 +19,7 @@
 body.rf { margin: 0; }
 .rf *, .rf *::before, .rf *::after { box-sizing: border-box; }
 .rf :where(p, h1, h2, h3, h4, h5, h6, figure, blockquote, dl, dd) { margin: 0; }
+.rf :where(blockquote) { position: static; padding: 0; background: none; border: 0; font-size: inherit; }
 .rf :where(h1, h2, h3, h4, h5, h6) { font-family: inherit; font-weight: 900; text-wrap: balance; }
 .rf :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
 .rf :where(p, span) { color: inherit; }
