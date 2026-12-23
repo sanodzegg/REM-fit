@@ -94,7 +94,20 @@
     if image == blank
       assign image = p.featured_media.preview_image
     endif
+    assign awards = nil
+    if section.settings.show_badges
+      assign awards = p.metafields.custom.awards.value
+    endif
   -%}
+  {%- capture plate -%}
+    {%- for award in awards limit: 2 -%}
+      {%- assign badge = award.badge.value -%}
+      {%- if badge != blank -%}
+        {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+        {{ badge | image_url: height: 156 | image_tag: height: 52, loading: 'lazy', class: 'rf-range__badge', alt: award_alt }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
   {%- capture tab -%}
     <button type="button" class="rf-range__tab" role="tab" id="{{ tab_id }}" aria-controls="{{ panel_id }}" aria-selected="{{ on }}" tabindex="{% if on %}0{% else %}-1{% endif %}">{{ label | escape }}</button>
   {%- endcapture -%}
@@ -114,6 +127,7 @@
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag: 'rf-range__photo rf-range__photo--ph' }}
         {%- endif -%}
+        {%- if plate != blank %}<div class="rf-range__plate">{{ plate }}</div>{% endif %}
       </div>
       <div class="rf-range__body">
         <h3 class="rf-range__name">{{ name | escape }}</h3>
@@ -152,6 +166,7 @@
         {{ 'product-1' | placeholder_svg_tag: 'rf-range__tile-img rf-range__photo--ph' }}
       {%- endif -%}
       {%- if t != blank %}<span class="rf-range__tile-t"><span class="rf-visually-hidden">Tension </span>{{ t_text }}/10</span>{% endif %}
+      {%- if plate != blank %}<span class="rf-range__plate">{{ plate }}</span>{% endif %}
       <span class="rf-range__tile-row">
         <span class="rf-range__tile-id">
           {%- if b.card_text != blank %}<span class="rf-range__tile-tag">{{ b.card_text | escape }}</span>{% endif %}
@@ -256,6 +271,13 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show award logos on the photos",
+      "default": true,
+      "info": "Each mattress shows its own awards, from the Awards field on the product."
+    },
+    {
       "type": "text",
       "id": "others_heading",
       "label": "Heading over the other mattresses",
@@ -313,7 +335,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "Photo",
-          "info": "Leave empty to use the product's main image. Set a focal point to keep the mattress in view."
+          "info": "Use a photo with no logos or text on it, as the edges are cropped. Leave empty to use the product's main image."
         },
         {
           "type": "text",

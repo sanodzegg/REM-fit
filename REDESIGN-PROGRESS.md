@@ -265,7 +265,8 @@ Layout:
 
 Where the content comes from:
 - Name (`custom.short_name`), price, monthly price and firmness (`custom.firmness`, with the same bands as the hero) come from the product, and the button links to it. Monthly price uses the product card bands (open item 2), with "0% APR" as on the canvas.
-- Photo: the block's photo, else the product's main image. The 3000 Supreme, 4000 Ortho Elite and 5000 Lux Elite photos are the canvas's lifestyle shots from the store's files, and Natural Lux uses its Expert Reviews image. Card thumbnails are the products' main images (Christmas ones at the moment).
+- Award logos: the product's own `custom.awards` entries (the ones its product page shows), up to 2, on a white plate at the top right of the photo and smaller on the tiles. Nothing shows for a product without any. Under 360px wide the tiles show one.
+- Photo: the block's photo, else the product's main image. The 3000 Supreme, 4000 Ortho Elite and 5000 Lux Elite photos are the canvas's lifestyle shots from the store's files, and Natural Lux and Pocket 1000 use clean lifestyle shots since 23 Dec, because their main images have logos and a tension label drawn on them that the crop cut off. Card thumbnails are the products' main images (Christmas ones at the moment).
 - Tab names, reasons, award lines and card text are the canvas's copy.
 
 Deliberate readings of DESIGN.md and the canvas:
@@ -533,3 +534,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **23 Dec 2026, quiz buttons sent again.** Shopify skipped the push with the quiz button links (PR #25), about 40 seconds after another push. The nine templates were saved again with only an end-of-file line break changed, so they sync. Leave a few minutes between merges and check the live files after each.
 - **23 Dec 2026, award badges in the hero.** The three 2026 award logos moved from the trust line's empty setting to the row with the hero button, linked to `/pages/rem-fit-awards-page`, so they show without scrolling on phones and desktop. The awards section below is unchanged. Laurie's request.
 - **23 Dec 2026, sleep guides on the homepage.** New `rf-blog` section after sleep, researched: how to choose a mattress, best pillow for neck pain, memory foam or springs, best mattress for back pain, wool mattresses, and a View all guides button to `/blogs/all`. Laurie's request.
+- **23 Dec 2026, clean photos in shop the range.** Natural Lux and Pocket 1000 now use photos without logos or a tension label drawn on them, and the award logos come from each product's Awards field on a white plate (new on/off setting). Laurie's request.
