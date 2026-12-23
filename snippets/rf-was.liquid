@@ -1,0 +1,11 @@
+{%- liquid
+  assign was = 0
+  for v in product.variants
+    if v.price == product.price_min and v.compare_at_price > v.price
+      if was == 0 or v.compare_at_price < was
+        assign was = v.compare_at_price
+      endif
+    endif
+  endfor
+-%}
+{%- if was > 0 %} <s class="rf-was"><span class="rf-visually-hidden">was </span>{{ was | money }}</s>{% endif -%}

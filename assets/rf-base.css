@@ -96,6 +96,10 @@ body.rf { margin: 0; }
   .rf-rail > * { flex: 0 0 74%; scroll-snap-align: start; }
 }
 
+/* Price before a sale (snippets/rf-was.liquid) */
+.rf-was { font-weight: 700; color: var(--rf-c-muted); font-variant-numeric: tabular-nums; text-decoration: line-through; white-space: nowrap; }
+.rf-was * { font: inherit; color: inherit; }
+
 /* ---------- Buttons and links (DESIGN.md 6) ---------- */
 /* The hover lift moves a button off a pointer resting on its edge, which drops the hover, drops the button back
    under the pointer and flickers. This 2px ring keeps the hover area still. */

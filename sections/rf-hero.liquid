@@ -79,11 +79,12 @@
       assign start_note = note
     endif
   -%}
+  {%- capture was -%}{%- render 'rf-was', product: p -%}{%- endcapture -%}
   {%- capture opt -%}
-    <button type="button" class="rf-hero__opt" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10, {{ from }}{{ p.price_min | money | strip_html }}" data-rf-hero-opt data-url="{{ p.url }}" data-cta="{{ cta | escape }}" data-note="{{ note | escape }}" {{ block.shopify_attributes }}>
+    <button type="button" class="rf-hero__opt" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10, {{ from }}{{ p.price_min | money | strip_html }}{% if was != blank %}, {{ was | strip_html | strip }}{% endif %}" data-rf-hero-opt data-url="{{ p.url }}" data-cta="{{ cta | escape }}" data-note="{{ note | escape }}" {{ block.shopify_attributes }}>
       <span class="rf-hero__n">{{ t_text }}<small>/10</small></span>
       <span class="rf-hero__nm">{{ short | escape }}</span>
-      <span class="rf-hero__pr">{{ from }}<b>{{ p.price_min | money }}</b></span>
+      <span class="rf-hero__pr">{{ from }}<b>{{ p.price_min | money }}</b>{{ was }}</span>
     </button>
   {%- endcapture -%}
   {%- assign opts = opts | append: opt -%}

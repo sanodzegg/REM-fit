@@ -93,6 +93,8 @@
 .rf-range__price { display: flex; flex-direction: column; gap: 2px; }
 .rf-range__price strong { font-size: 26px; line-height: 1.2; font-weight: 900; font-variant-numeric: tabular-nums; }
 .rf-range__price strong * { font: inherit; }
+.rf-range__price strong { color: var(--rf-ink); }
+.rf-range__price .rf-was { margin-left: 4px; font-size: 17px; color: var(--rf-ink-muted); }
 .rf-range__price > span { font-size: 13px; font-weight: 700; color: var(--rf-ink-2); }
 .rf-range__cta { gap: 8px; }
 .rf-range__cta svg { width: 18px; height: 18px; flex: none; }
@@ -135,6 +137,7 @@
 .rf-range__tile-tag { font-size: 12px; font-weight: 900; color: var(--rf-peach); }
 .rf-range__tile-n { font-size: 17px; line-height: 1.15; font-weight: 900; letter-spacing: -.01em; }
 .rf-range__tile-p { font-size: 13px; font-weight: 800; color: var(--rf-lav-text); }
+.rf-range__tile-p .rf-was { display: inline-block; color: var(--rf-lav-soft); }
 .rf-range__tile-p b { font-weight: 900; color: var(--rf-white); font-variant-numeric: tabular-nums; }
 .rf-range__tile-go { display: none; }
 
