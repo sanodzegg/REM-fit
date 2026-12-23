@@ -1,0 +1,7 @@
+{%- assign badge = award.badge.value -%}
+{%- if badge != blank -%}
+  {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
+  {%- assign cls = 'rf-hero__award' -%}
+  {%- if badge.aspect_ratio > 1.1 and badge.aspect_ratio < 1.35 -%}{%- assign cls = cls | append: ' rf-hero__award--round' -%}{%- endif -%}
+  {{ badge | image_url: height: 192 | image_tag: height: 64, loading: 'eager', alt: award_alt, class: cls }}
+{%- endif -%}

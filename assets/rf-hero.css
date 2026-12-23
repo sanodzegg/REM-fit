@@ -22,7 +22,19 @@
 .rf-hero__p :where(strong, b) { font-weight: 900; color: var(--rf-purple); }
 .rf-hero__p :where(em, i) { font-style: normal; }
 .rf-hero__p a { color: var(--rf-purple); text-decoration: underline; text-underline-offset: 3px; }
-.rf-hero__btn { padding: 0 26px; }
+.rf-hero__btn { flex: 0 0 auto; padding: 0 26px; }
+
+/* Button and award badges share a row; the badges drop below when they don't fit. */
+.rf-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; }
+.rf-hero__awards { display: flex; align-items: center; gap: 8px; }
+.rf-hero__award { flex: 0 0 auto; width: auto; height: 42px; }
+/* The Good Housekeeping winner roundel has clear space around it in its file. */
+.rf-hero__award--round { aspect-ratio: 1; object-fit: cover; transform: scale(1.14); }
+@media (max-width: 389px) {
+  .rf-hero__btn { padding: 0 18px; }
+  .rf-hero__awards { gap: 6px; }
+}
+@media (max-width: 374px) { .rf-hero__award { height: 38px; } }
 
 /* ---------- Photo and seal ----------
    The photo's lavender edges are part of the image, so it bleeds to the screen edge on phones. The seal is sized
@@ -82,8 +94,6 @@
 
 /* ---------- Trust line ---------- */
 .rf-hero__trust { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px clamp(8px, calc((100vw - 342px) / 2), 20px); }
-.rf-hero__awards { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.rf-hero__award { width: auto; height: 40px; }
 .rf-hero__ti { font-size: 13px; line-height: 1.3; font-weight: 800; white-space: nowrap; color: var(--rf-purple); }
 .rf-hero__tp { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 14px; }
 @media (hover: hover) { a.rf-hero__tp:hover span { text-decoration: underline; text-underline-offset: 3px; } }
@@ -96,6 +106,9 @@
   .rf-hero__tag { padding: 6px 22px 12px; font-size: 60px; }
   .rf-hero__p { font-size: 18px; }
   .rf-hero__btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
+  .rf-hero__act { gap: 14px 24px; }
+  .rf-hero__awards { gap: 14px; }
+  .rf-hero__award { height: 64px; }
   .rf-hero__pic { margin-inline: 0; }
   .rf-hero__seal { left: 87.9%; }
 
@@ -118,8 +131,7 @@
   .rf-hero__quiz { margin-left: auto; align-self: auto; text-align: left; }
 
   .rf-hero__trust { gap: 12px 26px; }
-  .rf-hero__awards, .rf-hero__tp { flex: 0 0 auto; }
-  .rf-hero__award { height: 44px; }
+  .rf-hero__tp { flex: 0 0 auto; }
   .rf-hero__ti { font-size: 15px; }
 }
 
@@ -145,5 +157,4 @@
   .rf-hero__cta { min-height: 56px; padding: 0 28px; font-size: 17px; }
   .rf-hero__note { font-size: 16px; }
   .rf-hero__quiz { font-size: 16px; }
-  .rf-hero__award { height: 48px; }
 }

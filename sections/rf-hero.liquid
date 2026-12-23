@@ -102,9 +102,32 @@
         {%- if section.settings.text != blank -%}
           <p class="rf-hero__p">{{ section.settings.text }}</p>
         {%- endif -%}
-        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-          <a class="rf-btn rf-btn--primary rf-hero__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
-        {%- endif -%}
+        {%- capture badges -%}
+          {%- if section.settings.show_awards -%}
+            {%- if section.settings.awards != blank -%}
+              {%- for award in section.settings.awards limit: 3 -%}
+                {%- render 'rf-hero-award', award: award -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign handles = 'gh-sleep-awards-winner-2026,ghi-approved-2026,expert-reviews-best-mattress-2026' | split: ',' -%}
+              {%- for handle in handles -%}
+                {%- render 'rf-hero-award', award: shop.metaobjects.award[handle] -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endcapture -%}
+        <div class="rf-hero__act">
+          {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+            <a class="rf-btn rf-btn--primary rf-hero__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+          {%- endif -%}
+          {%- if badges != blank -%}
+            {%- if section.settings.awards_link != blank -%}
+              <a class="rf-hero__awards" href="{{ section.settings.awards_link }}">{{ badges }}</a>
+            {%- else -%}
+              <div class="rf-hero__awards">{{ badges }}</div>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
       </div>
 
       <figure class="rf-hero__pic">
@@ -158,19 +181,8 @@
 
     {%- assign show_tp = false -%}
     {%- if section.settings.show_trustpilot and section.settings.tp_label != blank -%}{%- assign show_tp = true -%}{%- endif -%}
-    {%- if section.settings.awards != blank or show_tp or promises > 0 -%}
+    {%- if show_tp or promises > 0 -%}
       <div class="rf-hero__trust">
-        {%- if section.settings.awards != blank -%}
-          <div class="rf-hero__awards">
-            {%- for award in section.settings.awards limit: 3 -%}
-              {%- assign badge = award.badge.value -%}
-              {%- if badge != blank -%}
-                {%- assign award_alt = award.title.value | append: ', ' | append: award.awarding_body.value -%}
-                {{ badge | image_url: height: 144 | image_tag: height: 48, alt: award_alt, class: 'rf-hero__award' }}
-              {%- endif -%}
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
         {%- if show_tp -%}
           {%- capture tp -%}
             {%- render 'rf-trustpilot', rating: section.settings.tp_rating, stars_only: true, width: 78, height: 14 -%}
@@ -235,6 +247,26 @@
       "id": "button_link",
       "label": "Button link",
       "default": "/collections/all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_awards",
+      "label": "Show award badges next to the button",
+      "default": true
+    },
+    {
+      "type": "metaobject_list",
+      "id": "awards",
+      "label": "Award badges",
+      "metaobject_type": "award",
+      "limit": 3,
+      "info": "Leave empty to show the three 2026 awards."
+    },
+    {
+      "type": "url",
+      "id": "awards_link",
+      "label": "Award badges link",
+      "visible_if": "{{ section.settings.show_awards }}"
     },
     {
       "type": "image_picker",
@@ -319,13 +351,6 @@
     {
       "type": "header",
       "content": "Trust line"
-    },
-    {
-      "type": "metaobject_list",
-      "id": "awards",
-      "label": "Award badges",
-      "metaobject_type": "award",
-      "limit": 3
     },
     {
       "type": "checkbox",
