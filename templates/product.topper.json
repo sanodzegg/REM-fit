@@ -1251,7 +1251,7 @@
           "settings": {
             "fullWidth": true,
             "text": "Find The Best Mattress For Me",
-            "url": "https://form.typeform.com/to/FVRbF3",
+            "url": "/pages/mattress-finder",
             "icon": "",
             "iconPosition": "icon--left",
             "wideButton": false,
