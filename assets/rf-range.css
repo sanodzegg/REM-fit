@@ -40,6 +40,15 @@
 .rf-range__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .rf-range__photo--ph { fill: var(--rf-lav-300); background: var(--rf-lav-tint); }
 .rf-range__panel:not([hidden]) .rf-range__photo { animation: rf-range-in .45s var(--rf-ease); }
+/* Award plate (DESIGN.md 7), smaller on the tiles */
+.rf-range__plate {
+  position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: var(--rf-r-xs); background: rgba(255, 255, 255, .94); box-shadow: var(--rf-shadow-plate);
+}
+.rf-range__badge { width: auto; height: 32px; }
+.rf-range__card .rf-range__plate { gap: 4px; padding: 5px 6px; border-radius: var(--rf-r-thumb); }
+.rf-range__card .rf-range__badge { height: 22px; }
+@media (max-width: 359px) { .rf-range__card .rf-range__badge:nth-child(n + 2) { display: none; } }
 @keyframes rf-range-in { from { opacity: 0; transform: scale(1.03); } }
 
 .rf-range__body { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 22px 20px 24px; }
@@ -138,6 +147,10 @@
   .rf-range__tabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
   .rf-range__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; }
   .rf-range__media { aspect-ratio: auto; }
+  .rf-range__plate { top: 16px; right: 16px; }
+  .rf-range__badge { height: 42px; }
+  .rf-range__card .rf-range__plate { gap: 6px; padding: 6px 8px; }
+  .rf-range__card .rf-range__badge { height: 34px; }
   .rf-range__body { padding: 28px 26px; }
   .rf-range__name { font-size: 30px; }
   .rf-range__others { gap: 18px; }
@@ -158,6 +171,8 @@
   .rf-range__panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .rf-range__body { gap: 20px; padding: 44px 44px 40px; }
   .rf-range__name { font-size: 42px; }
+  .rf-range__media .rf-range__plate { top: 24px; right: 24px; gap: 12px; padding: 10px 14px; border-radius: var(--rf-r-sm); }
+  .rf-range__media .rf-range__badge { height: 52px; }
   .rf-range__why li { font-size: 16px; }
   .rf-range__oh { font-size: 24px; }
   .rf-range__row { grid-template-columns: repeat(var(--rf-range-cols, 4), minmax(0, 1fr)); gap: 14px; }
