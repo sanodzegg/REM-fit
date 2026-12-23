@@ -1,0 +1,71 @@
+/* Sleep guides (sections/rf-blog.liquid). One large photo card and a list of smaller ones, from DESIGN.md 4, 5 and 8.
+   Needs redesign.tokens.css and rf-base.css first. Class prefix: rf-blog. */
+
+.rf-blog__list { display: grid; gap: 12px; }
+.rf-blog__item { display: flex; min-width: 0; }
+.rf-blog__card { flex: 1; min-width: 0; overflow: hidden; }
+.rf-blog__media { display: block; overflow: hidden; }
+.rf-blog__photo { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--rf-ease); }
+.rf-blog__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rf-blog__label { font-size: 13px; line-height: 1.2; font-weight: 900; color: var(--rf-orange-text); }
+.rf-blog__title { font-size: 17px; line-height: 1.25; font-weight: 900; color: var(--rf-purple); text-wrap: balance; }
+
+/* ---------- Smaller cards: photo beside the title ---------- */
+.rf-blog__item:not(:first-child) .rf-blog__card {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 16px;
+  padding: 10px; border-radius: var(--rf-r-card); background: var(--rf-lav-tint);
+  transition: background-color var(--rf-fast);
+}
+.rf-blog__item:not(:first-child) .rf-blog__card:not(:has(.rf-blog__media)) { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+.rf-blog__item:not(:first-child) .rf-blog__media { aspect-ratio: 1; border-radius: var(--rf-r-thumb); }
+
+/* ---------- First card: text on the photo, over a scrim ---------- */
+.rf-blog__item:first-child .rf-blog__card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 420px; padding: 20px; border-radius: var(--rf-r-md);
+  background: var(--rf-purple-deep); color: var(--rf-white);
+}
+.rf-blog__item:first-child .rf-blog__media { position: absolute; inset: 0; z-index: -1; }
+.rf-blog__item:first-child .rf-blog__media::after {
+  content: ''; position: absolute; inset: 30% -1px -1px;
+  background: linear-gradient(to top, rgba(43, 22, 64, .94), rgba(43, 22, 64, .8) 45%, rgba(43, 22, 64, 0));
+}
+.rf-blog__item:first-child .rf-blog__label { color: var(--rf-peach); }
+.rf-blog__item:first-child .rf-blog__title { font-size: 24px; line-height: 1.1; letter-spacing: var(--rf-track-title); color: var(--rf-white); }
+.rf-blog__text { max-width: 34em; font-size: 15px; line-height: 1.45; font-weight: 600; color: var(--rf-lav-text); }
+.rf-blog__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 900; color: var(--rf-peach); }
+.rf-blog__more svg { flex: none; width: 16px; height: 16px; transition: transform var(--rf-fast) var(--rf-ease); }
+
+@media (hover: hover) {
+  .rf-blog__card:hover .rf-blog__photo { transform: scale(1.05); }
+  .rf-blog__card:hover .rf-blog__more svg { transform: translateX(3px); }
+  .rf-blog__item:not(:first-child) .rf-blog__card:hover { background: var(--rf-lav-200); }
+}
+
+.rf-blog__all { display: flex; justify-content: center; margin-top: 24px; }
+
+/* Theme editor only: no posts yet */
+.rf-blog__note { font-size: 14px; font-weight: 700; color: var(--rf-orange-text); }
+
+/* ---------- Tablet 700px+: the smaller cards sit two by two ---------- */
+@media (min-width: 700px) {
+  .rf-blog__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .rf-blog__item:first-child { grid-column: 1 / -1; }
+  .rf-blog__item:first-child .rf-blog__card { min-height: 460px; padding: 28px; }
+  .rf-blog__item:first-child .rf-blog__title { font-size: 30px; }
+  .rf-blog__item:not(:first-child) .rf-blog__card { grid-template-columns: 120px minmax(0, 1fr); }
+  .rf-blog__text { font-size: 16px; }
+  .rf-blog__all { margin-top: 32px; }
+}
+
+/* ---------- Desktop 1100px+: the large card on the left, the rest stacked beside it ---------- */
+@media (min-width: 1100px) {
+  .rf-blog__list { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-auto-rows: 1fr; }
+  .rf-blog__item:first-child { grid-column: auto; grid-row: 1 / span var(--rf-blog-n); }
+  .rf-blog__item:only-child { grid-column: 1 / -1; }
+  .rf-blog__item:first-child .rf-blog__card { min-height: 560px; padding: 32px; }
+  .rf-blog__item:first-child .rf-blog__title { font-size: 34px; }
+  .rf-blog__item:not(:first-child) .rf-blog__card { grid-template-columns: 116px minmax(0, 1fr); gap: 20px; }
+  .rf-blog__title { font-size: 19px; }
+  .rf-blog__all { margin-top: 40px; }
+}

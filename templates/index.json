@@ -765,6 +765,69 @@
         "source": "Source: REM-Fit UK sleeper preferences and back pain studies 2026, 105,165 respondents.",
         "guides_heading": "Bed size guides"
       }
+    },
+    "rf_blog": {
+      "type": "rf-blog",
+      "blocks": {
+        "choose": {
+          "type": "guide",
+          "settings": {
+            "article": "all/how-to-choose-a-mattress-a-complete-uk-buying-guide",
+            "title": "How to choose a mattress",
+            "label": "Buying guide",
+            "image": "shopify://shop_images/5000-DIVAN-COUPLE-HOLDING-MATTRESS-01B-web.jpg"
+          }
+        },
+        "neck": {
+          "type": "guide",
+          "settings": {
+            "article": "all/best-pillow-for-neck-pain",
+            "title": "Best pillow for neck pain",
+            "label": "Pillows",
+            "image": "shopify://shop_images/rem-fit-500-pillow-lifestyle-left2.0.jpg"
+          }
+        },
+        "foam": {
+          "type": "guide",
+          "settings": {
+            "article": "all/memory-foam-vs-spring-mattress",
+            "title": "Memory foam or springs: which is better?",
+            "label": "Buying guide",
+            "image": "shopify://shop_images/5000-side-W-people-2.jpg"
+          }
+        },
+        "back": {
+          "type": "guide",
+          "settings": {
+            "article": "all/hybrid-mattress-for-back-hip-shoulder-pain-uk-guide",
+            "title": "Best mattress for back pain",
+            "label": "Back pain",
+            "image": "shopify://shop_images/5000LuxEliteLifestyle.jpg"
+          }
+        },
+        "wool": {
+          "type": "guide",
+          "settings": {
+            "article": "all/wool-mattress-guide",
+            "title": "Are wool mattresses any good?",
+            "label": "Natural sleep",
+            "image": "shopify://shop_images/Natural-Lux-4200-LIFESTYLE.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "choose",
+        "neck",
+        "foam",
+        "back",
+        "wool"
+      ],
+      "settings": {
+        "heading": "Sleep advice worth reading.",
+        "text": "Clear answers on choosing a mattress, picking a pillow and sleeping better.",
+        "blog": "all",
+        "button_label": "View all guides"
+      }
     }
   },
   "order": [
@@ -775,6 +838,7 @@
     "rf_inside",
     "rf_reviews",
     "rf_bed",
-    "rf_sleep"
+    "rf_sleep",
+    "rf_blog"
   ]
 }
