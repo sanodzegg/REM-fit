@@ -305,6 +305,15 @@
 
       {%- comment -%} Drawer sits right after the burger so it comes next in the tab order. {%- endcomment -%}
       <div class="rf-dr" id="{{ drawer_id }}" data-rf-nav-drawer>
+        {%- if section.settings.show_search -%}
+          <form class="rf-wrap rf-dr__search" action="{{ routes.search_url }}" method="get" role="search">
+            <div class="rf-dr__field">
+              <input type="search" name="q" aria-label="Search" placeholder="{{ section.settings.search_text | escape }}" autocomplete="off" enterkeyhint="search" required>
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+            </div>
+          </form>
+        {%- endif -%}
         <nav aria-label="Menu">
           {%- if quiz -%}
             <div class="rf-wrap rf-dr__quiz">
@@ -385,7 +394,7 @@
       {%- endif -%}
 
       {%- if section.settings.show_search -%}
-        <a class="rf-nav__icon" href="{{ routes.search_url }}" aria-label="Search">
+        <a class="rf-nav__icon rf-nav__search" href="{{ routes.search_url }}" aria-label="Search">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </a>
       {%- endif -%}
@@ -467,7 +476,15 @@
       "id": "show_search",
       "label": "Show search",
       "default": true,
-      "info": "Goes to the search page."
+      "info": "On phones this is a search box at the top of the menu. On wider screens it's also an icon in the bar."
+    },
+    {
+      "type": "text",
+      "id": "search_text",
+      "label": "Search box text",
+      "default": "Search REM-Fit",
+      "info": "Keep it short so it fits on small phones.",
+      "visible_if": "{{ section.settings.show_search }}"
     },
     {
       "type": "checkbox",
