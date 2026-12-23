@@ -99,6 +99,7 @@
       assign awards = p.metafields.custom.awards.value
     endif
   -%}
+  {%- capture was -%}{%- render 'rf-was', product: p -%}{%- endcapture -%}
   {%- capture plate -%}
     {%- for award in awards limit: 2 -%}
       {%- assign badge = award.badge.value -%}
@@ -150,7 +151,7 @@
         {% endif -%}
         <div class="rf-range__buy">
           <p class="rf-range__price">
-            <strong>{{ price_text }}</strong>
+            <span><strong>{{ price_text }}</strong>{{ was }}</span>
             {% if section.settings.show_monthly %}<span>or {{ monthly }} a month over {{ months }} months, 0% APR</span>{% endif %}
           </p>
           <a class="rf-btn rf-btn--primary rf-range__cta" href="{{ p.url }}">{{ section.settings.button_label | default: 'Shop this mattress' | escape }}{{ arrow }}</a>
@@ -171,7 +172,7 @@
         <span class="rf-range__tile-id">
           {%- if b.card_text != blank %}<span class="rf-range__tile-tag">{{ b.card_text | escape }}</span>{% endif %}
           <span class="rf-range__tile-n">{{ short | escape }}</span>
-          <span class="rf-range__tile-p">{% if p.price_varies %}from {% endif %}<b>{{ price_money }}</b></span>
+          <span class="rf-range__tile-p">{% if p.price_varies %}from {% endif %}<b>{{ price_money }}</b>{{ was }}</span>
         </span>
         <span class="rf-range__tile-go">{{ arrow }}</span>
       </span>

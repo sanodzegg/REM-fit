@@ -70,6 +70,7 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [snippets/rf-nav-product.liquid](snippets/rf-nav-product.liquid) | One product as a mega menu card or a drawer row: short name, firmness gauge, price and monthly price. |
 | [assets/rf-nav.css](assets/rf-nav.css) / [.js](assets/rf-nav.js) | Nav styles, and the `<rf-nav>` custom element (open and close, scroll lock, Rebuy basket, editor block selection). |
 | [sections/rf-hero.liquid](sections/rf-hero.liquid) | Hero, the Christmas gift version with "Find your tension" below. Class prefix `rf-hero`. |
+| [snippets/rf-was.liquid](snippets/rf-was.liquid) | The crossed-out price before a sale, for the hero and shop the range. It takes the compare-at price of the size behind the "from" price, and shows nothing when that size isn't reduced. Styled as `.rf-was` in `rf-base.css`. |
 | [snippets/rf-hero-award.liquid](snippets/rf-hero-award.liquid) | One award badge in the hero, with its alt text. |
 | [assets/rf-hero.css](assets/rf-hero.css) / [.js](assets/rf-hero.js) | Hero styles, and the `<rf-hero>` custom element (picks a mattress and points the button and its line at it). |
 | `assets/rf-hero-gift.jpg` | The canvas gift photo (bed, tree, two pillows on lavender), used when no photo is picked. |
@@ -535,3 +536,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **23 Dec 2026, award badges in the hero.** The three 2026 award logos moved from the trust line's empty setting to the row with the hero button, linked to `/pages/rem-fit-awards-page`, so they show without scrolling on phones and desktop. The awards section below is unchanged. Laurie's request.
 - **23 Dec 2026, sleep guides on the homepage.** New `rf-blog` section after sleep, researched: how to choose a mattress, best pillow for neck pain, memory foam or springs, best mattress for back pain, wool mattresses, and a View all guides button to `/blogs/all`. Laurie's request.
 - **23 Dec 2026, clean photos in shop the range.** Natural Lux and Pocket 1000 now use photos without logos or a tension label drawn on them, and the award logos come from each product's Awards field on a white plate (new on/off setting). Laurie's request.
+- **23 Dec 2026, was prices.** The hero's tension card and shop the range show the old price crossed out next to the "from" price when a compare-at price is set in Shopify. Nothing shows outside a sale. The menu and complete the bed show the current price only. Laurie's request, for the sale from 25 December.

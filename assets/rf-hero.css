@@ -79,6 +79,8 @@
 .rf-hero__pr { font-size: 13px; font-weight: 700; color: var(--rf-ink-2); white-space: nowrap; }
 .rf-hero__pr b { font-size: 15px; font-weight: 900; color: var(--rf-purple); font-variant-numeric: tabular-nums; }
 .rf-hero__pr b * { font: inherit; color: inherit; }
+.rf-hero__pr .rf-was { display: block; font-size: 13px; line-height: 1.3; text-align: right; }
+.rf-hero__opt[aria-pressed="true"] .rf-was { color: var(--rf-lav-soft); }
 .rf-hero__opt[aria-pressed="true"] { border-color: var(--rf-purple); background: var(--rf-purple); color: var(--rf-white); }
 .rf-hero__opt[aria-pressed="true"] .rf-hero__n { color: var(--rf-white); }
 .rf-hero__opt[aria-pressed="true"] .rf-hero__pr,
@@ -125,6 +127,7 @@
   .rf-hero__n { font-size: 26px; }
   .rf-hero__n small { display: inline; }
   .rf-hero__nm { margin-top: 4px; font-size: 14px; }
+  .rf-hero__pr .rf-was { text-align: left; }
   .rf-hero__pr b { font-size: 14px; }
   .rf-hero__foot { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
   .rf-hero__note { display: block; }
