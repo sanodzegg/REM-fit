@@ -1,5 +1,7 @@
 {%- liquid
   assign count = section.blocks.size
+  assign dated = false
+  assign first_on = false
   assign autoplay = false
   if section.settings.autoplay and count > 1
     assign autoplay = true
@@ -26,15 +28,58 @@
 
         <div class="rf-ab__slides" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
           {%- for block in section.blocks -%}
-            <p class="rf-ab__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
-              {%- if block.settings.link != blank -%}
-                <a class="rf-ab__link" href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+            {%- liquid
+              assign b = block.settings
+              assign timed = false
+              assign ready = true
+              if b.from != blank and b.until != blank and request.design_mode != true
+                assign timed = true
+                assign dated = true
+                for p in b.on_sale
+                  capture was
+                    render 'rf-was', product: p
+                  endcapture
+                  if was == blank
+                    assign ready = false
+                  endif
+                endfor
+              endif
+              assign active = false
+              if timed == false and first_on == false
+                assign active = true
+                assign first_on = true
+              endif
+            -%}
+            {%- capture text -%}
+              {%- if b.text_short != blank -%}
+                <span class="rf-ab__l">{{ b.text | escape }}</span><span class="rf-ab__s">{{ b.text_short | escape }}</span>
               {%- else -%}
-                {{ block.settings.text | escape }}
+                {{ b.text | escape }}
+              {%- endif -%}
+            {%- endcapture -%}
+            <p class="rf-ab__slide{% if active %} is-active{% endif %}"{% if timed %} hidden data-from="{{ b.from | strip | escape }}" data-until="{{ b.until | strip | escape }}" data-ready="{{ ready }}"{% endif %} {{ block.shopify_attributes }}>
+              {%- if b.link != blank -%}
+                <a class="rf-ab__link" href="{{ b.link }}">{{ text }}</a>
+              {%- else -%}
+                {{ text }}
               {%- endif -%}
             </p>
           {%- endfor -%}
         </div>
+        {%- if dated -%}
+          {%- comment -%}Runs in the browser because a cached page would still show the old messages.{%- endcomment -%}
+          <script>
+            (function (box) {
+              var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+              var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+              box.querySelectorAll('[data-from]').forEach(function (s) {
+                if ((d || s.dataset.ready === 'true') && day >= s.dataset.from && day <= s.dataset.until) s.hidden = false;
+                else s.remove();
+              });
+              Array.prototype.forEach.call(box.children, function (s, i) { s.classList.toggle('is-active', i === 0); });
+            })(document.currentScript.previousElementSibling);
+          </script>
+        {%- endif -%}
 
         {%- if count > 1 -%}
           <button type="button" class="rf-ab__arrow" data-rf-ab-next aria-label="Next message">
@@ -96,10 +141,33 @@
           "info": "Under 40 characters fits on one line on phones."
         },
         {
+          "type": "text",
+          "id": "text_short",
+          "label": "Shorter message for phones (optional)"
+        },
+        {
           "type": "url",
           "id": "link",
           "label": "Link (optional)",
           "info": "Makes the whole message a link."
+        },
+        {
+          "type": "text",
+          "id": "from",
+          "label": "First day (optional)",
+          "info": "Year, month, day, like 2026-12-25. Fill in both days to show the message only between them."
+        },
+        {
+          "type": "text",
+          "id": "until",
+          "label": "Last day (optional)"
+        },
+        {
+          "type": "product_list",
+          "id": "on_sale",
+          "label": "Wait until these are on sale (optional)",
+          "limit": 8,
+          "info": "With both days filled in, the message also waits until each product has a compare-at price."
         }
       ]
     }

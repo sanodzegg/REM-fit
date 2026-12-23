@@ -7,7 +7,7 @@
     {%- endif %}
     {% if s.sale_text != blank %}<p class="rf-hero__bar">{{ s.sale_text }}</p>{% endif %}
     <div class="rf-hero__act">
-      {% if s.sale_button != blank and s.button_link != blank %}<a class="rf-btn rf-hero__btn rf-hero__btn--sale" href="{{ s.button_link }}">{{ s.sale_button | escape }}</a>{% endif %}
+      {% if s.sale_button != blank and s.button_link != blank %}<a class="rf-btn rf-btn--primary rf-hero__btn" href="{{ s.button_link }}">{{ s.sale_button | escape }}</a>{% endif %}
       {% if s.sale_ends != blank %}<p class="rf-hero__ends">{{ s.sale_ends | escape }}</p>{% endif %}
       {{ awards }}
     </div>

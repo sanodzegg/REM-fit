@@ -40,6 +40,8 @@
   transition: opacity .25s var(--rf-ease);
 }
 
+.rf-ab__slide[hidden], .rf-ab__l { display: none; }
+
 /* Linked message: white underline link (DESIGN.md 2, purple pairs) at topbar size */
 .rf-ab__link {
   display: inline-block;
@@ -87,4 +89,7 @@ rf-announcement-bar:not(:defined) .rf-ab__arrow { visibility: hidden; }
 
 @media (min-width: 700px) {
   .rf-ab { font-size: 14px; line-height: 20px; }
+  .rf-ab__l { display: inline; }
+  .rf-ab__s { display: none; }
+  .rf-ab__msg:has(.rf-ab__l) { flex-basis: 680px; }
 }
