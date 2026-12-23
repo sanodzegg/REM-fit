@@ -1,0 +1,126 @@
+{%- liquid
+  assign blog = section.settings.blog
+  assign picked = section.blocks | where: 'type', 'guide'
+  assign shown = 0
+-%}
+
+{%- capture cards -%}
+  {%- for block in picked -%}
+    {%- assign article = block.settings.article -%}
+    {%- if article == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign shown = shown | plus: 1 -%}
+    <li class="rf-blog__item" {{ block.shopify_attributes }}>
+      {%- render 'rf-blog-card', article: article, title: block.settings.title, label: block.settings.label, image: block.settings.image, first: shown -%}
+    </li>
+  {%- endfor -%}
+  {%- if shown == 0 and blog != blank -%}
+    {%- for article in blog.articles limit: 5 -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li class="rf-blog__item">
+        {%- render 'rf-blog-card', article: article, label: article.tags.first, first: shown -%}
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{{ 'rf-blog.css' | asset_url | stylesheet_tag }}
+
+<section class="rf rf-bg-white rf-section rf-blog" aria-labelledby="RfBlogHeading-{{ section.id }}">
+  <div class="rf-wrap">
+    <div class="rf-head">
+      <h2 class="rf-h2" id="RfBlogHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="rf-lead">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if shown > 0 -%}
+      <ul class="rf-blog__list" role="list" style="--rf-blog-n: {{ shown | minus: 1 | at_least: 1 }}">{{ cards }}</ul>
+    {%- elsif request.design_mode -%}
+      <p class="rf-blog__note" role="note">Pick a blog, or add a Guide block for each post.</p>
+    {%- endif -%}
+
+    {%- if blog != blank and section.settings.button_label != blank -%}
+      <p class="rf-blog__all"><a class="rf-btn rf-btn--primary" href="{{ blog.url }}">{{ section.settings.button_label | escape }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sleep guides",
+  "tag": "div",
+  "class": "rf-blog-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sleep advice worth reading."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Clear answers on choosing a mattress, picking a pillow and sleeping better."
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog",
+      "info": "The button opens this blog. With no Guide blocks, its five newest posts show."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "View all guides"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add a Guide block for each post. The first one is the large card."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Guide",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Blog post"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Shorter title",
+          "info": "Leave empty to use the post's title."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Topic",
+          "default": "Buying guide"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Leave empty to use the post's cover."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Sleep guides"
+    }
+  ]
+}
+{% endschema %}

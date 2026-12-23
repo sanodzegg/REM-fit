@@ -1,0 +1,29 @@
+{%- liquid
+  assign photo = image | default: article.image
+  assign heading = title
+  if heading == blank
+    assign heading = article.title
+  endif
+  assign focal = photo.presentation.focal_point | default: '50% 50%'
+  assign focal = 'object-position: ' | append: focal
+  assign sizes = '(min-width: 1100px) 160px, (min-width: 700px) 140px, 104px'
+  if first == 1
+    assign sizes = '(min-width: 1440px) 750px, (min-width: 1100px) 57vw, calc(100vw - 32px)'
+  endif
+-%}
+<a class="rf-blog__card" href="{{ article.url }}">
+  {% if photo != blank -%}
+    <span class="rf-blog__media">
+      {{- photo | image_url: width: 1500 | image_tag: widths: '210, 320, 480, 750, 1100, 1500', sizes: sizes, loading: 'lazy', class: 'rf-blog__photo', style: focal, alt: '' -}}
+    </span>
+  {%- endif %}
+  <span class="rf-blog__body">
+    {% if label != blank %}<span class="rf-blog__label">{{ label | escape }}</span>{% endif %}
+    <span class="rf-blog__title" role="heading" aria-level="3">{{ heading | strip_html | escape_once }}</span>
+    {% if first == 1 -%}
+      {%- assign summary = article.excerpt | strip_html | strip -%}
+      {% if summary != blank %}<span class="rf-blog__text">{{ summary | escape_once }}</span>{% endif %}
+      <span class="rf-blog__more">Read the guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    {%- endif %}
+  </span>
+</a>

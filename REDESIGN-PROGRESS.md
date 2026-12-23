@@ -36,6 +36,7 @@ Local `shopify theme dev` shows an upload error on every page because of `assets
 | 6 | Reviews | Built 11 Dec, moved 23 Dec | `rf-reviews`, in `index.redesign.json` after what's inside with the canvas's four reviews. Checked at 390, 768 and 1440. Review picks and the 100,000 claim still to confirm (open items 30 and 31) |
 | 7 | Complete the bed | Built 19 Dec, moved 23 Dec | `rf-bed`, in `index.redesign.json` after the reviews with five categories |
 | 8 | Sleep, researched | Built 19 Dec, moved 23 Dec | `rf-sleep`, in `index.redesign.json` after complete the bed with the canvas's findings. Checked at 320, 390, 768, 1100, 1280 and 1440. Copy still to confirm (open item 32) |
+| 8b | Sleep guides | Built 23 Dec | `rf-blog`, the last homepage section: five picked blog posts and a button to the whole blog. Not from a canvas board, built on Laurie's request |
 | 9 | Footer with SEO text | Built 19 Dec, moved 23 Dec | `rf-footer`, in `rf-footer-group.json`. Checked at 320, 390, 768, 1100 and 1440. On every page in `theme.liquid` since 23 Dec (live once pushed) |
 | 11 | Finance page | Built 22 Dec | `rf-finance`, template `page.finance`, at `/pages/finance`. States each lender's offer and links to its full terms; the credit warning is in the page intro. All four lenders have approved it, per Laurie |
 | 10 | Switch over to live | Header done 21 Dec, hero 22 Dec, footer and the rest of the homepage 23 Dec (live once pushed) | Sections move one by one into `theme.liquid`. See the checklist below |
@@ -84,6 +85,8 @@ Section order and backgrounds come from DESIGN.md 2: topbar purple-deep, nav whi
 | [assets/rf-bed.css](assets/rf-bed.css) | Complete the bed styles. No JavaScript. |
 | [sections/rf-sleep.liquid](sections/rf-sleep.liquid) | Sleep, researched: copy and bed size guides beside the research bars, stat tiles below. Class prefix `rf-sleep`. |
 | [assets/rf-sleep.css](assets/rf-sleep.css) / [.js](assets/rf-sleep.js) | Sleep, researched styles, and the `<rf-sleep>` custom element (the heading's number counts up and the bars grow, once each). |
+| [sections/rf-blog.liquid](sections/rf-blog.liquid) / [assets/rf-blog.css](assets/rf-blog.css) | Sleep guides section and its styles. Class prefix `rf-blog`. |
+| [snippets/rf-blog-card.liquid](snippets/rf-blog-card.liquid) | One blog post card, large when it is the first. |
 | `assets/rf-size-single.svg`, `-double.svg`, `-king.svg` | Size guide icons, from the user's artwork. |
 | [snippets/rf-trustpilot.liquid](snippets/rf-trustpilot.liquid) | Trustpilot stars and score line, shared by the nav drawer, the hero and the reviews. |
 | [snippets/rf-quiz-offer-switch.liquid](snippets/rf-quiz-offer-switch.liquid) | Quiz offer switch, rendered before `</body>` in `theme.liquid`. From 00:00 on 25 Dec 2026 it changes "10% off" (and the old "7% off") to "5% off", only in sections that link to the Mattress Finder. The quiz itself switches QUIZ10 to QUIZ5 in `assets/mattress-finder.js`. Preview with `?rf_today=2026-12-25`. No end date yet: Laurie will give the date to go back to QUIZ10. |
@@ -142,6 +145,7 @@ The client must be able to run these sections from the theme editor, without bei
 | Reviews | Heading and text. Trustpilot line: on or off, score word, rating, review count, link. Up to 8 Review blocks: big quote, review, name and the line under the name. Card colours follow their order (orange, white, purple, peach). |
 | Complete the bed | Heading and text. Up to 6 Category blocks: name, text, products (for the "from" price), photo, badge and whether it's orange, link text and link. |
 | Sleep, researched | Small line, heading and which part of it is orange, text, source line, heading over the size guides. Up to 6 Bar blocks (finding, percentage), 4 Stat blocks (big number, text, link text, link) and 5 Size guide blocks (bed size, icon, width, length, link). The first bar and the first stat are orange. |
+| Sleep guides | Heading, text, which blog, button text. Up to 5 Guide blocks (blog post, shorter title, topic, photo). |
 | Shop the range | Heading and text. Button text, monthly price on or off, heading over the other mattresses, compare link text and URL. Auto-advance through the tabs on or off, and seconds per tab (3 to 10). Up to 6 Sleeper blocks, one per tab: tab name, mattress (product picker), photo (else the product's main image), award line, three reasons, tile tag. Name, price, monthly price and firmness come from the product. |
 | Finance page | All copy, the button, lenders (name, text, link) and questions as blocks, credit warning, legal text. |
 | Footer | Statement and which part of it is peach. Newsletter: on or off, heading, text, button, message after signing up, Klaviyo list ID and public API key. Logo (else the Theme settings logo in white), payment names, social links on or off (the links are Theme settings, Social media), award badges on or off and which, delivery line. SEO heading and introduction. Name after the copyright year, legal menu, email, small print. Up to 4 Link column blocks (heading, menu) and 4 SEO text blocks (heading, text with links). |
@@ -297,6 +301,8 @@ Deliberate readings of DESIGN.md and the canvas:
 - **Body text on the cards uses each surface's body colour** (ink-strong on orange, ink-2 on white and peach, lav-text on purple) instead of the canvas's 85% opacity.
 - **Trustpilot line** is the hero's ("Excellent" then "4.2 out of 5 from 2,914+ Trustpilot reviews", linking to Trustpilot). The canvas says "Excellent, 4.2 out of 5 from 2,745+ reviews".
 - **The big quote and the review both sit in the `blockquote`**, and the name is the `figcaption`, so screen readers hear it as one quoted review.
+
+**Sleep guides.** White, after the lav-tint research section and before the purple-deep footer. The first Guide block is the large photo card with the post's excerpt; the rest are lav-tint rows with a square photo, stacked on phones, two by two from 700px, beside the large card from 1100px. Without Guide blocks the blog's five newest posts show. Blog covers have the title drawn on them, so the picked posts use lifestyle photos. Links and text are all in the page without JavaScript.
 
 **Sleep, researched.** Built from DESIGN.md 7 ("Research bars", "Stat tiles") and the canvas board "Sleep, researched, Findings" (`SleepBars.dc.html`, `sleep.css`; the Homepage board has the same markup), on the 19 Dec prompt. Structure and styling follow the reviews and complete the bed.
 
@@ -526,3 +532,4 @@ Canvas values: 3000 Supreme 6 Medium, Pocket 1000 7 Medium-firm, 5000 Lux Elite 
 - **23 Dec 2026, Natural Lux delivery week.** All five delivery lines in `product.natural-mattress` now say week commencing 18 January (was 11 January). The line under the title, the tick line and the order note are product data and were changed in Shopify at the same time. Laurie's request.
 - **23 Dec 2026, quiz buttons sent again.** Shopify skipped the push with the quiz button links (PR #25), about 40 seconds after another push. The nine templates were saved again with only an end-of-file line break changed, so they sync. Leave a few minutes between merges and check the live files after each.
 - **23 Dec 2026, award badges in the hero.** The three 2026 award logos moved from the trust line's empty setting to the row with the hero button, linked to `/pages/rem-fit-awards-page`, so they show without scrolling on phones and desktop. The awards section below is unchanged. Laurie's request.
+- **23 Dec 2026, sleep guides on the homepage.** New `rf-blog` section after sleep, researched: how to choose a mattress, best pillow for neck pain, memory foam or springs, best mattress for back pain, wool mattresses, and a View all guides button to `/blogs/all`. Laurie's request.
