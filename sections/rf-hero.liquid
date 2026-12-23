@@ -31,6 +31,7 @@
   assign start_cta = ''
   assign start_note = ''
   assign n = 0
+  assign sale_ready = true
 -%}
 {%- for block in section.blocks -%}
   {%- if block.type != 'mattress' -%}{%- continue -%}{%- endif -%}
@@ -80,6 +81,7 @@
     endif
   -%}
   {%- capture was -%}{%- render 'rf-was', product: p -%}{%- endcapture -%}
+  {%- if was == blank -%}{%- assign sale_ready = false -%}{%- endif -%}
   {%- capture opt -%}
     <button type="button" class="rf-hero__opt" aria-pressed="{{ on }}" aria-label="{{ short | escape }}, tension {{ t_text }} out of 10, {{ from }}{{ p.price_min | money | strip_html }}{% if was != blank %}, {{ was | strip_html | strip }}{% endif %}" data-rf-hero-opt data-url="{{ p.url }}" data-cta="{{ cta | escape }}" data-note="{{ note | escape }}" {{ block.shopify_attributes }}>
       <span class="rf-hero__n">{{ t_text }}<small>/10</small></span>
@@ -92,9 +94,40 @@
 
 {{ 'rf-hero.css' | asset_url | stylesheet_tag }}
 
-<section class="rf rf-bg-lav rf-hero" aria-labelledby="RfHeroHeading-{{ section.id }}">
+{%- liquid
+  assign sale_from = section.settings.sale_from | strip
+  assign sale_until = section.settings.sale_until | strip
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign sale_now = false
+  assign from_n = sale_from | remove: '-' | plus: 0
+  assign until_n = sale_until | remove: '-' | plus: 0
+  assign today_n = today | remove: '-' | plus: 0
+  if section.settings.sale_on and sale_ready and today_n >= from_n and today_n <= until_n
+    assign sale_now = true
+  endif
+  assign gift_loading = 'eager'
+  assign sale_loading = 'lazy'
+  if sale_now
+    assign gift_loading = 'lazy'
+    assign sale_loading = 'eager'
+  endif
+-%}
+
+<section class="rf rf-bg-lav rf-hero{% if sale_now %} is-sale{% endif %}" aria-labelledby="{% if sale_now %}RfHeroSale{% else %}RfHeroHeading{% endif %}-{{ section.id }}">
+  {%- if section.settings.sale_on -%}
+    {%- comment -%}Runs in the browser because a cached page would still show the other hero.{%- endcomment -%}
+    <script>
+      (function (el) {
+        var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+        var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+        var on = ({{ sale_ready }} || !!d) && day >= {{ sale_from | json }} && day <= {{ sale_until | json }};
+        el.classList.toggle('is-sale', on);
+        el.setAttribute('aria-labelledby', (on ? 'RfHeroSale-' : 'RfHeroHeading-') + {{ section.id | json }});
+      })(document.currentScript.parentNode);
+    </script>
+  {%- endif -%}
   <div class="rf-wrap rf-hero__in">
-    <div class="rf-hero__top">
+    <div class="rf-hero__top" data-rf-gift>
       <div class="rf-hero__copy">
         <h1 class="rf-hero__h" id="RfHeroHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
         {%- if section.settings.tag != blank -%}
@@ -121,13 +154,16 @@
           {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
             <a class="rf-btn rf-btn--primary rf-hero__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
           {%- endif -%}
-          {%- if badges != blank -%}
-            {%- if section.settings.awards_link != blank -%}
-              <a class="rf-hero__awards" href="{{ section.settings.awards_link }}">{{ badges }}</a>
-            {%- else -%}
-              <div class="rf-hero__awards">{{ badges }}</div>
+          {%- capture awards -%}
+            {%- if badges != blank -%}
+              {%- if section.settings.awards_link != blank -%}
+                <a class="rf-hero__awards" href="{{ section.settings.awards_link }}">{{ badges }}</a>
+              {%- else -%}
+                <div class="rf-hero__awards">{{ badges }}</div>
+              {%- endif -%}
             {%- endif -%}
-          {%- endif -%}
+          {%- endcapture -%}
+          {{ awards }}
         </div>
       </div>
 
@@ -135,9 +171,9 @@
         {%- assign image = section.settings.image -%}
         {%- if image != blank -%}
           {%- assign focal = 'object-position: ' | append: image.presentation.focal_point -%}
-          {{ image | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1440px) 680px, (min-width: 1100px) 48vw, (min-width: 700px) calc(100vw - 64px), 100vw', loading: 'eager', fetchpriority: 'high', class: 'rf-hero__photo', style: focal, alt: image.alt }}
+          {{ image | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1440px) 680px, (min-width: 1100px) 48vw, (min-width: 700px) calc(100vw - 64px), 100vw', loading: gift_loading, class: 'rf-hero__photo', style: focal, alt: image.alt }}
         {%- else -%}
-          <img class="rf-hero__photo" src="{{ 'rf-hero-gift.jpg' | asset_url }}" width="1274" height="880" loading="eager" fetchpriority="high" alt="REM-Fit 4000 Ortho Elite on a grey bed beside a small Christmas tree, with two free memory foam pillows in front">
+          <img class="rf-hero__photo" src="{{ 'rf-hero-gift.jpg' | asset_url }}" width="1274" height="880" loading="{{ gift_loading }}"{% unless sale_now %} fetchpriority="high"{% endunless %} alt="REM-Fit 4000 Ortho Elite on a grey bed beside a small Christmas tree, with two free memory foam pillows in front">
         {%- endif -%}
         {%- if section.settings.show_seal and section.settings.seal_value != blank -%}
           <p class="rf-hero__seal">
@@ -148,12 +184,16 @@
       </figure>
     </div>
 
+    {%- if section.settings.sale_on -%}
+      {%- render 'rf-hero-sale', s: section.settings, id: section.id, awards: awards, loading: sale_loading -%}
+    {%- endif -%}
+
     {%- if valid > 0 -%}
       <rf-hero class="rf-hero__card" style="--rf-hero-n: {{ valid }}">
         <div class="rf-hero__head">
           <h2 class="rf-hero__ch">{{ section.settings.tension_heading | escape }}</h2>
           {%- if section.settings.tension_text != blank -%}
-            <p class="rf-hero__sub">
+            <p class="rf-hero__sub" data-rf-gift>
               {%- if section.settings.tension_text_short != blank -%}
                 <span class="rf-hero__sub-l">{{ section.settings.tension_text | escape }}</span>
                 <span class="rf-hero__sub-s">{{ section.settings.tension_text_short | escape }}</span>
@@ -161,6 +201,9 @@
                 {{ section.settings.tension_text | escape }}
               {%- endif -%}
             </p>
+          {%- endif -%}
+          {%- if section.settings.sale_on -%}
+            <p class="rf-hero__sub" data-rf-sale>{{ section.settings.sale_tension | escape }}</p>
           {%- endif -%}
         </div>
         <div class="rf-hero__opts" role="group" aria-label="Choose a mattress by tension">{{ opts }}</div>
@@ -294,6 +337,102 @@
       "label": "Seal amount",
       "default": "£99.98",
       "visible_if": "{{ section.settings.show_seal }}"
+    },
+    {
+      "type": "header",
+      "content": "Sale version"
+    },
+    {
+      "type": "checkbox",
+      "id": "sale_on",
+      "label": "Switch to the sale version on the dates below",
+      "default": false,
+      "info": "It also waits until every mattress in the picker has a compare-at price. Preview it by adding ?rf_today=2026-12-25 to the homepage address."
+    },
+    {
+      "type": "text",
+      "id": "sale_from",
+      "label": "First day",
+      "default": "2026-12-25",
+      "info": "Year, month, day, like 2026-12-25.",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_until",
+      "label": "Last day",
+      "default": "2026-12-30",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_kicker",
+      "label": "Small line above the heading",
+      "default": "10th anniversary",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_heading",
+      "label": "Heading",
+      "default": "Boxing Day Sale",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_figure",
+      "label": "Offer",
+      "default": "15% off",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_figure_text",
+      "label": "Words beside the offer",
+      "default": "all mattresses",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "sale_text",
+      "label": "Free gift line",
+      "default": "<strong>+ 2 FREE</strong> luxury memory foam pillows <strong>worth £99.98</strong>",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_button",
+      "label": "Button text",
+      "default": "Shop the sale",
+      "info": "Uses the same link as the main button.",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_ends",
+      "label": "End date line",
+      "default": "Ends 30 December",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "text",
+      "id": "sale_tension",
+      "label": "Text in the firmness picker",
+      "default": "Firmness out of 10. Pick yours, with 15% off.",
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "sale_seal",
+      "label": "Show the 10 years seal on the photo",
+      "default": true,
+      "visible_if": "{{ section.settings.sale_on }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "sale_image",
+      "label": "Photo",
+      "info": "Leave empty to use the couple in bed."
     },
     {
       "type": "header",
