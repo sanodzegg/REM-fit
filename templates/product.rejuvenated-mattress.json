@@ -1306,7 +1306,7 @@
                     "settings": {
                         "fullWidth": true,
                         "text": "Find The Best Mattress For Me",
-                        "url": "https:\/\/rem-fit.typeform.com\/to\/FVRbF3?typeform-source=rem-fit-uk.myshopify.com",
+                        "url": "\/pages\/mattress-finder",
                         "icon": "",
                         "iconPosition": "icon--left",
                         "wideButton": false,
