@@ -94,6 +94,8 @@
         "quiz_label": "Not sure? Get matched in about a minute",
         "quiz_link": "/pages/mattress-finder",
         "awards": [],
+        "show_awards": true,
+        "awards_link": "/pages/rem-fit-awards-page",
         "show_trustpilot": true,
         "tp_label": "Great",
         "tp_rating": 4.1,
