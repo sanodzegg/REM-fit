@@ -34,6 +34,9 @@
   --rf-placeholder: #8A8199;   /* input placeholder */
   --rf-white: #FFFFFF;
 
+  /* Sale */
+  --rf-sale: #D6323A;          /* offer block in the hero's sale version only, white text */
+
   /* Third party */
   --rf-trustpilot: #00B67A;
 

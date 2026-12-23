@@ -1,0 +1,27 @@
+<div class="rf-hero__top rf-hero__top--sale" data-rf-sale>
+  <div class="rf-hero__copy">
+    {% if s.sale_kicker != blank %}<p class="rf-hero__kick">{{ s.sale_kicker | escape }}</p>{% endif %}
+    <h1 class="rf-hero__h" id="RfHeroSale-{{ id }}">{{ s.sale_heading | escape }}</h1>
+    {% if s.sale_figure != blank -%}
+      <p class="rf-hero__deal"><b>{{ s.sale_figure | escape }}</b>{% if s.sale_figure_text != blank %} <span>{{ s.sale_figure_text | escape }}</span>{% endif %}</p>
+    {%- endif %}
+    {% if s.sale_text != blank %}<p class="rf-hero__bar">{{ s.sale_text }}</p>{% endif %}
+    <div class="rf-hero__act">
+      {% if s.sale_button != blank and s.button_link != blank %}<a class="rf-btn rf-btn--primary rf-hero__btn" href="{{ s.button_link }}">{{ s.sale_button | escape }}</a>{% endif %}
+      {% if s.sale_ends != blank %}<p class="rf-hero__ends">{{ s.sale_ends | escape }}</p>{% endif %}
+      {{ awards }}
+    </div>
+  </div>
+  <figure class="rf-hero__pic">
+    {% if s.sale_image != blank -%}
+      {%- assign focal = 'object-position: ' | append: s.sale_image.presentation.focal_point -%}
+      {{ s.sale_image | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1440px) 610px, (min-width: 1100px) 44vw, calc(100vw - 32px)', loading: loading, class: 'rf-hero__photo', style: focal, alt: s.sale_image.alt }}
+    {%- else -%}
+      <img class="rf-hero__photo" src="{{ 'rf-hero-sale.jpg' | asset_url }}" width="1108" height="765" loading="{{ loading }}" alt="Couple in bed on a REM-Fit 4000 Ortho Elite mattress">
+    {%- endif %}
+    <img class="rf-hero__pillows" src="{{ 'rf-hero-pillows.webp' | asset_url }}" width="640" height="352" loading="{{ loading }}" alt="Two free luxury memory foam pillows">
+    {% if s.sale_seal -%}
+      <svg class="rf-hero__ten" viewBox="0 0 200 200" role="img" aria-label="10 years anniversary"><defs><path id="RfHeroArc-{{ id }}" d="M28 100a72 72 0 1 1 144 0"/></defs><circle cx="100" cy="100" r="100"/><circle class="rf-hero__ten-in" cx="100" cy="100" r="62"/><text class="rf-hero__ten-arc" text-anchor="middle"><textPath href="#RfHeroArc-{{ id }}" startOffset="50%">ANNIVERSARY</textPath></text><text class="rf-hero__ten-n" x="98" y="117" text-anchor="middle">10</text><text class="rf-hero__ten-y" x="102" y="141" text-anchor="middle">YEARS</text></svg>
+    {%- endif %}
+  </figure>
+</div>

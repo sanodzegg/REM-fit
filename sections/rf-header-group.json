@@ -14,6 +14,23 @@
     "rf_announcement_bar_UKhxV7": {
       "type": "rf-announcement-bar",
       "blocks": {
+        "message_sale": {
+          "type": "message",
+          "settings": {
+            "text": "Boxing Day Sale: 15% off all mattresses + 2 free pillows. Ends 30 December",
+            "text_short": "15% off all mattresses + 2 free pillows",
+            "link": "/collections/mattresses",
+            "from": "2026-12-25",
+            "until": "2026-12-30",
+            "on_sale": [
+              "rem-fit-3000-supreme-hybrid-mattress",
+              "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+              "rem-fit-natural-lux-hybrid-mattress",
+              "rem-fit-5000-lux-elite-hybrid-mattress",
+              "rem-fit-4000-ortho-elite-hybrid-mattress"
+            ]
+          }
+        },
         "message_CfgUMa": {
           "type": "message",
           "settings": {
@@ -44,6 +61,7 @@
         }
       },
       "block_order": [
+        "message_sale",
         "message_CfgUMa",
         "message_Bd4w6Y",
         "message_DaiAE4",
