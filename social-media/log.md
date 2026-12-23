@@ -156,3 +156,14 @@ Notes for the next weekly build
 - Laurie's instruction: promo posts state the full sale, never the pillows alone.
 - Replaced in Buffer (same slots, same post ids): Sat 26 Dec 18:00/18:05 story, was the "Our Christmas Gift to You" video, now `bds-video-5000.mp4`. Sun 27 Dec 19:00/19:05 reel, was the same video with the free-pillows caption, now `bds-video-all-mattresses.mp4` with the all-mattresses caption.
 - Shopify on 22 Dec 16:20: no 15% mattress discount scheduled yet; Laurie told. The build must run `store_check` before using the promo.
+
+## Sale posts for 26 and 28 to 30 Dec scheduled by hand, 23 Dec 2026 (with Laurie in chat)
+
+Laurie asked not to depend on the Saturday build for the sale posts. Scheduled on both channels (Facebook at the time shown, Instagram 5 minutes later), images and videos from `social-media/promo/` at commit eceee6c, captions as in `promo.json`:
+
+- Sat 26 Dec 10:00 feed: 5000-blush (extra sale feed post; the 19:00 pyjamas post stays).
+- Mon 28 Dec 18:00 story: tension-4000. 19:00 feed: 3000-silver-angled.
+- Tue 29 Dec 18:00 story: 3000-silver-front. 19:00 reel: bds-video-4000.mp4.
+- Wed 30 Dec 10:00 feed: 5000-golden, caption starts "Last day." 18:00 story: bds-video-all-mattresses.mp4. 19:00 feed: 4000-sparkle, caption starts "Last day."
+
+For the build on Sat 26 Dec: the 18:00 and 19:00 slots on 28, 29 and 30 December are filled. Build the 08:00 and 13:00 stories for those days and everything from 31 December to 3 January (no promo), around the 1 January 10:00 greeting. The "another run has built it" stop rule does not apply: these are not the 08:00 and 13:00 stories.
