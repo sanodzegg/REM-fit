@@ -16889,3 +16889,7 @@ span#monthly-payment {
 #product-description-content tr:hover {
     background-color: transparent !important;
 }
+
+.product__price--holder .tag--sale {
+  background: var(--rf-sale);
+}

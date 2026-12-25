@@ -35,7 +35,7 @@
   --rf-white: #FFFFFF;
 
   /* Sale */
-  --rf-sale: #D6323A;          /* offer block in the hero's sale version only, white text */
+  --rf-sale: #D6323A;          /* hero offer block and the product page sale tag only, white text */
 
   /* Third party */
   --rf-trustpilot: #00B67A;
