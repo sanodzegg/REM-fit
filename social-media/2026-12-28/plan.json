@@ -1,0 +1,219 @@
+[
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-28-0800-story-fact-housekeeping.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Sleep plays a\nhousekeeping role",
+  "line2": "in your brain.",
+  "body": "Recent findings suggest that sleep removes toxins in your brain that build up while you are awake.",
+  "source": "Source: US National Institutes of Health",
+  "size": 100
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-28-1300-story-fun-leftovers.jpg",
+  "line1": "Leftovers\nfor lunch.",
+  "line2": "Nap for\npudding."
+ },
+ {
+  "file": "2026-12-29-0800-story-tip-big-meal.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-greybed.jpg",
+  "pos": "50% 50%",
+  "text": "top",
+  "eyebrow": "Sleep tip",
+  "headline": "Do not eat a big meal late at night.",
+  "source": "Source: NHS"
+ },
+ {
+  "file": "2026-12-29-1300-story-quote-sidney.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Come Sleep! O Sleep,\nthe certain knot\nof peace",
+  "author": "Sir Philip Sidney",
+  "work": "Astrophel and Stella"
+ },
+ {
+  "file": "2026-12-30-0800-story-tip-sleepy.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-divan.jpg",
+  "pos": "0% 50%",
+  "text": "top",
+  "eyebrow": "Sleep tip",
+  "headline": "Only go to bed when you're sleepy.",
+  "source": "Source: NHS"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-30-1300-story-fun-year-nearly-over.jpg",
+  "line1": "The year is\nnearly over.",
+  "line2": "The lie-in\nis not."
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-31-0800-story-fact-melatonin.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Melatonin helps\nyou feel sleepy",
+  "line2": "when it\ngets dark.",
+  "body": "It is a hormone released by the pineal gland.",
+  "source": "Source: US National Institutes of Health",
+  "size": 104
+ },
+ {
+  "file": "2026-12-31-1300-story-quote-tempest.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "We are such stuff\nas dreams are made on,\nand our little life\nis rounded with a sleep.",
+  "author": "William Shakespeare",
+  "work": "The Tempest"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2026-12-31-1800-story-fun-up-till-midnight.jpg",
+  "line1": "Up till\nmidnight?",
+  "line2": "Tomorrow's\nlie-in is\napproved."
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2027-01-01-0800-story-tip-sleep-diary.jpg",
+  "eyebrow": "Sleep tip",
+  "line1": "Keep a\nsleep diary",
+  "line2": "for two weeks.",
+  "body": "If you're having trouble sleeping and can't understand why, keeping a sleep diary can help identify what's keeping you awake.",
+  "source": "Source: The Sleep Charity",
+  "size": 112
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2027-01-01-1300-story-fun-resolution.jpg",
+  "line1": "Resolution\nnumber one:",
+  "line2": "more sleep."
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2027-01-01-1800-story-fact-memories.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Sleep helps\nyou learn",
+  "line2": "and create\nnew memories.",
+  "body": "Without sleep, you can't form or maintain the pathways in your brain that let you learn and create new memories.",
+  "source": "Source: US National Institutes of Health",
+  "size": 108
+ },
+ {
+  "file": "2027-01-02-0800-story-stat-temperature.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "84%",
+  "statement": "want advanced temperature regulation",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2027-01-02-1300-story-fun-favourite-place.jpg",
+  "line1": "New year.",
+  "line2": "Same favourite\nplace: bed.",
+  "size": 116
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2027-01-02-1800-story-fact-caffeine.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "Caffeine\ncounteracts\nsleepiness",
+  "line2": "by blocking the\nactions of\nadenosine.",
+  "body": "Release of a chemical called adenosine from cells helps make you feel sleepy.",
+  "source": "Source: US National Institutes of Health",
+  "size": 96
+ },
+ {
+  "file": "2027-01-03-0800-story-stat-side-sleepers.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "65.8%",
+  "statement": "sleep on their side at least some of the night",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000",
+  "number_size": 250
+ },
+ {
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "file": "2027-01-03-1300-story-fun-alarms.jpg",
+  "line1": "Alarms are back\ntomorrow.",
+  "line2": "Early night\ntonight.",
+  "size": 112
+ },
+ {
+  "file": "2027-01-03-1800-story-tip-clocks.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-jumping.jpg",
+  "pos": "62% 50%",
+  "eyebrow": "Sleep tip",
+  "headline": "Ensure that bedroom clocks are not visible.",
+  "body": "Having the clock face out of sight will help reduce any sleep anxiety.",
+  "source": "Source: The Sleep Charity"
+ },
+ {
+  "file": "2026-12-31-1900-grid-quote-tempest.jpg",
+  "tpl": "quote",
+  "fmt": "grid",
+  "quote": "We are such stuff\nas dreams are made on,\nand our little life\nis rounded with a sleep.",
+  "author": "William Shakespeare",
+  "work": "The Tempest"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "file": "2027-01-01-1900-grid-fun-resolution.jpg",
+  "line1": "Resolution\nnumber one:",
+  "line2": "more sleep."
+ },
+ {
+  "file": "2027-01-02-1900-grid-stat-temperature.jpg",
+  "tpl": "stat",
+  "fmt": "grid",
+  "eyebrow": "From our Mattress Finder",
+  "number": "84%",
+  "statement": "want advanced temperature regulation",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000"
+ },
+ {
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "file": "2027-01-03-1900-grid-fact-sleep-cycles.jpg",
+  "eyebrow": "Did you know?",
+  "line1": "You cycle through\nnon-REM and\nREM sleep",
+  "line2": "several times during\na typical night.",
+  "source": "Source: US National Institutes of Health",
+  "size": 84
+ }
+]

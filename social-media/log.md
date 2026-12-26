@@ -167,3 +167,44 @@ Laurie asked not to depend on the Saturday build for the sale posts. Scheduled o
 - Wed 30 Dec 10:00 feed: 5000-golden, caption starts "Last day." 18:00 story: bds-video-all-mattresses.mp4. 19:00 feed: 4000-sparkle, caption starts "Last day."
 
 For the build on Sat 26 Dec: the 18:00 and 19:00 slots on 28, 29 and 30 December are filled. Build the 08:00 and 13:00 stories for those days and everything from 31 December to 3 January (no promo), around the 1 January 10:00 greeting. The "another run has built it" stop rule does not apply: these are not the 08:00 and 13:00 stories.
+
+## Week of 28 December 2026 to 3 January 2027 (built 26 Dec 2026, Monday to Sunday)
+Built around the hand-scheduled Boxing Day Sale posts (18:00 and 19:00 on 28, 29 and 30 December, plus 10:00 on 30 December) and Laurie's New Year greeting (1 January 10:00 to 10:15). This build adds 08:00 and 13:00 every day, and 18:00 and 19:00 from Thu 31 December to Sun 3 January.
+
+08:00 stories
+- Mon 28: fact "Sleep plays a housekeeping role that removes toxins in your brain that build up while you are awake" (US National Institutes of Health)
+- Tue 29: tip "Do not eat a big meal late at night" (NHS)
+- Wed 30: tip "Only go to bed when you're sleepy" (NHS)
+- Thu 31: fact "Melatonin, a hormone released by the pineal gland, helps you feel sleepy when it gets dark" (US National Institutes of Health)
+- Fri 1: tip "Keep a sleep diary for two weeks" (The Sleep Charity)
+- Sat 2: stat 84% temperature regulation (Mattress Finder)
+- Sun 3: stat 65.8% side sleepers (Mattress Finder)
+
+13:00 stories
+- Mon 28: "Leftovers for lunch. Nap for pudding."
+- Tue 29: quote, Sir Philip Sidney, Astrophel and Stella, sonnet 39: "Come Sleep! O Sleep, the certain knot of peace" (modern spelling)
+- Wed 30: "The year is nearly over. The lie-in is not."
+- Thu 31: quote, Shakespeare, The Tempest, Act 4 Scene 1: "We are such stuff as dreams are made on, and our little life is rounded with a sleep."
+- Fri 1: "Resolution number one: more sleep."
+- Sat 2: "New year. Same favourite place: bed."
+- Sun 3: "Alarms are back tomorrow. Early night tonight."
+
+18:00 stories
+- Mon 28 to Wed 30: Boxing Day Sale (already scheduled by hand)
+- Thu 31: "Up till midnight? Tomorrow's lie-in is approved."
+- Fri 1: fact "Without sleep, you can't form or maintain the pathways in your brain that let you learn and create new memories" (US National Institutes of Health)
+- Sat 2: fact "Caffeine counteracts sleepiness by blocking the actions of adenosine" (US National Institutes of Health)
+- Sun 3: tip "Ensure that bedroom clocks are not visible" (The Sleep Charity)
+
+19:00 feed
+- Mon 28 to Wed 30: Boxing Day Sale (already scheduled by hand)
+- Thu 31: grid, Tempest quote
+- Fri 1: grid, "Resolution number one: more sleep."
+- Sat 2: grid, stat 84% (Mattress Finder)
+- Sun 3: grid, fact "You cycle through non-REM and REM sleep several times during a typical night" (US National Institutes of Health)
+
+Notes
+- Sources opened on 26 Dec: nhs.uk/conditions/insomnia; NINDS "Brain Basics: Understanding Sleep"; The Sleep Charity sleep hygiene and sleep diary pages; Folger Shakespeare (The Tempest 4.1); Representative Poetry Online (Sidney, 1599 spelling).
+- Not used: "A ruffled mind makes a restless pillow" (Charlotte Brontë, The Professor). The sentence could not be found in the chapters checked, so the attribution counts as doubtful.
+- Mattress Finder stats: 84% last ran 9 Dec and 65.8% on 12 Dec, both more than three weeks before their new dates. 77% and 72% not used this week.
+- Store check on 26 Dec: the sale is live. All three hybrid mattresses are priced 15% below their compare-at prices (for example 5000 Lux Elite UK Double £679.99 against £799.99), matching `expected_sale` in promo.json. This build schedules no promo of its own: the sale slots to 30 December were already filled by hand, and promo.json has nothing confirmed from 31 December.
