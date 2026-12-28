@@ -210,3 +210,17 @@ Notes
 - Store check on 26 Dec: the sale is live. All three hybrid mattresses are priced 15% below their compare-at prices (for example 5000 Lux Elite UK Double £679.99 against £799.99), matching `expected_sale` in promo.json. This build schedules no promo of its own: the sale slots to 30 December were already filled by hand, and promo.json has nothing confirmed from 31 December.
 - Scheduled 26 Dec: 44 posts (22 Facebook, 22 Instagram), all images from commit 8af449d1555b6ce76eca89447267cf00b2fd4f2c via Buffer upload_asset (22 assets, all ready, image/jpeg, right pixel sizes). No create was refused. Buffer listed 62 scheduled posts for 28 Dec to 3 Jan afterwards (these 44 plus the 18 hand-scheduled ones), none in error, only the two REM-Fit channels, no two posts on a channel in the same minute.
 - No promo is scheduled from 31 December: 18:00 and 19:00 on 31 Dec to 3 Jan carry non-promo content. A new promotion needs adding to promo.json before the build on Sat 2 Jan if one should run in the week of 4 January.
+
+## Promo changed to the Winter Sale, and 31 Dec to 3 Jan scheduled by hand, 28 Dec 2026 (with Laurie in chat)
+
+- `promo.json` now describes the Winter Sale: 10% off all hybrid mattresses, from Thu 31 December, no end date (never state one). 6 story designs, 6 feed designs (1080x1350) and the 22.5 s film in `social-media/promo/` (`ws-*`), commit 3c5a997d5dd1bb9e90365d624b8b60db40302d33. The Boxing Day Sale file is archived at `social-media/promo-archive/2026-12-boxing-day-sale.json`; the Boxing Day posts already in Buffer to 30 December are untouched.
+- Laurie approved the artwork and film on 28 Dec. The film is silent and opens on the complete advert (his note: videos must start with the message and a product on screen, because the first frame is the thumbnail).
+- Captions say "our award-winning hybrid range"; the 4000 and 3000 are not called award-winning on their own. No pillows in this sale as far as is confirmed.
+- Scheduled on both channels (Facebook at the time shown, Instagram 5 minutes later), all returned status scheduled, in ADDITION to the non-promo posts the 26 Dec build made for those days (none of those was changed):
+  - Thu 31 Dec: 10:00 feed = all ("The Winter Sale starts today: ..."); 10:10 story = film; 16:00 story = 5000.
+  - Fri 1 Jan: 12:00 story = all; 15:00 feed = 4000.
+  - Sat 2 Jan: 10:00 reel = film; 16:00 story = 3000.
+  - Sun 3 Jan: 10:00 feed = natural-lux; 16:00 story = pocket-1000.
+- Not confirmed on 28 Dec: the time on 31 December when the prices change on the store. The first sale post is at 10:00.
+
+For the build on Sat 2 Jan (week of Mon 4 to Sun 10 January): run `store_check` in promo.json. If the Winter Sale is live, use it in the 18:00 story every day and in three of the 19:00 feed slots, as `schedule_guidance` says. If it is not live, schedule no promo and say so in the push.
