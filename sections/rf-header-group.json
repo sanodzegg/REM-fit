@@ -31,6 +31,22 @@
             ]
           }
         },
+        "message_winter": {
+          "type": "message",
+          "settings": {
+            "text": "Winter Sale: 10% off all mattresses",
+            "link": "/collections/mattresses",
+            "from": "2026-12-31",
+            "until": "2099-12-31",
+            "on_sale": [
+              "rem-fit-3000-supreme-hybrid-mattress",
+              "rem-fit-pocket-1000-memory-foam-hybrid-mattress",
+              "rem-fit-natural-lux-hybrid-mattress",
+              "rem-fit-5000-lux-elite-hybrid-mattress",
+              "rem-fit-4000-ortho-elite-hybrid-mattress"
+            ]
+          }
+        },
         "message_CfgUMa": {
           "type": "message",
           "settings": {
@@ -62,6 +78,7 @@
       },
       "block_order": [
         "message_sale",
+        "message_winter",
         "message_CfgUMa",
         "message_Bd4w6Y",
         "message_DaiAE4",

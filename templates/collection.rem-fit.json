@@ -15,7 +15,9 @@
         "eyebrow_hP7grE": {
           "type": "eyebrow",
           "settings": {
-            "text": "Our Christmas gift to you"
+            "text": "Our Christmas gift to you",
+            "next_text": "Winter Sale",
+            "next_from": "2026-12-31"
           }
         },
         "heading_aFh4cg": {
@@ -27,7 +29,9 @@
         "paragraph_qCj8bz": {
           "type": "paragraph",
           "settings": {
-            "text": "🎁 Free luxury memory foam pillows with every mattress order."
+            "text": "🎁 Free luxury memory foam pillows with every mattress order.",
+            "next_text": "10% off all mattresses. No code needed.",
+            "next_from": "2026-12-31"
           }
         },
         "button_4PwgPh": {
@@ -97,7 +101,9 @@
         "paragraph_RJgpVU": {
           "type": "paragraph",
           "settings": {
-            "text": "Every mattress order comes with <strong>free luxury memory foam pillows</strong> &ndash; our Christmas gift to you. All five hybrids share zoned pocket-spring support, a breathable open-cell foam layer, a 100-night trial and a 15-year guarantee; the difference is feel, spring count and materials."
+            "text": "Every mattress order comes with <strong>free luxury memory foam pillows</strong> &ndash; our Christmas gift to you. All five hybrids share zoned pocket-spring support, a breathable open-cell foam layer, a 100-night trial and a 15-year guarantee; the difference is feel, spring count and materials.",
+            "next_text": "All five hybrids share zoned pocket-spring support, a breathable open-cell foam layer, a 100-night trial and a 15-year guarantee; the difference is feel, spring count and materials.",
+            "next_from": "2026-12-31"
           }
         },
         "product_88nUr3": {

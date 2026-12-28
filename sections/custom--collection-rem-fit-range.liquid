@@ -2,11 +2,11 @@
   {% for block in section.blocks %}
     {% case block.type %}
       {% when 'eyebrow' %}
-        <p class="rem-fit-collection-eyebrow">{{ block.settings.text }}</p>
+        <p class="rem-fit-collection-eyebrow">{% render 'rf-dated-text', text: block.settings.text, next: block.settings.next_text, from: block.settings.next_from %}</p>
       {% when 'heading' %}
         <h2>{{ block.settings.text }}</h2>
       {% when 'paragraph' %}
-        <p class="rem-fit-collection-paragraph">{{ block.settings.text }}</p>
+        <p class="rem-fit-collection-paragraph">{% render 'rf-dated-text', text: block.settings.text, next: block.settings.next_text, from: block.settings.next_from %}</p>
     {% endcase %}
   {% endfor %}
 
@@ -126,6 +126,17 @@
           "type": "inline_richtext",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "next_text",
+          "label": "Text from the change date"
+        },
+        {
+          "type": "text",
+          "id": "next_from",
+          "label": "Change date",
+          "info": "Year, month, day, like 2026-12-31. Leave empty to keep the text above."
         }
       ]
     },
@@ -150,6 +161,17 @@
           "type": "inline_richtext",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "next_text",
+          "label": "Text from the change date"
+        },
+        {
+          "type": "text",
+          "id": "next_from",
+          "label": "Change date",
+          "info": "Year, month, day, like 2026-12-31. Leave empty to keep the text above."
         }
       ]
     },

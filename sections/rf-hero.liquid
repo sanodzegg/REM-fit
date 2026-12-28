@@ -105,24 +105,43 @@
   if section.settings.sale_on and sale_ready and today_n >= from_n and today_n <= until_n
     assign sale_now = true
   endif
+  assign winter_from = section.settings.winter_from | strip
+  assign winter_until = section.settings.winter_until | strip
+  if winter_until == blank
+    assign winter_until = '9999-12-31'
+  endif
+  assign winter_now = false
+  assign from_n = winter_from | remove: '-' | plus: 0
+  assign until_n = winter_until | remove: '-' | plus: 0
+  if section.settings.winter_on and sale_ready and sale_now == false and today_n >= from_n and today_n <= until_n
+    assign winter_now = true
+  endif
   assign gift_loading = 'eager'
   assign sale_loading = 'lazy'
   if sale_now
     assign gift_loading = 'lazy'
     assign sale_loading = 'eager'
   endif
+  assign winter_loading = 'lazy'
+  if winter_now
+    assign gift_loading = 'lazy'
+    assign winter_loading = 'eager'
+  endif
 -%}
 
-<section class="rf rf-bg-lav rf-hero{% if sale_now %} is-sale{% endif %}" aria-labelledby="{% if sale_now %}RfHeroSale{% else %}RfHeroHeading{% endif %}-{{ section.id }}">
-  {%- if section.settings.sale_on -%}
+<section class="rf rf-bg-lav rf-hero{% if sale_now %} is-sale{% elsif winter_now %} is-winter{% endif %}" aria-labelledby="{% if sale_now %}RfHeroSale{% elsif winter_now %}RfHeroWinter{% else %}RfHeroHeading{% endif %}-{{ section.id }}">
+  {%- if section.settings.sale_on or section.settings.winter_on -%}
     {%- comment -%}Runs in the browser because a cached page would still show the other hero.{%- endcomment -%}
     <script>
       (function (el) {
         var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
         var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
-        var on = ({{ sale_ready }} || !!d) && day >= {{ sale_from | json }} && day <= {{ sale_until | json }};
-        el.classList.toggle('is-sale', on);
-        el.setAttribute('aria-labelledby', (on ? 'RfHeroSale-' : 'RfHeroHeading-') + {{ section.id | json }});
+        var ready = {{ sale_ready }} || !!d;
+        var sale = {{ section.settings.sale_on | json }} && ready && day >= {{ sale_from | json }} && day <= {{ sale_until | json }};
+        var winter = {{ section.settings.winter_on | json }} && ready && !sale && day >= {{ winter_from | json }} && day <= {{ winter_until | json }};
+        el.classList.toggle('is-sale', sale);
+        el.classList.toggle('is-winter', winter);
+        el.setAttribute('aria-labelledby', (sale ? 'RfHeroSale-' : winter ? 'RfHeroWinter-' : 'RfHeroHeading-') + {{ section.id | json }});
       })(document.currentScript.parentNode);
     </script>
   {%- endif -%}
@@ -173,7 +192,7 @@
           {%- assign focal = 'object-position: ' | append: image.presentation.focal_point -%}
           {{ image | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1440px) 680px, (min-width: 1100px) 48vw, (min-width: 700px) calc(100vw - 64px), 100vw', loading: gift_loading, class: 'rf-hero__photo', style: focal, alt: image.alt }}
         {%- else -%}
-          <img class="rf-hero__photo" src="{{ 'rf-hero-gift.jpg' | asset_url }}" width="1274" height="880" loading="{{ gift_loading }}"{% unless sale_now %} fetchpriority="high"{% endunless %} alt="REM-Fit 4000 Ortho Elite on a grey bed beside a small Christmas tree, with two free memory foam pillows in front">
+          <img class="rf-hero__photo" src="{{ 'rf-hero-gift.jpg' | asset_url }}" width="1274" height="880" loading="{{ gift_loading }}"{% unless sale_now or winter_now %} fetchpriority="high"{% endunless %} alt="REM-Fit 4000 Ortho Elite on a grey bed beside a small Christmas tree, with two free memory foam pillows in front">
         {%- endif -%}
         {%- if section.settings.show_seal and section.settings.seal_value != blank -%}
           <p class="rf-hero__seal">
@@ -186,6 +205,9 @@
 
     {%- if section.settings.sale_on -%}
       {%- render 'rf-hero-sale', s: section.settings, id: section.id, awards: awards, loading: sale_loading -%}
+    {%- endif -%}
+    {%- if section.settings.winter_on -%}
+      {%- render 'rf-hero-winter', s: section.settings, id: section.id, awards: awards, loading: winter_loading -%}
     {%- endif -%}
 
     {%- if valid > 0 -%}
@@ -204,6 +226,9 @@
           {%- endif -%}
           {%- if section.settings.sale_on -%}
             <p class="rf-hero__sub" data-rf-sale>{{ section.settings.sale_tension | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.winter_on -%}
+            <p class="rf-hero__sub" data-rf-winter>{{ section.settings.winter_tension | escape }}</p>
           {%- endif -%}
         </div>
         <div class="rf-hero__opts" role="group" aria-label="Choose a mattress by tension">{{ opts }}</div>
@@ -431,6 +456,109 @@
     {
       "type": "image_picker",
       "id": "sale_image",
+      "label": "Photo",
+      "info": "Leave empty to use the couple in bed."
+    },
+    {
+      "type": "header",
+      "content": "Winter Sale version"
+    },
+    {
+      "type": "checkbox",
+      "id": "winter_on",
+      "label": "Switch to the Winter Sale version on the dates below",
+      "default": false,
+      "info": "It also waits until every mattress in the picker has a compare-at price. Preview it by adding ?rf_today=2026-12-31 to the homepage address."
+    },
+    {
+      "type": "text",
+      "id": "winter_from",
+      "label": "First day",
+      "default": "2026-12-31",
+      "info": "Year, month, day, like 2026-12-31.",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_until",
+      "label": "Last day",
+      "info": "Leave empty to keep it on.",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_kicker",
+      "label": "Small line above the heading",
+      "default": "New year, better sleep",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_heading",
+      "label": "Heading",
+      "default": "Winter Sale",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_figure",
+      "label": "Offer",
+      "default": "10% off",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_figure_text",
+      "label": "Words beside the offer",
+      "default": "all mattresses",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_text",
+      "label": "Text",
+      "default": "Every mattress, every size. No code needed.",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_button",
+      "label": "Button text",
+      "default": "Shop the sale",
+      "info": "Uses the same link as the main button.",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_tension",
+      "label": "Text in the firmness picker",
+      "default": "Firmness out of 10. Pick yours, with 10% off.",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "winter_seal",
+      "label": "Show the seal on the photo",
+      "default": true,
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_seal_value",
+      "label": "Seal figure",
+      "default": "100",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "text",
+      "id": "winter_seal_text",
+      "label": "Seal text",
+      "default": "night trial",
+      "visible_if": "{{ section.settings.winter_on }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "winter_image",
       "label": "Photo",
       "info": "Leave empty to use the couple in bed."
     },

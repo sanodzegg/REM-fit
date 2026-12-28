@@ -89,6 +89,39 @@
 .rf-hero__ten-n { font-size: 78px; letter-spacing: -2px; fill: var(--rf-peach); }
 .rf-hero__ten-y { font-size: 14.5px; letter-spacing: 4px; fill: var(--rf-white); }
 
+/* ---------- Winter Sale version ----------
+   The artboard "A. Snowy night" (28 Dec 2026). .is-winter on the section shows it in place of the gift version. */
+.rf-hero:not(.is-winter) [data-rf-winter], .rf-hero.is-winter [data-rf-gift] { display: none; }
+.rf-hero.is-winter { padding-top: 0; }
+.rf-hero__win {
+  position: relative; margin-inline: calc(50% - 50vw); padding: 24px calc(50vw - 50%) 84px; overflow: hidden;
+  background: var(--rf-purple); color: var(--rf-white);
+}
+.rf-hero__win ~ .rf-hero__card { position: relative; }
+.rf-hero.is-winter .rf-hero__card { margin-top: -50px; }
+.rf-hero__snow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rf-hero__flake { position: absolute; }
+.rf-hero__flake--1 { right: 22px; top: 22px; width: 52px; opacity: .55; transform: rotate(12deg); }
+.rf-hero__flake--2 { right: 82px; top: 14px; width: 24px; opacity: .4; }
+.rf-hero__flake--3 { right: -26px; top: 204px; width: 62px; opacity: .22; transform: rotate(20deg); }
+.rf-hero__drift { position: absolute; left: 0; bottom: -4px; width: 100%; height: 60px; }
+.rf-hero__top--win { position: relative; gap: 30px; }
+.rf-hero__top--win .rf-hero__copy { gap: 0; }
+.rf-hero__win-k { font-size: 15px; line-height: 1.3; font-weight: 800; color: var(--rf-peach); }
+.rf-hero__top--win .rf-hero__h { margin-top: 2px; font-size: clamp(44px, 13.3vw, 52px); color: var(--rf-white); }
+.rf-hero__win-p { margin-top: 16px; font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--rf-lav-text); }
+.rf-hero__top--win .rf-hero__act { margin-top: 16px; }
+.rf-hero__top--win .rf-hero__pic { margin: 0; }
+.rf-hero__top--win .rf-hero__photo { aspect-ratio: 358 / 236; border-radius: var(--rf-r-md); }
+.rf-hero__win-s {
+  position: absolute; right: -4px; top: -24px; width: 98px; aspect-ratio: 1;
+  display: grid; place-content: center; justify-items: center; gap: 2px;
+  border-radius: 50%; background: var(--rf-white); color: var(--rf-purple); text-align: center; transform: rotate(8deg);
+}
+.rf-hero__win-s img { width: 18px; }
+.rf-hero__win-s b { font-size: 28px; line-height: 1; font-weight: 900; letter-spacing: -.02em; }
+.rf-hero__win-s span { font-size: 13px; line-height: 1.1; font-weight: 900; }
+
 /* ---------- Tension card ---------- */
 .rf-hero__card {
   display: flex; flex-direction: column; gap: 16px;
@@ -160,6 +193,22 @@
   .rf-hero__pillows { left: -14px; width: 32%; }
   .rf-hero__ten { right: -10px; width: 21%; }
 
+  .rf-hero__win { padding-block: 32px 104px; }
+  .rf-hero.is-winter .rf-hero__card { margin-top: -56px; }
+  .rf-hero__flake--1 { right: 40px; top: 40px; width: 74px; }
+  .rf-hero__flake--2 { right: 136px; top: 32px; width: 34px; }
+  .rf-hero__flake--3 { right: 60px; top: 220px; width: 96px; }
+  .rf-hero__drift { height: 90px; }
+  .rf-hero__win-k { font-size: 18px; }
+  .rf-hero__top--win .rf-hero__h { font-size: 72px; }
+  .rf-hero__win-p { margin-top: 20px; font-size: 20px; }
+  .rf-hero__top--win .rf-hero__act { margin-top: 20px; }
+  .rf-hero__top--win .rf-hero__photo { aspect-ratio: 637 / 400; border-radius: var(--rf-r-xl); }
+  .rf-hero__win-s { right: -10px; top: -20px; width: 138px; }
+  .rf-hero__win-s img { width: 26px; }
+  .rf-hero__win-s b { font-size: 40px; }
+  .rf-hero__win-s span { font-size: 16px; }
+
   .rf-hero__card { gap: 18px; padding: 24px; }
   .rf-hero__head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
   .rf-hero__ch { font-size: 28px; }
@@ -200,6 +249,17 @@
   .rf-hero__top--sale .rf-hero__photo { aspect-ratio: 637 / 440; }
   .rf-hero__pillows { left: -34px; width: 38%; }
   .rf-hero__ten { right: -16px; top: -18px; width: 24%; }
+
+  .rf-hero__win { padding-block: 44px 118px; }
+  .rf-hero.is-winter .rf-hero__card { margin-top: -62px; }
+  .rf-hero__flake--1 { left: 43%; right: auto; }
+  .rf-hero__flake--2 { left: 47.5%; right: auto; top: 158px; }
+  .rf-hero__flake--3 { left: 39%; right: auto; top: 412px; }
+  .rf-hero__drift { height: 108px; }
+  .rf-hero__top--win { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  .rf-hero__top--win .rf-hero__h { font-size: clamp(64px, 5.8vw, 84px); line-height: 1; }
+  .rf-hero__top--win .rf-hero__photo { aspect-ratio: 637 / 440; }
+  .rf-hero__win-s { right: -14px; }
 
   .rf-hero__card { padding: 26px 28px 28px; border-radius: var(--rf-r-lg); }
   .rf-hero__ch { font-size: 30px; }
