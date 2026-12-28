@@ -1,9 +1,36 @@
-{%- assign messageArr = block.settings.messages | split: '</p>' -%}
+{%- liquid
+  assign messageArr = block.settings.messages | split: '</p>'
+  assign nextArr = block.settings.next_messages | split: '</p>'
+  assign from = block.settings.next_from | strip
+  assign from_n = from | remove: '-' | plus: 0
+  assign today_n = 'now' | date: '%Y%m%d' | plus: 0
+  assign dated = false
+  if from_n > 0 and nextArr.size > 0 and request.design_mode != true
+    assign dated = true
+    if today_n >= from_n
+      assign messageArr = nextArr
+    endif
+  endif
+-%}
 <div data-currentMessage=0 data-blocktype="{{block.type}}" data-blockid="{{block.id}}" data-messagescount={{messageArr.size | minus: 1}} id="marquee--{{block.id}}" class="marquee-container" {{ block.shopify_attributes }}>
 {%- for message in messageArr -%}
 {{message}}</p>
 {%- endfor -%}
 </div>
+{%- if dated -%}
+  {%- comment -%}Runs in the browser because a cached page would still show the old messages.{%- endcomment -%}
+  <template>{{ block.settings.next_messages }}</template>
+  <script>
+    (function (t) {
+      var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+      var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+      if (day < {{ from | json }}) return;
+      var box = t.previousElementSibling;
+      box.innerHTML = t.innerHTML;
+      box.dataset.messagescount = box.children.length - 1;
+    })(document.currentScript.previousElementSibling);
+  </script>
+{%- endif -%}
 
 {% comment %}
 {% blockdef %}

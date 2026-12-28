@@ -243,6 +243,8 @@
         "sale_on": true,
         "sale_from": "2026-12-25",
         "sale_until": "2026-12-30",
+        "winter_on": true,
+        "winter_from": "2026-12-31",
         "show_trustpilot": true,
         "tp_label": "Great",
         "tp_rating": 4.1,

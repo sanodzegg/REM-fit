@@ -70,6 +70,14 @@
       </div>
     {% endif %}
   </div>
+  {%- comment -%}Runs in the browser because a cached page would still show the finished countdown.{%- endcomment -%}
+  <script>
+    (function (el) {
+      var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+      var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+      if (day >= {{ settings.countdownTime | date: '%Y-%m-%d' | json }}) el.remove();
+    })(document.currentScript.previousElementSibling);
+  </script>
 {% endif %}
 {% if product.metafields.remfitt.customcountdown.value != 'blank'
   and custom_countdown > today_date
