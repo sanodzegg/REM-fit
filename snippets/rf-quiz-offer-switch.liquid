@@ -13,7 +13,7 @@
     var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var tag = n.parentNode && n.parentNode.nodeName;
-      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || n.parentNode.closest('[data-rf-keep]')) continue;
       var v = n.nodeValue.replace(re, '5% off');
       if (v !== n.nodeValue) n.nodeValue = v;
     }

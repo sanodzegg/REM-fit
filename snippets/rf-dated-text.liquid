@@ -1,13 +1,16 @@
 {%- assign from_n = from | strip | remove: '-' | plus: 0 -%}
 {%- if from_n > 0 and request.design_mode != true -%}
   {%- assign today_n = 'now' | date: '%Y%m%d' | plus: 0 -%}
-  <span>{% if today_n >= from_n %}{{ next }}{% else %}{{ text }}{% endif %}</span><template>{{ next }}</template>
+  {%- if today_n >= from_n -%}{{ next }}{%- else -%}{{ text }}{%- endif -%}
+  <template>{{ next }}</template>
   {%- comment -%}Runs in the browser because a cached page would still show the old text.{%- endcomment -%}
   <script>
     (function (t) {
       var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
       var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
-      if (day >= {{ from | strip | json }}) t.previousElementSibling.innerHTML = t.innerHTML;
+      if (day < {{ from | strip | json }}) return;
+      t.parentNode.setAttribute('data-rf-keep', '');
+      t.parentNode.innerHTML = t.innerHTML;
     })(document.currentScript.previousElementSibling);
   </script>
 {%- else -%}

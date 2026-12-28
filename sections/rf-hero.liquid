@@ -228,7 +228,7 @@
             <p class="rf-hero__sub" data-rf-sale>{{ section.settings.sale_tension | escape }}</p>
           {%- endif -%}
           {%- if section.settings.winter_on -%}
-            <p class="rf-hero__sub" data-rf-winter>{{ section.settings.winter_tension | escape }}</p>
+            <p class="rf-hero__sub" data-rf-winter data-rf-keep>{{ section.settings.winter_tension | escape }}</p>
           {%- endif -%}
         </div>
         <div class="rf-hero__opts" role="group" aria-label="Choose a mattress by tension">{{ opts }}</div>
