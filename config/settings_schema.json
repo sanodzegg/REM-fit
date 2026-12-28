@@ -1810,6 +1810,12 @@
         "default": false
       },
       {
+        "type": "text",
+        "id": "freegift_until",
+        "label": "Last day to show the widget",
+        "info": "Year-month-day, for example 2026-12-30. Leave empty to show it until you turn it off."
+      },
+      {
         "type": "header",
         "content": "Free Gift Bundle Section"
       },

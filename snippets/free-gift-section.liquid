@@ -6,6 +6,16 @@
 {%- liquid
   assign gift_refs = product.metafields.custom.free_gift_products.value
 
+  assign gift_until = settings.freegift_until | strip
+  assign gift_on = true
+  if gift_until != ''
+    assign until_n = gift_until | remove: '-' | plus: 0
+    assign today_n = 'now' | date: '%Y%m%d' | plus: 0
+    if today_n > until_n
+      assign gift_on = false
+    endif
+  endif
+
   assign qty_meta = product.metafields.custom.free_gift_quantities
   assign qty_list = ''
   if qty_meta
@@ -39,7 +49,7 @@
   endif
 -%}
 
-{%- if gift_refs.size > 0 -%}
+{%- if gift_refs.size > 0 and gift_on -%}
   {%- liquid
     assign rows = ''
     assign data = ''
@@ -212,6 +222,16 @@
 
     <p class="rfg__sr" role="status" aria-live="polite" data-rfg-live></p>
   </div>
+  {%- if gift_until != '' -%}
+    {%- comment -%}Runs in the browser because a cached page would still show the gift.{%- endcomment -%}
+    <script>
+      (function (el) {
+        var d = /[?&]rf_today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+        var day = d ? d[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+        if (el && day > {{ gift_until | json }}) el.remove();
+      })(document.getElementById('rfg-{{ product.id }}'));
+    </script>
+  {%- endif -%}
 
   <script type="application/json" data-rfg-data="{{ product.id }}">
     {"gifts":[{{ data }}],"moneyFormat":{{ shop.money_format | json }},"discountRate":{{ settings.percentage_discount | default: 0 | times: 0.01 }},"discountWidget":{% if settings.enable_discount_widget %}true{% else %}false{% endif %}}
