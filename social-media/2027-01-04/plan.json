@@ -1,0 +1,175 @@
+[
+ {
+  "file": "2027-01-04-0800-story-tip-regular-hours.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-walking.jpg",
+  "pos": "50% 50%",
+  "text": "top",
+  "eyebrow": "Sleep tip",
+  "headline": "Do not sleep in after a bad night's sleep.",
+  "body": "Stick to your regular sleeping hours instead.",
+  "source": "Source: NHS"
+ },
+ {
+  "file": "2027-01-04-1300-story-fun-back-to-work.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Back to work\ntoday.",
+  "line2": "Back to bed\ntonight."
+ },
+ {
+  "file": "2027-01-05-0800-story-fact-body-clock.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "Your body's\nbiological clock",
+  "line2": "is based on a\n24-hour day.",
+  "body": "It controls most circadian rhythms, which cause you to be sleepy at night and can help you wake up in the morning without an alarm.",
+  "source": "Source: US National Institutes of Health",
+  "size": 104
+ },
+ {
+  "file": "2027-01-05-1300-story-quote-romeo.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Sleep dwell upon\nthine eyes, peace\nin thy breast.",
+  "author": "William Shakespeare",
+  "work": "Romeo and Juliet"
+ },
+ {
+  "file": "2027-01-06-0800-story-stat-back-pain.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "77%",
+  "statement": "report back pain when shopping for a mattress",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m4000"
+ },
+ {
+  "file": "2027-01-06-1300-story-fun-decorations.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Decorations\ndown.",
+  "line2": "Duvet stays."
+ },
+ {
+  "file": "2027-01-07-0800-story-tip-bedroom.jpg",
+  "tpl": "photo",
+  "fmt": "story",
+  "photo": "photo-greybed.jpg",
+  "pos": "50% 50%",
+  "text": "top",
+  "eyebrow": "Sleep tip",
+  "headline": "Your bedroom shouldn't be your office, gym or playroom.",
+  "body": "You want your bedroom to be a safe, calm haven devoted to sleep.",
+  "source": "Source: The Sleep Charity"
+ },
+ {
+  "file": "2027-01-07-1300-story-quote-julius-caesar.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "Enjoy the\nhoney-heavy dew\nof slumber.",
+  "author": "William Shakespeare",
+  "work": "Julius Caesar"
+ },
+ {
+  "file": "2027-01-08-0800-story-fact-deep-sleep.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "Stage 3 non-REM\nsleep is the period\nof deep sleep",
+  "line2": "that you need\nto feel refreshed\nin the morning.",
+  "body": "It occurs in longer periods during the first half of the night.",
+  "source": "Source: US National Institutes of Health",
+  "size": 88
+ },
+ {
+  "file": "2027-01-08-1300-story-fun-fresh-sheets.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Tonight's\nbig plan:",
+  "line2": "fresh sheets."
+ },
+ {
+  "file": "2027-01-09-0800-story-fact-genes.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "Genes may play\na significant role",
+  "line2": "in how much\nsleep we need.",
+  "source": "Source: US National Institutes of Health",
+  "size": 104
+ },
+ {
+  "file": "2027-01-09-1300-story-fun-cold-outside.jpg",
+  "tpl": "dark",
+  "fmt": "story",
+  "motif": true,
+  "line1": "Cold outside.\nWarm in bed.",
+  "line2": "Easy choice."
+ },
+ {
+  "file": "2027-01-10-0800-story-stat-motion-isolation.jpg",
+  "tpl": "stat",
+  "fmt": "story",
+  "eyebrow": "From our Mattress Finder",
+  "number": "72%",
+  "statement": "want motion isolation from a partner",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m5000"
+ },
+ {
+  "file": "2027-01-10-1300-story-quote-keats.jpg",
+  "tpl": "quote",
+  "fmt": "story",
+  "quote": "…a sleep\nfull of sweet dreams,\nand health,\nand quiet breathing.",
+  "author": "John Keats",
+  "work": "Endymion"
+ },
+ {
+  "file": "2027-01-04-1900-grid-fun-back-to-work.jpg",
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "line1": "Back to work\ntoday.",
+  "line2": "Back to bed\ntonight."
+ },
+ {
+  "file": "2027-01-06-1900-grid-stat-back-pain.jpg",
+  "tpl": "stat",
+  "fmt": "grid",
+  "eyebrow": "From our Mattress Finder",
+  "number": "77%",
+  "statement": "report back pain when shopping for a mattress",
+  "source": "Based on 105,165 UK sleepers in REM-Fit's Mattress Finder data.",
+  "product": "m4000"
+ },
+ {
+  "file": "2027-01-08-1900-grid-fact-deep-sleep.jpg",
+  "tpl": "dark",
+  "fmt": "grid",
+  "motif": true,
+  "eyebrow": "Did you know?",
+  "line1": "Stage 3 non-REM\nsleep is the period\nof deep sleep",
+  "line2": "that you need\nto feel refreshed\nin the morning.",
+  "body": "It occurs in longer periods during the first half of the night.",
+  "source": "Source: US National Institutes of Health",
+  "size": 76
+ },
+ {
+  "file": "2027-01-10-1900-grid-quote-keats.jpg",
+  "tpl": "quote",
+  "fmt": "grid",
+  "quote": "…a sleep\nfull of sweet dreams,\nand health,\nand quiet breathing.",
+  "author": "John Keats",
+  "work": "Endymion"
+ }
+]

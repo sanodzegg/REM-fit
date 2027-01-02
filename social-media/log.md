@@ -224,3 +224,42 @@ Notes
 - Not confirmed on 28 Dec: the time on 31 December when the prices change on the store. The first sale post is at 10:00.
 
 For the build on Sat 2 Jan (week of Mon 4 to Sun 10 January): run `store_check` in promo.json. If the Winter Sale is live, use it in the 18:00 story every day and in three of the 19:00 feed slots, as `schedule_guidance` says. If it is not live, schedule no promo and say so in the push.
+
+## Week of 4 to 10 January 2027 (built 2 Jan 2027, Monday to Sunday)
+Buffer held nothing for 4 to 10 January before this build. Winter Sale promo runs in the 18:00 story every day and in three 19:00 feed slots.
+
+08:00 stories
+- Mon 4: tip "Do not sleep in after a bad night's sleep. Stick to your regular sleeping hours instead." (NHS)
+- Tue 5: fact "Your body's biological clock is based on a 24-hour day" (US National Institutes of Health)
+- Wed 6: stat 77% back pain (Mattress Finder)
+- Thu 7: tip "Your bedroom shouldn't be your office, gym or playroom" (The Sleep Charity)
+- Fri 8: fact "Stage 3 non-REM sleep is the period of deep sleep that you need to feel refreshed in the morning" (US National Institutes of Health)
+- Sat 9: fact "Genes may play a significant role in how much sleep we need" (US National Institutes of Health)
+- Sun 10: stat 72% motion isolation (Mattress Finder)
+
+13:00 stories
+- Mon 4: "Back to work today. Back to bed tonight."
+- Tue 5: quote, Shakespeare, Romeo and Juliet: "Sleep dwell upon thine eyes, peace in thy breast."
+- Wed 6: "Decorations down. Duvet stays."
+- Thu 7: quote, Shakespeare, Julius Caesar: "Enjoy the honey-heavy dew of slumber."
+- Fri 8: "Tonight's big plan: fresh sheets."
+- Sat 9: "Cold outside. Warm in bed. Easy choice."
+- Sun 10: quote, Keats, Endymion: "…a sleep full of sweet dreams, and health, and quiet breathing."
+
+18:00 stories (Winter Sale, designs from promo.json)
+- Mon 4: 5000. Tue 5: all. Wed 6: 4000. Thu 7: natural-lux. Fri 8: pocket-1000. Sat 9: 3000. Sun 10: the film (ws-video-all-hybrids.mp4) as a story.
+
+19:00 feed
+- Mon 4: grid, "Back to work today. Back to bed tonight."
+- Tue 5: promo grid, Winter Sale 3000
+- Wed 6: grid, stat 77% (Mattress Finder)
+- Thu 7: promo reel, the Winter Sale film
+- Fri 8: grid, fact stage 3 deep sleep (US National Institutes of Health)
+- Sat 9: promo grid, Winter Sale 5000
+- Sun 10: grid, Keats quote
+
+Notes
+- Sources opened on 2 Jan: nhs.uk/conditions/insomnia (reviewed 19 March 2024); NINDS "Brain Basics: Understanding Sleep" (reviewed 25 February 2025; the page says "based on a 24-hour day", not "roughly"); The Sleep Charity sleep environment page; shakespeare.mit.edu (Julius Caesar, Act 2 Scene 1, Brutus; the line ends with a colon in the text); Folger Shakespeare (Romeo and Juliet, Romeo); poets.org (Endymion, Book I, lines 4 and 5, quoted from mid-line with a leading ellipsis).
+- Mattress Finder stats: 77% last ran 6 Dec (and in the 9 Dec reel), 72% on 10 Dec, both more than three weeks ago. 84% and 65.8% ran 2 and 3 Jan and are not used.
+- Store check on 2 Jan: the Winter Sale is live. All three foam hybrids are priced 10% below their compare-at prices and match `expected_sale` in promo.json exactly (5000 Lux Elite UK Double £719.99 against £799.99, UK King £764.99 against £849.99; 4000 Ortho Elite £584.99 and £629.99; 3000 Supreme £494.99 and £539.99).
+- Promo rotation: Sun 3 Jan ran natural-lux (feed) and pocket-1000 (story), so Mon 4 uses 5000. No day has the same design as story and feed.
